@@ -1,0 +1,92 @@
+{
+  "description": "Native 160-pixel connected key poses; runtime 4 × 2 atlas with six active cels.",
+  "profiles": {
+    "cave-drill-boss": {
+      "keypose_source": "asset/pixel/character/monster/icon/source/27-cave-drill-boss/boss-skill-keyposes.png",
+      "skill_sheet": "asset/pixel/character/monster/main/27-cave-drill-boss/side/boss-skill-sheet.png",
+      "poses": [
+        "ready",
+        "retract",
+        "heat",
+        "puncture",
+        "steam",
+        "recover"
+      ],
+      "baselines": [
+        143,
+        143,
+        143,
+        143,
+        143,
+        143
+      ]
+    },
+    "cave-stalactite-bat-boss": {
+      "keypose_source": "asset/pixel/character/monster/icon/source/28-cave-stalactite-bat-boss/boss-skill-keyposes.png",
+      "skill_sheet": "asset/pixel/character/monster/main/28-cave-stalactite-bat-boss/side/boss-skill-sheet.png",
+      "poses": [
+        "hover",
+        "rise",
+        "tuck",
+        "dive",
+        "land",
+        "takeoff"
+      ],
+      "baselines": [
+        137,
+        137,
+        137,
+        137,
+        143,
+        143
+      ]
+    },
+    "cave-lamplighter-boss": {
+      "keypose_source": "asset/pixel/character/monster/icon/source/30-cave-lamplighter-boss/boss-skill-keyposes.png",
+      "skill_sheet": "asset/pixel/character/monster/main/30-cave-lamplighter-boss/side/boss-skill-sheet.png",
+      "poses": [
+        "ready",
+        "gather",
+        "lift",
+        "aim",
+        "discharge",
+        "recover"
+      ],
+      "baselines": [
+        143,
+        143,
+        143,
+        143,
+        143,
+        143
+      ]
+    },
+    "castle-overlord": {
+      "keypose_source": "asset/pixel/character/monster/icon/source/18-castle-overlord/boss-skill-keyposes.png",
+      "skill_sheet": "asset/pixel/character/monster/main/18-castle-overlord/side/boss-skill-sheet.png",
+      "poses": [
+        "ready",
+        "brace",
+        "guard",
+        "shatter",
+        "recoil",
+        "renew"
+      ],
+      "baselines": [
+        143,
+        143,
+        143,
+        143,
+        143,
+        143
+      ]
+    }
+  },
+  "art_direction": "Create a six-keyframe production sprite sheet for this ORIGINAL pixel-art game's battle animation. The reference is exact identity (except forest, where the reference shows smaller relatives). Crisp tactical SD pixel sprite at about 105-125 native pixels, true pixel stepped details, nearest-neighbor appearance, strong dark outline, bigger readable clusters, controlled matte palette, 4–6 directional shades, no gradients or dithering. All SIX drawings are the same character FACE RIGHT, the same 3/4 side facing size, body proportions and palette. Single landscape image exactly THREE evenly spaced columns by TWO evenly spaced rows. Top left through top right are poses 1–3, bottom left through bottom right 4–6. Every cel fully contained within the center 70% of its own rect; wide empty alpha gaps in both dimensions and all outer edges. Center the same body point at x=16.67%,50%,83.33%, y=25%,75% plus footprint. Pose articulation deliberately changes visually between all six, limbs always attached. No text, markers, guides, backdrop, outlines outside sprite, floor, shadows, multi-pose overlapping, particles, or effect art. Actual background transparent.",
+  "prompts": {
+    "cave-drill-boss": "Exact mining vehicle reference. Six right-facing poses for one signature attack, same hull and treads staying planted. 1 ready, 2 recoil a little as drill retracts, 3 fully retracted tense with a rusty pressure hatch lifting behind the drill (no effects), 4 full hard forward telescope with drill significantly extended and housing seam connected (strong strike), 5 spent overheat, exhaust port raised and drill slumped/retracted, with broad orange hot bands only on machinery itself, 6 low stationary recovery with casing vents open and drill slightly down, cool ready to close. Match rust orange panels, copper bolts, navy-black chassis, and clean cyan spiral. Plain body and no external smoke, effects or floating debris, transparent. Keep the treads in one position in all six. Real motion changes drill length and chassis rocking, do not distort chassis.",
+    "cave-stalactite-bat-boss": "Exact purple mineral-wing bat from reference, ivory stone fins, yellow stare, no redesign. Six contiguous animated flight to ground poses. 1 hover ready, 2 broad rising wing upstroke with feet tucked, 3 crouched in air banking forward with wings trailing ready to dive, 4 dramatic diagonal down and right dive with wings raked back, head and claws reaching down forward, 5 grounded compact crouch with claws planted and wings folded around body, 6 pushes up from crouch to retake flight with one main wing raised and legs tucked. Keep same head and wing span when extended, no anatomy crop or stretching. The low crouch is short because wings fold, not flattened body. No trajectory streak or effects external to the silhouette.",
+    "cave-lamplighter-boss": "Exact cave lamplighter reference. Short broad dark miner ghost, burnt auburn hood with miner goggles, two amber eyes, layered rustic coat, sturdy boots, gleaming amber caged lamp in left hand, short hooked pick in other hand. Six poses. 1 neutral with lantern raised on the right side, 2 draws lantern close and leans back, 3 winds the lantern high above shoulder with attached hand and left arm, 4 sharply thrusts it forward with clear metal lamp and believable extending left arm, 5 lowers swinging lantern after striking and braces with feet spread, 6 recoils back into grounded posture with raised lantern. Keep body proportions, recognizable hood, exact rigid lamp size and resting foot spacing, never swap hands, physically hold both. No flame, glows, particles, vignette, cast shadow or rods outside sprite.",
+    "castle-overlord": "Exact burgundy armored overlord reference with large two red blade horns, narrow red visor, red and deep purple-black full plate and tattered wine cape. Six clear distinct defensive phase poses. 1 existing ready side pose, 2 raises armored forearms across chest, 3 gathers ward in braced crouch with forearm crossing chest, 4 abruptly staggers backward as guard broken, bracing one boot with helmet inclining back, armor plates separating only at hinged seams, 5 lowered vulnerable pose with sword arm dropping and knees bent, 6 stands upright and spreads gauntlets to renew the ward. Keep boots flat, cape and hands physically connected, no shield particles, no energy, no detached objects. A battle animation, not a concept painting."
+  }
+}

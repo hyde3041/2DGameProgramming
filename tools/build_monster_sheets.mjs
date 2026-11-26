@@ -142,6 +142,7 @@ function checkFrame(ctx, name) {
 }
 
 for (const monster of Object.values(rig.monsters)) {
+  if (monster.connected_pose_atlas) continue;
   const parts = await loadParts(monster);
   for (const mode of ['walk', 'attack']) {
     const sheet = createCanvas(width * rig.columns, height * rig.frame_count / rig.columns);

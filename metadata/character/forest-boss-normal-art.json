@@ -1,0 +1,33 @@
+{
+  "description": "숲 보스 지상 기본 공격·이동 원본 자세.",
+  "profiles": {
+    "forest-warden-boss": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/32-forest-warden-boss/normal-keyposes.png",
+      "width": 130,
+      "height": 123,
+      "baseline": 143,
+      "reach": 4
+    },
+    "forest-warden-fist": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/35-forest-warden-fist/normal-keyposes.png",
+      "width": 59,
+      "height": 61,
+      "baseline": 143,
+      "reach": 2
+    },
+    "forest-antler-boss": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/33-forest-antler-boss/normal-keyposes.png",
+      "width": 130,
+      "height": 114,
+      "baseline": 143,
+      "reach": 4
+    },
+    "forest-carapace-boss": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/34-forest-carapace-boss/normal-keyposes.png",
+      "width": 139,
+      "height": 100,
+      "baseline": 143,
+      "reach": 4
+    }
+  }
+}

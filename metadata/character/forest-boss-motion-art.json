@@ -1,0 +1,97 @@
+{
+  "description": "숲 보스 특수 공격 원본 6자세.",
+  "profiles": {
+    "forest-warden-boss": {
+      "keypose_source": "asset/pixel/character/monster/icon/source/32-forest-warden-boss/boss-skill-keyposes.png",
+      "skill_sheet": "asset/pixel/character/monster/main/32-forest-warden-boss/side/boss-skill-sheet.png",
+      "poses": [
+        "ready",
+        "gather",
+        "raise",
+        "slam",
+        "detach",
+        "recover"
+      ],
+      "baselines": [
+        143,
+        143,
+        143,
+        143,
+        143,
+        143
+      ]
+    },
+    "forest-antler-boss": {
+      "keypose_source": "asset/pixel/character/monster/icon/source/33-forest-antler-boss/boss-skill-keyposes.png",
+      "skill_sheet": "asset/pixel/character/monster/main/33-forest-antler-boss/side/boss-skill-sheet.png",
+      "poses": [
+        "ready",
+        "lower",
+        "brace",
+        "charge",
+        "skid",
+        "recover"
+      ],
+      "baselines": [
+        143,
+        143,
+        143,
+        143,
+        143,
+        143
+      ]
+    },
+    "forest-carapace-boss": {
+      "keypose_source": "asset/pixel/character/monster/icon/source/34-forest-carapace-boss/boss-skill-keyposes.png",
+      "skill_sheet": "asset/pixel/character/monster/main/34-forest-carapace-boss/side/boss-skill-sheet.png",
+      "poses": [
+        "ready",
+        "vent",
+        "shell-rise",
+        "spore-release",
+        "retract",
+        "recover"
+      ],
+      "baselines": [
+        143,
+        143,
+        143,
+        143,
+        143,
+        143
+      ]
+    },
+    "forest-split-boss": {
+      "keypose_source": "asset/pixel/character/monster/icon/source/31-forest-split-boss/boss-skill-keyposes.png",
+      "skill_sheet": "asset/pixel/character/monster/main/31-forest-split-boss/side/boss-skill-sheet.png",
+      "poses": [
+        "ready",
+        "stems-lift",
+        "roots-coil",
+        "root-sweep",
+        "follow-through",
+        "recover"
+      ],
+      "baselines": [
+        143,
+        143,
+        143,
+        143,
+        143,
+        143
+      ]
+    }
+  },
+  "art_direction": "Production-quality original tactical fantasy SD pixel game sprite sheet based on the attached game project concept, maintain exact visual identity and proportions in all drawings. Stylized sharp pixel shading, 4–6 broad color stages with dark matte indigo contour and true stepped edges. Landscape image with exactly THREE columns and TWO rows, six drawings total of one complete object/character RIGHT facing near side profile. Upper row left to right poses 1–3, lower row left to right poses 4–6, specified below. Equal grid, strict center x=16.67%,50%,83.33%, y=25%,75%; no grid lines or lettering. Each silhouette must fit in its own mid 65-70% box with significant transparent air around every edge including extremities. Make stable anatomical volumes in all six while moving limbs. No 2D squashing or cut-out anatomy. Source material clusters as shown, broad brushless pixel silhouettes as they will appear within about 100-135 logical game pixels. All alpha outside the fully connected figures must be empty. No background, cast shadow, vignette, ground, floating particles, weapon trails, gloss or in-between duplicate bodies.",
+  "source_briefs": {
+    "warden-normal": "Keep the exact Oldgrowth Warden side-right body identity, golden bark bevels, black inner joints and muted olive moss. Top row: two-fisted ready neutral, heavy left foot step, heavy right foot step. Bottom row: compact one-arm hook preparation, short forearm punch with fists attached on contact, hands recoil. The BIG head and torso keep consistent size, and the CONTACT regular punch is horizontal and bent slightly, with protected back arm held down. Never omit either arm. This is quick ordinary combat. Stand balanced feet on same invisible ground plane.",
+    "antler-normal": "Exact original Mist-Antler Stag with huge smooth ivory antlers, lavender-slate armored rump and teal angular mane, small icy iris. Top row neutral with complete antlers, left leading hoof short trot, right leading hoof short trot. Bottom row ordinary attack nods head back, then compact sideways rightward horn swipe low to ground while planted on at least three hooves, then recoil and raised head. Each cel rightward side-view exact body scale, same antler network shape from reference seen turning naturally. Short melee strike distinct from a full gallop. Preserve all leg proportions and joins, ground aligned.",
+    "carapace-normal": "Exact original low terracotta armored mycelium tortoise with three oyster shelves and copper-brown shell, amber eye. Row1 neutral, two different purposeful crawl step poses with planted feet, consistent shell scale. Row2 scowls and pulls horned head back, short sharp rightward head and beak bite with feet planted, jaw retract and recoil. Motion from legs, neck and segmented plate joints. No gas/attack particles. Face right at all times, dome and three shelves always attached, grounded horizontal foot plane and one consistent game body scale.",
+    "flower-special": "The large dark-olive forest bulb monster in the center is exact original parent split-flower. Ignore the two little fliers. Same chunky right-facing head, short legs visibly rooted, two purple buds on his back, orange bud slits and amber eye. Purposeful special root whip six states: (1) neutral ready with closed buds, (2) firm legs planted crouch charging and buds tilt back, (3) two armored vine roots pull up tightly to its torso, (4) two thick joined tapered roots lash forward-right low and remain attached to the grounded creature, (5) tendrils recoil around forelimbs, (6) returns to grounded neutral. Keep these appendages integrated and proportionate. Exactly six complete positions.",
+    "warden-special": "Exact approved two-fisted original bark-faceted forest guardian. Make powerful rightward OVERHEAD earthquake hammer-punch signature distinct from quick jab. Pose 1 firm ready, 2 right fist winds UP over shoulder, 3 thick fist at its highest above masking helm preceding the slam, 4 massive fist crashes down along a clear outward lower-right angle while torso folds at knees, 5 lowers elbow with wooden fingers braced near ground, 6 recoils. Fist/forearms are alive wood and all are physically joined in these poses. Boots ground plane fixed, body keeps original reference length and breadth. Include visibly changing arm and torso angles. No displaced dust or particles.",
+    "warden-detached": "Draw this exact same approved wooden forest boss after its rear arm becomes a root turret. This phase has a single complete huge near arm and front curled fist still attached as on the reference. The rear arm visible on left in reference now ends cleanly at elbow as layered tapered mossed bark, no gore. This is a supernatural tree. The finished rear stump's clean design persists in all six cels. Top row ready with near fist braced, alternate heavy walking steps. Bottom row winds remaining fist back, slams remaining fist forcefully down-right, slowly recoils. Same orange amber chest, green moss cap shoulders, tall crown branch, near hand and leg shape, SD weight. Match original scheme and keep body physically complete with fewer limbs. Complete ground-aligned silhouettes.",
+    "antler-special": "Exact same Mist-Antler Stag with large cream antlers, blue-black limbs and muted turquoise mane. Six dramatic full-body signature gallop states: (1) neutral alert, (2) lifts forehooves, antlers incline forward, (3) folds neck and cocks rear legs, bows antlers very low charging, (4) fully extended real gallop leaping right, horns almost horizontal, head forward, forelegs reaching front and hindlegs kicking back, (5) gallop passing compressed keyline with front feet down and rear legs under body, (6) braking and rearing with distinct silhouette. Tapered lilac armor, same recognizable sturdy torso, proportional legs, exact antler/coat colors. No outside mist or trail, one stag only in each pose. Alpha blank around it.",
+    "carapace-special": "Exact same original terracotta mushroom tortoise in a powerful spore attack stance: 1 head out centered neutral; 2 lowers head, front legs firmly spread, rear mushrooms tilt up; 3 carapace's two copper exterior plates lift open like hinged shutters showing two tiny amber vent slots beneath, oyster shelf mushrooms attached; 4 vents pushed wider with front paws planted and neck tucked backwards, moss root collar taut; 5 vents shut part way with thick armor rocking down; 6 recovery neck lifts. Distinct appetizing mature pixel treatment as reference, broad shell and all four roots/feet attached. Any spores outside sprite must be absent (reserved game VFX). Ground plane stable.",
+    "warden-fist": "Draw ONLY a small original woodland guardian autonomous rooted stonewood fist, physically formed from the approved boss's large gold-brown spiral knotwood fist. No humanoid and none of the source guardian's head, body, face or legs. Thick angular curled four-knuckled wooden fist on a short sturdy wrung stump with 3 small roots gripping the floor; visible olive knotwood moss, honey bark slabs, small amber fissure down cuff. About 55–60% height of original guardian. Top 3 poses: rooted ready, short bowed bough poised, stretches taller with bent wrist. Bottom 3: fist pivots back, surprisingly forceful DOWNWARD RIGHT fist slam while bough and root base remain visibly attached, recoils upright. This is a forest enemy summon, no text, effects, ground or human tissue."
+  }
+}

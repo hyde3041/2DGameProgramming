@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "map_count": 4,
+  "maps": [
+    {
+      "id": "castle-0",
+      "number": 0,
+      "name": "붉은 성문",
+      "file": "asset/map/stage/main/castle/castle-0.png",
+      "category": "battle",
+      "tier": 3,
+      "columns": 9,
+      "rows": 7,
+      "cell_size": [
+        64,
+        64
+      ],
+      "metadata": "metadata/map/castle-0.json"
+    },
+    {
+      "id": "castle-1",
+      "number": 1,
+      "name": "흑철 회랑",
+      "file": "asset/map/stage/main/castle/castle-1.png",
+      "category": "battle",
+      "tier": 4,
+      "columns": 10,
+      "rows": 7,
+      "cell_size": [
+        64,
+        64
+      ],
+      "metadata": "metadata/map/castle-1.json"
+    },
+    {
+      "id": "castle-2",
+      "number": 2,
+      "name": "마왕의 옥좌",
+      "file": "asset/map/stage/main/castle/castle-2.png",
+      "category": "boss",
+      "tier": 5,
+      "columns": 9,
+      "rows": 7,
+      "cell_size": [
+        64,
+        64
+      ],
+      "metadata": "metadata/map/castle-2.json"
+    },
+    {
+      "id": "castle-3",
+      "number": 3,
+      "name": "근위병 숙소",
+      "file": "asset/map/stage/main/castle/castle-3.png",
+      "category": "battle",
+      "tier": 6,
+      "columns": 9,
+      "rows": 7,
+      "cell_size": [
+        64,
+        64
+      ],
+      "metadata": "metadata/map/castle-3.json"
+    }
+  ]
+}

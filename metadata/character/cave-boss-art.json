@@ -1,0 +1,144 @@
+{
+  "description": "동굴 보스 원본 6자세. 왼쪽 위부터 중립, 이동 A, 이동 B, 준비, 타격, 복귀.",
+  "art_direction": "Take the attached existing original cave boss concept and draw its production 2D pixel art animation sprite key pose sheet. Preserve this EXACT approved boss identity and distinct palette, proportions, costume and equipment motifs, same near-side view facing RIGHT. Game pixel art at ~110 native pixels high, stepped boundaries, large deliberate clusters; match the provided asset's crisp dark outline and controlled color ramps, cream mineral and blue-slate shadows. Do not import text or other characters. Exactly THREE equally spaced COLUMNS and TWO equally spaced ROWS of precisely SIX separate full sprites of the one character, order explained below. All head/body proportions, anatomy, lighting direction, color and scale remain consistent. Keep the approved neutral design strongly matching the reference. Need an overall transparent background, preserve full clear alpha gutters in the wide landscape sheet. One complete figure per cell, with center positions x=16.67%,50%,83.33%, y=25%,75%; significant margins from all cell edges. For each frame keep the character on the same implicit baseline and its center of mass stable. No text, guide lines, cast shadow, backgrounds, effects, detached silhouettes, drop gradients or composition. Crisp sprite alpha, no fog around outline.",
+  "profiles": {
+    "cave-drill-boss": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/27-cave-drill-boss/cave-boss-keyposes.png",
+      "width": 140,
+      "height": 76,
+      "baseline": 143,
+      "reach": 4,
+      "anchors": [
+        [
+          0.475,
+          0.56875
+        ],
+        [
+          0.4625,
+          0.56875
+        ],
+        [
+          0.46875,
+          0.575
+        ],
+        [
+          0.50625,
+          0.5875
+        ],
+        [
+          0.4875,
+          0.56875
+        ],
+        [
+          0.4625,
+          0.575
+        ]
+      ]
+    },
+    "cave-stalactite-bat-boss": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/28-cave-stalactite-bat-boss/cave-boss-keyposes.png",
+      "width": 132,
+      "height": 103,
+      "baseline": 137,
+      "reach": 6,
+      "anchors": [
+        [
+          0.48125,
+          0.58125
+        ],
+        [
+          0.5125,
+          0.65
+        ],
+        [
+          0.5375,
+          0.525
+        ],
+        [
+          0.50625,
+          0.575
+        ],
+        [
+          0.53125,
+          0.56875
+        ],
+        [
+          0.54375,
+          0.55625
+        ]
+      ]
+    },
+    "cave-centipede-boss": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/29-cave-centipede-boss/cave-boss-keyposes.png",
+      "width": 139,
+      "height": 90,
+      "baseline": 143,
+      "reach": 5,
+      "anchors": [
+        [
+          0.475,
+          0.61875
+        ],
+        [
+          0.46875,
+          0.6
+        ],
+        [
+          0.45625,
+          0.6
+        ],
+        [
+          0.4875,
+          0.575
+        ],
+        [
+          0.50625,
+          0.5875
+        ],
+        [
+          0.45625,
+          0.6125
+        ]
+      ]
+    },
+    "cave-lamplighter-boss": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/30-cave-lamplighter-boss/cave-boss-keyposes.png",
+      "width": 129,
+      "height": 118,
+      "baseline": 143,
+      "reach": 4,
+      "anchors": [
+        [
+          0.40625,
+          0.58125
+        ],
+        [
+          0.4375,
+          0.58125
+        ],
+        [
+          0.475,
+          0.58125
+        ],
+        [
+          0.4125,
+          0.63125
+        ],
+        [
+          0.4375,
+          0.6375
+        ],
+        [
+          0.475,
+          0.6375
+        ]
+      ]
+    }
+  },
+  "prompts": {
+    "cave-drill-boss": "Same rust-orange crawler with thick orange roll cage, dark insulated armor, black-yellow hazard stripes, tilted rear exhaust, rectangular glowing orange lamp, paired horizontal segmented treads, enormous turquoise stepped spiral drill out to the right. Row 1: ready with treads flat, crawl tread lap A, crawl tread lap B. ONLY treads and drill helices advance between crawl key poses, hull dimensions exact, tracks remain firmly on the ground. Row 2: compact wind-up drill retracts mechanically toward chassis as chassis braces, strong mechanical rightward thrust drill telescoped forward with entire design attached, returns drill length while motor settles. No muzzle effect, dust, stones, particles, sparkles, floor or anime speedlines.",
+    "cave-stalactite-bat-boss": "Same big stalactite bat, jagged slaty plum and lilac fur, two yellow eyes, ears with sharp turns, heavy ivory mineral fangs growing from the huge left-overlapping wing, charcoal clawed legs, wider second membrane visible behind. Row 1 ready even wing, raised wing upstroke, downward flying stroke. Row 2 rearward head-draw windup with front wing arched, wing or head snaps right as forward strike with claws curled forward, wings sweep back into recovery. Strong bat curves with broad wing silhouette, expressive yellow stare but designs, colors, and proportions match reference. No ambient cave, debris, sound rings or shadows.",
+    "cave-centipede-boss": "Same low copper-red and slate segmented ore centipede, three large bright jagged amethyst clusters on head/back, angular silver mandibles, one small periwinkle eye, distributed sets of stubby blue-steel legs, broad carapace plates placed like oxidized copper, a medium upright neck on its low long body, without extreme biological details. Row 1 ready, crawl foot gait A with mid-body lifted 1 pixel, crawl foot gait B with rear foot lifted 1 pixel. Row 2 wind-up jaws pulled in on a flexed neck, full short rightward mandible lunge on the same tucked tail position, recoil. Avoid redesigning or changing the number of segments, keep stone front feet or rear feet planted on every ground pose. No outside effects.",
+    "cave-lamplighter-boss": "Same stout chibi ghost miner in rusty red-brown buckled hard hat with round lamp, layered torn cloak and plated boots, hood shadow with two ocher eye slits. Keep the raised glowing brass lantern in left hand, short curved miner pick held in right hand. Row 1 ready, deliberate short walk near foot forward, alternating far foot forward. Row 2 pick wind-up right hand arcs up, sweeping attack right with curved pick held clearly at its handle and left hand holding the lamp, pick recovers. Keep bronze lantern upright and attached to its other hand. Maintain boots, strong near-leg grounding and same silhouette; no trail, no smaller ghost, no flames outside lantern."
+  }
+}

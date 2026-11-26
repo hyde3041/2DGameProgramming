@@ -1,0 +1,20 @@
+{
+  "description": "고목 파수꾼 분리 후 원본 자세.",
+  "profiles": {
+    "forest-warden-boss": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/32-forest-warden-boss/detached-normal-keyposes.png",
+      "width": 139,
+      "height": 125,
+      "baseline": 143,
+      "reach": 4
+    }
+  },
+  "runtime_overrides": {
+    "forest-warden-boss": {
+      "pose_atlas": "asset/pixel/character/monster/icon/source/32-forest-warden-boss/detached-pose-atlas.png",
+      "keypose_source": "asset/pixel/character/monster/icon/source/32-forest-warden-boss/detached-normal-keyposes.png",
+      "walk_sheet": "asset/pixel/character/monster/main/32-forest-warden-boss/side/detached-walk-sheet.png",
+      "attack_sheet": "asset/pixel/character/monster/main/32-forest-warden-boss/side/detached-attack-sheet.png"
+    }
+  }
+}

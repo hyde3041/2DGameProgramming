@@ -1,0 +1,42 @@
+{
+  "description": "분열꽃 보스의 중립, 줄기 준비 및 잎동작과 뿌리 공격 원본 자세.",
+  "art_direction": "Create a six-keyframe production sprite sheet for this ORIGINAL pixel-art game's battle animation. The reference is exact identity (except forest, where the reference shows smaller relatives). Crisp tactical SD pixel sprite at about 105-125 native pixels, true pixel stepped details, nearest-neighbor appearance, strong dark outline, bigger readable clusters, controlled matte palette, 4–6 directional shades, no gradients or dithering. All SIX drawings are the same character FACE RIGHT, the same 3/4 side facing size, body proportions and palette. Single landscape image exactly THREE evenly spaced columns by TWO evenly spaced rows. Top left through top right are poses 1–3, bottom left through bottom right 4–6. Every cel fully contained within the center 70% of its own rect; wide empty alpha gaps in both dimensions and all outer edges. Center the same body point at x=16.67%,50%,83.33%, y=25%,75% plus footprint. Pose articulation deliberately changes visually between all six, limbs always attached. No text, markers, guides, backdrop, outlines outside sprite, floor, shadows, multi-pose overlapping, particles, or effect art. Actual background transparent.",
+  "profiles": {
+    "forest-split-boss": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/31-forest-split-boss/forest-boss-keyposes.png",
+      "width": 130,
+      "height": 101,
+      "baseline": 143,
+      "reach": 4,
+      "anchors": [
+        [
+          0.4875,
+          0.61875
+        ],
+        [
+          0.5,
+          0.60625
+        ],
+        [
+          0.51875,
+          0.58125
+        ],
+        [
+          0.5,
+          0.58125
+        ],
+        [
+          0.5,
+          0.59375
+        ],
+        [
+          0.51875,
+          0.60625
+        ]
+      ]
+    }
+  },
+  "prompts": {
+    "forest-split-boss": "Create an original huge ancient forest split-flower rootbeast from the local two plants' design DNA. A rooted briar quadruped with dark olive layered thorn bark, two large closed slate-violet seed pods with amber vertical core slits on thick stems, spade leaf crest above a short vine maw, pronounced root claws that stay planted. Much broader torso than the small examples and support a boss-sized silhouette. Forest olive, moss ochre, pale warm orange centers and slate petals. Same body, side facing right. Top row neutral with root feet firmly rooted, upper stems bow backward, leaf mantle droops. Bottom row small claw lifted and seedpods draw back for attack, one visibly joined thorn root lashed forward across lower half from shoulder and mouth opens at strike, then compact recovery roots and pods coming back down. One exact individual, leave blank margins. No detached attack effects. Must look like an elaborate matte armored plant, dangerous but muted."
+  }
+}

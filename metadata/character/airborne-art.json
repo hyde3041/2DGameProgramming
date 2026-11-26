@@ -1,0 +1,314 @@
+{
+  "description": "공중 몬스터 전술형 SD 원본 6자세. 왼쪽 위부터 중립, 상승, 하강, 준비, 타격, 복귀.",
+  "art_direction": "Style reference is an EXISTING side-view advanced tactical RPG SD pixel sprite roster. Match its rendering language, 2.5-head compact proportion, layered bevel shading, hard diagonal forms, crisp pixel outline weight, dark leather and cloth clusters, and selective edge highlights. Render an original battle enemy suitable beside these characters at identical game scale. Like an industrial dark fantasy strategy game's actual small enemy sprites, the figure is disciplined and visually intelligent. One commanding silhouette, compact bold parts and clean weight distribution, modest eye or visor no bigger than necessary, stealthy neutral attitude. Incorporate actual material via 3–5 broad shaded pixel clusters and a purposeful bias from upper left light. Use a restrained mineral or cloth base with one well-placed stronger accent. Always dark borders, but vary the inner weight and hue and use distinct colored shadow planes to avoid a flat tracing look. Pixel stepped image at ~85x85 native art scale, sharply nearest enlarged. Strong matte shapes and silhouettes readable at native game scale. No smiles, blush, round puppy eyes, shiny sticker contours, plush shapes, flat lineart, pixel confetti, realistic textures, exposed insect anatomy, detailed veins, realistic gore, 3D look or painted noise. Mature character design in compact anime SD proportion. \n\nOne original sprite sheet, a landscape page with exactly THREE equally spaced COLUMNS and TWO ROWS, no text or guide dividers. Six fully visible continuous drawings of the same one unique enemy, all facing RIGHT in the same right side 3/4 battle angle, scale and palette stable. Top row left to right neutral hover, rise/wing up, drop/wing down. Bottom row left to right attack wind-up, definite rightward impact/strike, recoil. Keep the same body dimensions with small plausible rotations, appendages physically attached. The pose changes need to read. Each individual silhouette fits entirely in the center sixty-five percent of its cell with wide transparent gutters. Centers (16.67%, 50%, 83.33% by 25%, 75%). Isolated transparent RGBA outside the intact figures. No cast shadows, background effects, spells, panels, labels, bloom, floating detached dots, or additional objects. This art will be cut into a native game sprite atlas; never run silhouettes across boundaries. Use only the style and level of pixel refinement of the reference roster, create the new monster described here rather than the soldiers from the reference.",
+  "profiles": {
+    "cave-bat": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/19-cave-bat/airborne-redraw-keyposes.png",
+      "width": 101,
+      "height": 83,
+      "baseline": 138,
+      "reach": 6,
+      "anchors": [
+        [
+          0.5375,
+          0.49375
+        ],
+        [
+          0.5125,
+          0.5625
+        ],
+        [
+          0.53125,
+          0.49375
+        ],
+        [
+          0.54375,
+          0.5625
+        ],
+        [
+          0.525,
+          0.48125
+        ],
+        [
+          0.48125,
+          0.55
+        ]
+      ]
+    },
+    "cave-moth": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/20-cave-moth/airborne-redraw-keyposes.png",
+      "width": 107,
+      "height": 77,
+      "baseline": 138,
+      "reach": 4,
+      "anchors": [
+        [
+          0.53125,
+          0.525
+        ],
+        [
+          0.53125,
+          0.5375
+        ],
+        [
+          0.53125,
+          0.5125
+        ],
+        [
+          0.525,
+          0.5125
+        ],
+        [
+          0.4875,
+          0.53125
+        ],
+        [
+          0.525,
+          0.575
+        ]
+      ]
+    },
+    "cave-wisp": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/21-cave-wisp/airborne-redraw-keyposes.png",
+      "width": 96,
+      "height": 82,
+      "baseline": 136,
+      "reach": 5,
+      "anchors": [
+        [
+          0.525,
+          0.525
+        ],
+        [
+          0.54375,
+          0.525
+        ],
+        [
+          0.55625,
+          0.51875
+        ],
+        [
+          0.54375,
+          0.51875
+        ],
+        [
+          0.5375,
+          0.5375
+        ],
+        [
+          0.5625,
+          0.55
+        ]
+      ]
+    },
+    "forest-butterfly": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/22-forest-butterfly/airborne-redraw-keyposes.png",
+      "width": 108,
+      "height": 86,
+      "baseline": 138,
+      "reach": 4,
+      "anchors": [
+        [
+          0.5375,
+          0.525
+        ],
+        [
+          0.51875,
+          0.58125
+        ],
+        [
+          0.56875,
+          0.55
+        ],
+        [
+          0.5625,
+          0.5625
+        ],
+        [
+          0.44375,
+          0.59375
+        ],
+        [
+          0.54375,
+          0.5375
+        ]
+      ]
+    },
+    "forest-hornet": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/23-forest-hornet/airborne-redraw-keyposes.png",
+      "width": 106,
+      "height": 86,
+      "baseline": 138,
+      "reach": 5,
+      "anchors": [
+        [
+          0.5375,
+          0.4875
+        ],
+        [
+          0.54375,
+          0.53125
+        ],
+        [
+          0.5375,
+          0.4875
+        ],
+        [
+          0.55,
+          0.54375
+        ],
+        [
+          0.55,
+          0.54375
+        ],
+        [
+          0.53125,
+          0.5
+        ]
+      ]
+    },
+    "forest-firefly": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/24-forest-firefly/airborne-redraw-keyposes.png",
+      "width": 98,
+      "height": 80,
+      "baseline": 138,
+      "reach": 5,
+      "anchors": [
+        [
+          0.50625,
+          0.53125
+        ],
+        [
+          0.55,
+          0.4875
+        ],
+        [
+          0.53125,
+          0.51875
+        ],
+        [
+          0.55,
+          0.5375
+        ],
+        [
+          0.49375,
+          0.55
+        ],
+        [
+          0.575,
+          0.5375
+        ]
+      ]
+    },
+    "castle-imp": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/16-castle-imp/airborne-redraw-keyposes.png",
+      "width": 113,
+      "height": 92,
+      "baseline": 138,
+      "reach": 6,
+      "anchors": [
+        [
+          0.54375,
+          0.5125
+        ],
+        [
+          0.5125,
+          0.55
+        ],
+        [
+          0.51875,
+          0.5375
+        ],
+        [
+          0.50625,
+          0.53125
+        ],
+        [
+          0.4875,
+          0.525
+        ],
+        [
+          0.5125,
+          0.53125
+        ]
+      ]
+    },
+    "castle-eye": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/25-castle-eye/airborne-redraw-keyposes.png",
+      "width": 91,
+      "height": 91,
+      "baseline": 139,
+      "reach": 5,
+      "anchors": [
+        [
+          0.49375,
+          0.43125
+        ],
+        [
+          0.4875,
+          0.45625
+        ],
+        [
+          0.46875,
+          0.44375
+        ],
+        [
+          0.51875,
+          0.4625
+        ],
+        [
+          0.39375,
+          0.5125
+        ],
+        [
+          0.4625,
+          0.4625
+        ]
+      ]
+    },
+    "castle-wraith": {
+      "source": "../../game/asset/pixel/character/monster/icon/source/26-castle-wraith/airborne-redraw-keyposes.png",
+      "width": 115,
+      "height": 78,
+      "baseline": 138,
+      "reach": 5,
+      "anchors": [
+        [
+          0.53125,
+          0.54375
+        ],
+        [
+          0.55,
+          0.54375
+        ],
+        [
+          0.53125,
+          0.54375
+        ],
+        [
+          0.5375,
+          0.53125
+        ],
+        [
+          0.4625,
+          0.5125
+        ],
+        [
+          0.55,
+          0.51875
+        ]
+      ]
+    }
+  },
+  "prompts": {
+    "cave-bat": "ORE BAT. Compact broad-eared slate-violet cave bat; a short blunt armored muzzle with one small mint slit far under a brow, never a skull. One large slate plate above the brow and two trapezoidal cheek plates. Two broad mineral-membrane crescent wings with thick serrated slate ends and a single chunky cyan ore seam each. Tucked paw pair. Indigo with desaturated mauve, one cyan accent. Strike is a controlled wing-fold headlong ram, eyes and broad ear tips stay recognizable.",
+    "cave-moth": "SPORE MOTH. Short triangular helmet face with narrow amber slit, ochre and dark smoky terracotta. Four compact shelf-fungus wings, no cartoon spots and no intricate veins: top pair has one dark copper concentric chevron each, lower pair broad pale-edged shadow shapes. Hunched central armored velvet body with two short blunt scooped antenna. Wide purposeful wing scythe at contact. Shape reads as a masked moth, not a humanoid and not a pet.",
+    "cave-wisp": "MINE WISP. Airborne old practical mine lantern, compact beveled trapezoidal brass, iron-ribbed silhouette, one broken medium-sized carrying loop, three diagonal graphite cage plates, smoky cyan glass revealing a cold narrow angular core shape. Two short contained teal flames extend back at the base like thrust. Headless enchanted machine, unanthropomorphized. Consistent palette of dull antique brass, cold dark steel, cyan core. Impact lunges forward along the glass direction, without detaching anything.",
+    "forest-butterfly": "LEAF BLADE. Armored forest butterfly with a narrow angular dark juniper-bladed leaf mask, a small pale yellow eye slit, two wide jade/olive leaf wings with broad angular cuts along their tips and one decisive pale midrib each. The body is short and plated, folded close; no smile. Pale bone green on the tips and dark green beneath. At contact, a near-wing leaf blade slashes to the right, attached to the short body. Recognizable as one butterfly shape with a leaf character.",
+    "forest-hornet": "THORN HORNET. Compact but long horizontal armored wasp with black/slate beetle plates, a narrow copper helmet visor, two bold ochre warning bands, two frost-gray tapered crystal wings and a prominent dark amber stinger like a small lance. Simple folded pair of armored front limbs and short antenna spikes. No realistic insect anatomy; silhouette crisp and strongly differentiated from the butterfly. Impact: when its body curls, show that the pointed stinger actually thrusts right. Deep navy, aged brass and honey-copper accents.",
+    "forest-firefly": "FOREST FIREFLY. Small dark knotwood mask in side profile, horizontal pale moss eye slit under a simple angular bark brow, compact charcoal body and oversized split-chartreuse teardrop seed lantern held by three bony bark plates. Two slate-turquoise folded wings droop in the silhouette like carved feather armor with squared edges. Two short twig fork prongs. Neither cartoon eyes nor wasp stripes. Attack leads with the sharply canted seed; only three chunky shades plus accent light, no glow halo.",
+    "castle-imp": "GARGOYLE SCOUT. SD military demon gargoyle with a compact horned stonemason helmet head, short black beak-shaped visor with thin garnet slit, broad shoulders, two chunky folded slate arms with mitten-like claw blocks, tiny legs and a pair of angular old burgundy stained-glass wings with dark stone mullions. Semi-upright perched pose while airborne, taller than the cave bat and with obvious arms. Deep neutral stone, muted garnet accents. Combat pose is a sharp rightward double claw rake with a braced short body.",
+    "castle-eye": "CHAIN EYE. Wingless hovering iron ward device in a compact faceted hexagonal iron housing with pointed crown, thin dull-violet geometric frame and a single purple slit inside a wide black aperture (think an optical sensor, not a lively eyeball). One chunky short chain of three iron links and a weighted angular seal. Purple-gray steel with silver planes and one piercing magenta line. The device leans forward and swings the iron chain to the right at contact. Pure functional closed armor with no facial expression.",
+    "castle-wraith": "CRIMSON WRAITH. Compact SD masked enemy reaper. Oversized tightly pulled deep wine hood and a smooth angular bone half-visor with two very narrow black openings, no skull shape or mouth. Small dark cuirass, short torn robe in large planes and a matte solid metal sickle held continuously in a gloved hand. Two structured trailing cloth panels and no bird wings. Sturdy but short side-profile body. Deep burgundy, bone, charcoal and muted metal. Deliberate rightward sickle swing at contact; avoid making a mascot."
+  }
+}

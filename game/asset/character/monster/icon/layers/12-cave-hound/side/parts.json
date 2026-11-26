@@ -1,0 +1,15 @@
+{
+  "direction": "side-right",
+  "source": "OpenAI ImageGen (built-in)",
+  "usage": "Editable design references. The game animates the separately authored connected pose atlas.",
+  "parts": [
+    "head-and-neck.png",
+    "body.png",
+    "tail.png",
+    "mineral-mane.png",
+    "near-foreleg.png",
+    "far-foreleg.png",
+    "near-hindleg.png",
+    "far-hindleg.png"
+  ]
+}

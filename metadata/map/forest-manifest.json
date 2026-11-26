@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "map_count": 3,
+  "maps": [
+    {
+      "id": "forest-0",
+      "number": 0,
+      "name": "이끼 오솔길",
+      "file": "asset/map/stage/main/forest/forest-0.png",
+      "category": "battle",
+      "tier": 1,
+      "columns": 9,
+      "rows": 7,
+      "cell_size": [
+        64,
+        64
+      ],
+      "metadata": "metadata/map/forest-0.json"
+    },
+    {
+      "id": "forest-1",
+      "number": 1,
+      "name": "물굽이 숲길",
+      "file": "asset/map/stage/main/forest/forest-1.png",
+      "category": "battle",
+      "tier": 2,
+      "columns": 10,
+      "rows": 7,
+      "cell_size": [
+        64,
+        64
+      ],
+      "metadata": "metadata/map/forest-1.json"
+    },
+    {
+      "id": "forest-2",
+      "number": 2,
+      "name": "고목의 제단",
+      "file": "asset/map/stage/main/forest/forest-2.png",
+      "category": "boss",
+      "tier": 3,
+      "columns": 9,
+      "rows": 7,
+      "cell_size": [
+        64,
+        64
+      ],
+      "metadata": "metadata/map/forest-2.json"
+    }
+  ]
+}
