@@ -1,0 +1,173 @@
+{
+  "id": "bastion",
+  "name": "철벽 수문장",
+  "cell_size": [
+    320,
+    320
+  ],
+  "pivot": [
+    160,
+    288
+  ],
+  "fps": 16,
+  "frames_per_direction": 16,
+  "authoring_tool": "tools/build_defender_sprites.py",
+  "source": "asset/character/player/icon/source/bastion/turnaround-reference.png",
+  "source_sha256": "b4ccbe950e59f22f43371db59b78c13514980a2710f7642bc1e0f288eb4afaeb",
+  "guides": "asset/character/player/icon/source/bastion/rig-guides-reference.json",
+  "views": {
+    "front": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/bastion/front/reference-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "shield-arm",
+          "shield",
+          "hand",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          166,
+          214
+        ],
+        "grip": [
+          176,
+          228
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/bastion/front/reference-attack-07",
+        "order": [
+          "boots",
+          "repair",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "arm-underlay",
+          "shield-arm",
+          "shield",
+          "hand",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          166,
+          216
+        ],
+        "grip": [
+          186,
+          240
+        ]
+      }
+    },
+    "back": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/bastion/back/reference-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "shield-arm",
+          "shield",
+          "hand",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          142,
+          214
+        ],
+        "grip": [
+          120,
+          228
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/bastion/back/reference-attack-07",
+        "order": [
+          "arm-underlay",
+          "shield-arm",
+          "shield",
+          "hand",
+          "boot-socket",
+          "boots",
+          "repair",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          142,
+          210
+        ],
+        "grip": [
+          112,
+          216
+        ]
+      }
+    },
+    "side": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/bastion/side/reference-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "shield-arm",
+          "shield",
+          "hand",
+          "back-hair",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          162,
+          214
+        ],
+        "grip": [
+          180,
+          230
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/bastion/side/reference-attack-07",
+        "order": [
+          "boot-socket",
+          "boots",
+          "repair",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "arm-underlay",
+          "shield-arm",
+          "shield",
+          "hand",
+          "back-hair",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          168,
+          212
+        ],
+        "grip": [
+          204,
+          222
+        ]
+      }
+    }
+  },
+  "source_columns": [
+    0,
+    1,
+    3
+  ]
+}

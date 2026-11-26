@@ -1,0 +1,78 @@
+{
+  "id": "ash-reaper",
+  "name": "회색 집행자",
+  "authoring_tool": "tools/build_guard_sprites.py",
+  "method": "whole_cels",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "start",
+    "windup",
+    "impact",
+    "follow-through",
+    "settle"
+  ],
+  "cel_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/ash-reaper/pixel-standard-v2/front.png",
+      "sha256": "450ff48e0a7dc7b3a0edf9323c0bb32b1a414718ade2b8491bdd5bb0c2c8706a"
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/ash-reaper/pixel-standard-v2/back.png",
+      "sha256": "43a1b907c8ebcfbd27b590b23aa5e8fc95d10a9091a34cb39af2821bacff7db5"
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/ash-reaper/pixel-standard-v2/side.png",
+      "sha256": "1dcd89e9bec351b0564301df5a8369fb85594d4726e251febb245d4996dc30d1"
+    }
+  },
+  "registration": {
+    "method": "registered_strips",
+    "rows": 6
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "id": "rune-bastion",
+  "name": "결계 대장",
+  "cell_size": [
+    320,
+    320
+  ],
+  "pivot": [
+    160,
+    288
+  ],
+  "fps": 16,
+  "frames_per_direction": 16,
+  "authoring_tool": "tools/build_defender_sprites.py",
+  "source": "asset/character/player/icon/source/rune-bastion/turnaround-unified-sd.png",
+  "source_sha256": "37ccb9b397b9163fcd2a3672a7ad92a320379d4a69cac73dfbaee544e71b11e4",
+  "guides": "asset/character/player/icon/source/rune-bastion/rig-guides-unified-sd.json",
+  "views": {
+    "front": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/rune-bastion/front/unified-sd-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          170,
+          216
+        ],
+        "grip": [
+          190,
+          226
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/rune-bastion/front/unified-sd-attack-07",
+        "order": [
+          "boot-socket",
+          "boots",
+          "repair",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "arm-underlay",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          174,
+          216
+        ],
+        "grip": [
+          210,
+          234
+        ]
+      }
+    },
+    "back": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/rune-bastion/back/unified-sd-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          150,
+          216
+        ],
+        "grip": [
+          132,
+          226
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/rune-bastion/back/unified-sd-attack-07",
+        "order": [
+          "arm-underlay",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "boot-socket",
+          "boots",
+          "repair",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          146,
+          212
+        ],
+        "grip": [
+          112,
+          206
+        ]
+      }
+    },
+    "side": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/rune-bastion/side/side-redraw-v2-idle-00",
+        "order": [
+          "composite"
+        ],
+        "source": "asset/character/player/icon/source/rune-bastion/side-redraw-v2.png",
+        "source_sha256": "3740e6c3b42e7554fc0eb81a72583c462e63aba716642dfe77cdefa67efa1031",
+        "cel_order": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/rune-bastion/side/side-redraw-v2-attack-07",
+        "order": [
+          "composite"
+        ],
+        "source": "asset/character/player/icon/source/rune-bastion/side-redraw-v2.png",
+        "source_sha256": "3740e6c3b42e7554fc0eb81a72583c462e63aba716642dfe77cdefa67efa1031",
+        "cel_order": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "weapon_motion": "authored_keyframes"
+}

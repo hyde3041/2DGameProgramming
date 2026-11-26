@@ -1,0 +1,60 @@
+{
+  "id": "1-guardian",
+  "tool": "Codex built-in imagegen",
+  "builder": "python tools/build_guardian_hd_pixel.py --apply",
+  "native_cell": [
+    160,
+    160
+  ],
+  "foot_pivot": [
+    80,
+    144
+  ],
+  "runtime_cell": [
+    320,
+    320
+  ],
+  "frames": 16,
+  "fps": 16,
+  "hit_frame": 8,
+  "source_cell_order": [
+    "idle",
+    "prepare",
+    "high guard",
+    "shield push",
+    "follow through",
+    "settle"
+  ],
+  "views": {
+    "front": {
+      "source": "game/asset/character/player/icon/source/guardian/pixel-standard-v1/front.png",
+      "image_inputs": [
+        ".build/guardian-pixel-standard-qa/guardian-front-original.png",
+        ".build/guardian-pixel-standard-qa/defender-pixel-reference.png"
+      ],
+      "alpha_threshold": 128,
+      "uniform_scale": 0.20887728459530025,
+      "prompt": "New original pixel art sheet of our existing Basic Guardian using image 1 as exact identity and body scale reference. Image 2 shows the level of crisp detail of the other heroes in her game; use it for material shading and pixel quality only. Retain her ash silver asymmetrical bob and distinctive central charcoal lock, warm red-brown eyes, steel navy armor with small crimson strips, cream coat tabs and dark layered short boots. Compact round SD skull below hair, cute short round jaw, small nose and readable near eye. Keep proportions and same polished identity through all cels. Two original held props: large maroon/silver kite shield with ivory inlaid motifs and low blunt asymmetric mace in dark grey/burgundy. Shield is always in anatomical left hand, mace in right. Mace arm stays relaxed low beside her hip in every pose. ONLY THE SHIELD ARM moves substantially. Both props held continuously and close to correct hands. Full body and complete hair and gear visible in every island. One shield and one mace per pose. Match exact original chin-to-sole distance of about half the existing 82px tall sprite. Art style dot crisp square native pixel clusters, dark colored outlines, no blur or painterly gradient.\n\nDraw exactly SIX complete specified camera angle poses as isolated silhouettes arranged strict 3 columns by 2 rows. Same camera angle in all phases, planted two soles and identity landmarks. TOP LEFT neutral idle original posture, choose a beautiful soft SD face; TOP MIDDLE shield begins to lift close to torso, TOP RIGHT shield held up braced close to shoulder; BOTTOM LEFT active shield presentation, vividly extend the big shield outward away from the body at chest height and then slight lean while feet and head remain almost still, BOTTOM MIDDLE draw back toward guard, BOTTOM RIGHT settle close to idle. This is a simple sword-and-shield pose demonstration by a single toy knight, no effect graphics, targets or other characters. The mace stays low at the opposite hip; never put it up, switch hands, or change design. Preserve airy gutters, identical figure scale and align all soles. Output actual RGBA transparent game sprite sheet, no backgrounds or shadows, no words or grid lines.\n\nFront in all 6. Character looks forward with both red-brown eyes visible. Shield is on SCREEN RIGHT and moves in that quadrant around chest height. Low mace on SCREEN LEFT, stays low. Same ivory tabs, steel shoulder crest and central dark lock as front reference. In bottom left let the shield face be clearly readable as it advances."
+    },
+    "back": {
+      "source": "game/asset/character/player/icon/source/guardian/pixel-standard-v1/back.png",
+      "image_inputs": [
+        ".build/guardian-pixel-standard-qa/guardian-back-original.png",
+        ".build/guardian-pixel-standard-qa/defender-pixel-reference.png"
+      ],
+      "alpha_threshold": 128,
+      "uniform_scale": 0.20151133501259447,
+      "prompt": "New original pixel art sheet of our existing Basic Guardian using image 1 as exact identity and body scale reference. Image 2 shows the level of crisp detail of the other heroes in her game; use it for material shading and pixel quality only. Retain her ash silver asymmetrical bob and distinctive central charcoal lock, warm red-brown eyes, steel navy armor with small crimson strips, cream coat tabs and dark layered short boots. Compact round SD skull below hair, cute short round jaw, small nose and readable near eye. Keep proportions and same polished identity through all cels. Two original held props: large maroon/silver kite shield with ivory inlaid motifs and low blunt asymmetric mace in dark grey/burgundy. Shield is always in anatomical left hand, mace in right. Mace arm stays relaxed low beside her hip in every pose. ONLY THE SHIELD ARM moves substantially. Both props held continuously and close to correct hands. Full body and complete hair and gear visible in every island. One shield and one mace per pose. Match exact original chin-to-sole distance of about half the existing 82px tall sprite. Art style dot crisp square native pixel clusters, dark colored outlines, no blur or painterly gradient.\n\nDraw exactly SIX complete specified camera angle poses as isolated silhouettes arranged strict 3 columns by 2 rows. Same camera angle in all phases, planted two soles and identity landmarks. TOP LEFT neutral idle original posture, choose a beautiful soft SD face; TOP MIDDLE shield begins to lift close to torso, TOP RIGHT shield held up braced close to shoulder; BOTTOM LEFT active shield presentation, vividly extend the big shield outward away from the body at chest height and then slight lean while feet and head remain almost still, BOTTOM MIDDLE draw back toward guard, BOTTOM RIGHT settle close to idle. This is a simple sword-and-shield pose demonstration by a single toy knight, no effect graphics, targets or other characters. The mace stays low at the opposite hip; never put it up, switch hands, or change design. Preserve airy gutters, identical figure scale and align all soles. Output actual RGBA transparent game sprite sheet, no backgrounds or shadows, no words or grid lines.\n\nExact rear in all 6. Show only silver underside/back of bob and back of the crimson collar. No eye or face visible. Shield on SCREEN LEFT. Its near edge rises slightly at guard and then pushes away from the camera toward the upper left, not drawn across the back. Low mace stays on SCREEN RIGHT. Same dark steel plates and ivory waistcoat tabs."
+    },
+    "side": {
+      "source": "game/asset/character/player/icon/source/guardian/pixel-standard-v1/side.png",
+      "image_inputs": [
+        ".build/guardian-pixel-standard-qa/guardian-side-original.png",
+        ".build/guardian-pixel-standard-qa/defender-pixel-reference.png"
+      ],
+      "alpha_threshold": 128,
+      "uniform_scale": 0.21333333333333335,
+      "prompt": "New original pixel art sheet of our existing Basic Guardian using image 1 as exact identity and body scale reference. Image 2 shows the level of crisp detail of the other heroes in her game; use it for material shading and pixel quality only. Retain her ash silver asymmetrical bob and distinctive central charcoal lock, warm red-brown eyes, steel navy armor with small crimson strips, cream coat tabs and dark layered short boots. Compact round SD skull below hair, cute short round jaw, small nose and readable near eye. Keep proportions and same polished identity through all cels. Two original held props: large maroon/silver kite shield with ivory inlaid motifs and low blunt asymmetric mace in dark grey/burgundy. Shield is always in anatomical left hand, mace in right. Mace arm stays relaxed low beside her hip in every pose. ONLY THE SHIELD ARM moves substantially. Both props held continuously and close to correct hands. Full body and complete hair and gear visible in every island. One shield and one mace per pose. Match exact original chin-to-sole distance of about half the existing 82px tall sprite. Art style dot crisp square native pixel clusters, dark colored outlines, no blur or painterly gradient.\n\nDraw exactly SIX complete specified camera angle poses as isolated silhouettes arranged strict 3 columns by 2 rows. Same camera angle in all phases, planted two soles and identity landmarks. TOP LEFT neutral idle original posture, choose a beautiful soft SD face; TOP MIDDLE shield begins to lift close to torso, TOP RIGHT shield held up braced close to shoulder; BOTTOM LEFT active shield presentation, vividly extend the big shield outward away from the body at chest height and then slight lean while feet and head remain almost still, BOTTOM MIDDLE draw back toward guard, BOTTOM RIGHT settle close to idle. This is a simple sword-and-shield pose demonstration by a single toy knight, no effect graphics, targets or other characters. The mace stays low at the opposite hip; never put it up, switch hands, or change design. Preserve airy gutters, identical figure scale and align all soles. Output actual RGBA transparent game sprite sheet, no backgrounds or shadows, no words or grid lines.\n\nTrue right-facing profile with a little near cheek and chest visible in the same classic side perspective as image 1, no face turn. Shield is on screen RIGHT and clearly reaches forward-right in bottom-left pose. Low mace stays beside the non-shield hand in the back-left area. One visibly planted pair of boots, both shaped softly. Tiny tucked chin and nose, almost round underlying skull. Do not use the narrow pointy silhouette from older anime profiles."
+    }
+  }
+}

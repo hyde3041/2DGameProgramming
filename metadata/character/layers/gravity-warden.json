@@ -1,0 +1,171 @@
+{
+  "id": "gravity-warden",
+  "name": "중력 수호자",
+  "cell_size": [
+    320,
+    320
+  ],
+  "pivot": [
+    160,
+    288
+  ],
+  "fps": 16,
+  "frames_per_direction": 16,
+  "authoring_tool": "tools/build_defender_sprites.py",
+  "source": "asset/character/player/icon/source/gravity-warden/turnaround-unified-sd.png",
+  "source_sha256": "2d7de943366377d48d3a3d4d6fe5b2fb6be94276e4a9b07d80412ba6bb1f6581",
+  "guides": "asset/character/player/icon/source/gravity-warden/rig-guides-unified-sd.json",
+  "views": {
+    "front": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/gravity-warden/front/unified-sd-idle-00",
+        "order": [
+          "boots",
+          "torso",
+          "opposite-arm",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          172,
+          220
+        ],
+        "grip": [
+          194,
+          236
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/gravity-warden/front/unified-sd-attack-07",
+        "order": [
+          "boot-socket",
+          "boots",
+          "repair",
+          "torso",
+          "opposite-arm",
+          "arm-underlay",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          176,
+          220
+        ],
+        "grip": [
+          214,
+          236
+        ]
+      }
+    },
+    "back": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/gravity-warden/back/unified-sd-idle-00",
+        "order": [
+          "boots",
+          "torso",
+          "opposite-arm",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          136,
+          218
+        ],
+        "grip": [
+          122,
+          234
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/gravity-warden/back/unified-sd-attack-07",
+        "order": [
+          "arm-underlay",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "boot-socket",
+          "boots",
+          "repair",
+          "torso",
+          "opposite-arm",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          132,
+          214
+        ],
+        "grip": [
+          102,
+          206
+        ]
+      }
+    },
+    "side": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/gravity-warden/side/side-redraw-v2-idle-00",
+        "order": [
+          "composite"
+        ],
+        "source": "asset/character/player/icon/source/gravity-warden/side-redraw-v2.png",
+        "source_sha256": "83effa33d5ddd0f62d63ee83f795c796a1f41db0fd8f2242856bd5774ab3c80a",
+        "cel_order": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/gravity-warden/side/side-redraw-v2-attack-07",
+        "order": [
+          "composite"
+        ],
+        "source": "asset/character/player/icon/source/gravity-warden/side-redraw-v2.png",
+        "source_sha256": "83effa33d5ddd0f62d63ee83f795c796a1f41db0fd8f2242856bd5774ab3c80a",
+        "cel_order": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "weapon_motion": "authored_keyframes"
+}

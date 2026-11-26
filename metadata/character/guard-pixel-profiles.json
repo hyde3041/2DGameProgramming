@@ -1,0 +1,885 @@
+{
+  "tool": "Codex built-in imagegen",
+  "builder": "python tools/build_guard_sprites.py",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_foot_pivot": [
+    80,
+    144
+  ],
+  "frames_per_direction": 16,
+  "fps": 16,
+  "basic_hit_frame": 7,
+  "reference_data": "https://github.com/Kengxxiao/ArknightsGameData_YoStar/blob/main/en_US/gamedata/excel/skill_table.json",
+  "existing_guard_profiles": {
+    "0-swordsman": {
+      "shop_cost": 1
+    },
+    "9-whitehair": {
+      "shop_cost": 4,
+      "reference_skill": "Ch'en S3",
+      "battle_skill_slot": 2
+    }
+  },
+  "new_profiles": {
+    "sun-hammer": {
+      "reference_skill": "Pepe S2",
+      "battle_skill_slot": 2,
+      "unlocks_at_stars": 2,
+      "native_sources": {
+        "front": {
+          "source": "asset/character/player/icon/source/sun-hammer/pixel-standard-v2/front.png",
+          "sha256": "cb8b84f33c81f4cc80f25427c9908abab543ba1cdc965e77e90e7f585074f3d9"
+        },
+        "back": {
+          "source": "asset/character/player/icon/source/sun-hammer/pixel-standard-v2/back.png",
+          "sha256": "2676839886142388adb8f8ed0b1f95e7218c5036fb7d0ad9798a4b7358df3fcb"
+        },
+        "side": {
+          "source": "asset/character/player/icon/source/sun-hammer/pixel-standard-v2/side.png",
+          "sha256": "fd50355b7f2ee5e37ee123bb5ae4824e041ae7dbe5643bdaed1dd07ee7887d13"
+        }
+      },
+      "image_input": ".build/guard-art/guard-style-benchmark.png",
+      "prompt": "Make exactly nine fully drawn independent full-body pixel game sprites of one original SD character. The attached image shows examples from our game for scale/quality ONLY. Use their exact fine native pixel density, dark blue outlines, round skull and short soft jaw, warm detailed eyes, compact two-headed stylized short torso and planted boots. Do not reuse the attached characters. Character significant silhouette starts around 80 native pixels tall. Reference scale chin-to-sole ~40 of 160 pixel canvas, same skull width and height under hair, no extreme pointy chin, pixel solid clusters, transparent RGBA. No ground, text, divided lines, effects, shadows, smoke, floors or UI. Use one uniform height consistent across all 9. Keep same hair palette, costume, gear identity, same physical grip on single prop, attached arms, posture and boot baseline across all orientations and all poses. Every image has generous clear gutters with FULL uncut hair, feet and equipment.\n\nStrict 3×3 arrangement by CAMERA COLUMNS. LEFT column EXACT FRONT (face both eyes, character looks down toward viewer). MIDDLE column EXACT BACK (back of hair and garments, zero visible face). RIGHT column RIGHT-FACING SIDE PROFILE (one near eye with round tucked chin, nose minimally defined and clearly facing screen right, no frontal turn, visible boot depth). ROW 1 relaxed original neutral standing. ROW 2 preparatory pose raising or gathering the active arm and prop, head and feet unchanged. ROW 3 same character, one brisk far reach with full expressive connected arms naturally placed, no injury, targets or other beings; this is a single character's clear movement demonstration in nine native sprite drawings. Frontal prop only in assigned hand, rear mirrors that same anatomical grip, on profile fully readable. Back near shoulder occludes farther elbow naturally. Bold clean pixel clusters, true square pixels no photoreal detail gradient.\n\nCreate an ORIGINAL young brown-skinned woman with short plum-colored curls tied with an ivory band, honey-brown eyes, cobalt/apricot tailored foundry coat, compact boots and thick brass gauntlet. She has one chunky square copper forging mallet with a sunburst indented on its face, no shield. Warm and confident, close-range sweeping demonstration. Anticipation raises the mallet behind her shoulder, reach pose extends outwards with firm both-hand contact. Moderate low-cost equipment detail.",
+      "initial_native_sources": {
+        "front": {
+          "source": "asset/character/player/icon/source/sun-hammer/pixel-standard-v1/front.png",
+          "sha256": "2656ee42a428d408b27bfdc796377fc053a042726206df7b2e56cf2f6928a6f0"
+        },
+        "back": {
+          "source": "asset/character/player/icon/source/sun-hammer/pixel-standard-v1/back.png",
+          "sha256": "a896dc173d6a48d5080ac098775a66db16a5008e02f156bc6380fce27c97e66c"
+        },
+        "side": {
+          "source": "asset/character/player/icon/source/sun-hammer/pixel-standard-v1/side.png",
+          "sha256": "af0044efb8c2c4271e373b10ee0b5cfaa3937d6d4373d98044af46bb87b330e9"
+        }
+      },
+      "motion_revision": {
+        "image_input": ".build/guard-art/guard-proportion-review.png",
+        "prompts": {
+          "motion": "Draw a PRODUCTION transparent PNG sprite sheet, 18 sprites of ONE existing original game guard, three columns and six rows, no extra drawings. Input is the game's own pose/scale reference. First column of the ref is the standard for pixel scale and underlying head/body ratio. Identify my subject by description from the ref and keep their personal costume, hair, eyes, gear and colors across all poses; never blend with adjacent characters. The new whole drawings have the clean compact chibi look from premium anime tactical game SDs: slightly larger expressive eyes with a crisp upper lid and iris, round but not oval skull, compact cheek, little tucked chin, almost no projecting nose in profile; confident, cute and clearly readable at game size. Distinctive clumped layered hair, smooth clean stepped edges, dark blue-black one-pixel contours, layered cloth and equipment with relatively flat 3–4 tone solid pixel clusters. Aim for the first character's genuine pixel art density around 82 native pixels from skull to sole and ~40 native pixels from chin to sole. Avoid airbrushed gradients, checker noise or chunky mosaic. Never distort the skull, shrink the body or scale any body part during motion. One consistent head, shoulder width, foot stance, parity, lighting and style. The motion is mostly shoulder, elbow, hand and weapon; torso weight shift just a couple pixels. Same head height and planted soles at each of six pose stages. Natural attached hands and arms with continuous grip on weapon; avoid detached components and extra fingers/limbs.\nGrid must be exact 3×6, tall portrait aspect, three aligned columns in every row. LEFT: true front (both eyes); CENTER: true back (no facial features); RIGHT: true 90-degree profile looking SCREEN RIGHT (one eye; no frontal twist or protruding chin). Same camera throughout each column. The front attack moves diagonally toward viewer and rear away from viewer, respecting anatomical handedness. In rear view hands stay naturally tucked on the far side where body overlaps them. Rows top to bottom: (1) existing neutral stance, (2) first lift from idle, (3) full anticipation, (4) contact/maximum strike, (5) follow-through at a visibly distinct lower angle, (6) active recovery bringing the weapon and posture nearly back to idle. Align each figure at its planted sole. Entire silhouette and full equipment inside each grid cell, evenly spaced clear transparent gutters, especially for wider attack poses. All 18 independent full-body raster drawings. No effects or trailing marks, no layout markers, text, ground shadow, background or other content. Use a single long portrait canvas and fill it with six rows; every row has exactly three silhouettes.\nSubject and movement: Young brown-skinned woman, plum curls tied with an ivory band, bright honey eyes, cobalt/apricot foundry coat, brass gauntlets, one short-handled square copper mallet with a sunburst stamping. Ready low, raising diagonal, fully chambered over shoulder, firm two-handed downward strike, mallet low past contact, gradually raised again towards idle.",
+          "appearance": "Edit this existing ORIGINAL game's transparent sprite atlas. Goal is a clean official-looking pixel chibi redesign of the hair, eyes and skin in the 18 existing poses. The supplied atlas is the exact edit target. Redraw those attributes as described below consistently in all cells. Hair shape and color should clearly change to the described design, and each eye is large enough to show a clean bright iris highlight at native game scale. Keep the original costume, props, colors other than hair/skin/eyes, compact short and rounded face, existing wrists and their holds, legs, coat shapes and meticulously drawn stepped navy pixel outlines, same body sizes. Preserve the original directions and motion, same full figure silhouettes from the neck down. This is an original solo character dance/motion reference with no targets or injuries. Use the same 3 columns by 6 rows, 18 complete full-body figures, uniform well separated transparent gutters with no decorative content, tall portrait about 1:2. Camera left front, center back, right exact strict right profile, and no facial features in center column. Six rows from easy neutral to preparation, drawn-in windup, extended presentation, follow-through, and return. Clean pixel edge colors, bright clearly recognizable eyes and hair, still detailed materials. No horns, animal ears, halo, logos, effects, additional outfits, background, labels or text.\nUse soft dusty rose-brown / mushroom mauve smooth medium hair, with a swept short fringe, curved strands framing the cheeks down to the collar, and the original ivory tie as a small side pin instead of the tall piled curls. Large cool clear sky-blue irises with navy upper lids. Light peach-beige skin with a small pink shade under the eyes. Keep her cobalt-and-apricot coat, brass cuffs and chunky copper mallet. In the center-column fifth pose, mallet remains in the original right hand on screen right, with the left arm on the other side; a low rightward continuation of the previous middle-column pose, not a different hand.",
+          "rear_correction": "Create ONE COLUMN of exactly SIX full-body transparent pixel-art sprites of an original female foundry mage. The attached atlas is our original sprite design. Use ONLY the center column as the visual model. Keep its exact rear view, scale, short boots, pale peach skin, wavy smoky rose-brown bob, dark blue and apricot tunic and one chunky flat copper sunburst mallet. Fix two specific character continuity errors in the new six complete drawings: (1) the small ivory bow is on the character's LEFT side, therefore on screen LEFT in every one of these true rear poses; (2) the mallet never changes hands, it is in her right hand, therefore on screen RIGHT consistently whenever it is visible. Draw all 6 pose beats top to bottom: 1 her right hand hangs normally at her right hip with head of mallet low; 2 right elbow slightly lifts so mallet tilts out; 3 right hand fully raises mallet beside her right shoulder; 4 she lowers mallet directly in front of herself out of the rear camera's view with a subtle crouch and both feet grounded; 5 same right hand now visibly stretches low and to the right in a distinct lower continuation, mallet head outward but above the soles; 6 retraction of right elbow with mallet diagonally closer to her right hip than row 5. Preserve the haircut, costume and face-free view in each of the six. One centered vertical column, very tall narrow format, clean transparent gutters, no labels, no other columns, all boots and mallets uncut, crisp chunky pixel clusters."
+        },
+        "pose_order": [
+          "idle",
+          "start",
+          "windup",
+          "impact",
+          "follow-through",
+          "settle"
+        ],
+        "registration": {
+          "method": "registered_strips",
+          "rows": 6,
+          "image_inputs": {
+            "sun-hammer.png": "1afeb4da2d68c912c279a33dc04b98aee664f083002c9df42bd29edcd9e264db",
+            "sun-hammer-rear.png": "1befaf541a791f4092a7a9ea2f7454e6b66e726f01b8ad45c62bb642e70c1653"
+          }
+        }
+      },
+      "hairstyle_revision": {
+        "tool": "Codex built-in imagegen",
+        "game_atlas": ".build/guard-hair-qa/edit/sun-hammer.png",
+        "hairstyle_reference": ".build/guard-hair-qa/reference/sun-hammer.png",
+        "prompts": {
+          "atlas": "Edit the first attached atlas of an ORIGINAL game's own chibi pixel character. The second attached picture is reference for the haircut geometry only; do not copy its character, face, outfit, figure silhouette, headgear, ornaments, animal traits, weapon or logos. Draw the hairstyle below with explicit shape and length changes in all eighteen existing full-body drawings, keeping the same single design from all sides. At the native game scale, preserve the underlying skull width, eyes, skin tone, body/drawn shoulders, boots, hand grip, original costume, colors, proportions and movement from image 1. Hair-only change, with major silhouette differences as described. Keep the eyes where they are under any bangs. Simple broad clusters of color with stepped single-pixel dark blue contours and controlled highlights, no airbrushing. Hair roots stay attached to the head and preserve its axis through the animation.\nMaintain image 1 exact matrix: three columns left true front, center true rear (no face), right exact side profile looking right. Six rows top to bottom idle stance, lift, prepare, presentation, follow-through, recovery. In every column preserve the original body and arm choreography of each row exactly; compare every cell to image 1. Sleeve and hand maintain the same anatomical grip when the body hides it naturally. No direction or timing change. All 18 figures, camera placement, proportions at stable heel line, and transparent gutters between rows. One tall portrait sheet with true transparency. No words, effects, weapons apart from original single prop where shown, surroundings, grid lines, or other graphic marks.\n\nCut in a low, slightly uneven brow-length fringe of flat, overlapping dusty cocoa-rose strands. The strand tips turn downward and can have tiny gaps. Keep the crown smooth and the sides close to the skull. Hair reaches the shoulders at the back. On one side, draw one narrow, face-framing curved lock that hangs distinctly to the collar/chest and curls in once at its tip. The other side is shorter and tucks close to the cheek. Small original cream clasp only if it stays tucked behind the hair. Eliminate the big side-parted wave, outward curls, rounded balloon-bob silhouette and the large flower-shaped accessory.",
+          "refinement": "Edit the attached original game's whole sprite atlas. Only refine the brown-haired original foundry character's haircut. Keep the same 3×6 layout, eyes (blue), face, exact skin color, body, grip, original copper mallet position and clothes. LEFT front, CENTER real rear, RIGHT strict right profile. Remove the white hair bow on ALL figures. Make the quiet dusty brown hair simple, straight and gently curved, keep the current low short fringe and crown. Hair by her anatomical left cheek (viewer-right in front) continues in one distinctly visible narrow longer strand down across the outer edge of the upper chest where it softly hooks at the bottom; this strand should look like hair, not line or bow. The opposite face edge has a clearly shorter strand at the cheek. The nape rests by shoulders, it is tucked, smooth and without outward spikes or dense separated curls. Preserve the current head proportions and all six existing poses, including the mallet in the right hand on viewer-right in every visible rear-view pose. The second reference is only to illustrate the asymmetric one-long-strand haircut geometry. No character, ornaments, clothing, hat, costume or pose copying from image 2. Maintain dark stepped pixel edges and original materials. Transparent with blank gutters, 18 whole figures, no other content.",
+          "refinement_input": ".build/guard-hair-qa/raw/sun-hammer-first.png"
+        },
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.41,
+          "selected_uniform_body_scale": 0.4059,
+          "relative_to_nominal_percent": 99,
+          "sample_body_similarity": 0.9179,
+          "raw_sha256": "4e889e4aa528d2adb277efd11974638c3b8872a478f67296c644ee64a9dd7e53",
+          "reference_sha256": {
+            "front": "59e13dfc40a88c6b5f77196aa72551a704346fefecebef8dd5a13400e03e73bf",
+            "back": "08d73ac18ca2b26cc35868f2568b4287dcc232e103f69fb96c33775823e90c24",
+            "side": "1a6cd8563f1efb12d5400f3df8cf9fec54b0976e9d9b00703737be4933af47cf"
+          }
+        }
+      },
+      "hair_texture_revision": {
+        "tool": "Codex built-in imagegen",
+        "atlas": ".build/guard-texture-qa/edit/sun-hammer.png",
+        "generated_atlas": ".build/guard-texture-qa/raw/sun-hammer.png",
+        "prompt": "Precision pixel art texture touch-up of the ORIGINAL game character in the attached transparent sprite atlas. This is a small HAIR-ONLY finish pass. Retain the exact haircut, silhouette, apparent head size, color, haircut lengths, bangs, part, braid/ponytail, face, eyes, skin and original costumes of every reference figure. Within the existing hair masses, add several short subdued bristly and broken strokes, highlights and dark tapered marks made of clean pixel clusters. Think lively hand-drawn lightly tousled strands instead of smooth broad flat hair surfaces. Make these small purposeful brush marks visible when the whole figure is 82 pixels tall. Stagger some lengths near the very ends of the existing locks by at most 1–2 native pixels. No large new clumps, lifted quiff, curls, long new wisps, scribbling over the face, dense dither noise, sparkle dots, uniform line hatch, or different hair color. The selected contour changes are V E R Y slight. Preserve the shape and readable eyes of those attached figures.\nTreat the original source as a frame-by-frame layout. Keep every original pose's clothing, gloves, held item, hand contact, whole body, feet and proportions exactly as in its cell. Keep all 18 original whole figures, the exact grid (3 columns left straight front, middle straight rear, right right-facing strict profile; 6 rows from top to bottom idle, lift, windup, contact, follow-through, return), and empty transparent gutters. One sheet with crisp controlled original pixel edges on transparent background. No other objects, effects, lettering, labels, outlines of cells, duplicate limbs or decorative marks.\n\nDusty cocoa-rose shoulder bob with low broken fringe and a single inward-curving long cheek lock. On the otherwise flat crown and nape add subdued mauve-brown broken diagonal brush groups. In front, draw two short slightly irregular line groups following the bend of the fringe. One subtly split blunt tip near the shoulder. Keep the same grounded bob length and no hair ornament.",
+        "registration": {
+          "alpha_cutoff": 192,
+          "nominal_hair_based_scale": 0.43386243386243384,
+          "selected_uniform_body_scale": 0.42518518518518517,
+          "relative_to_nominal_percent": 98,
+          "sample_body_similarity": 0.8823,
+          "raw_sha256": "8fa8355fcadd5de3f76f8c8350fd8eea581ac416bf234605d2f73861349e5cf0",
+          "reference_sha256": {
+            "front": "9d1808a3a9c3844e6f819ee4dd0c48f33b63cf8439e162f3753f5af01a69fc86",
+            "back": "77176cf4e72e87332c55706aac2eec61b61c0fa961b7b7dfcf520eba4569a3bf",
+            "side": "25974c1449cb8ddd2cd38b5cc3ff9198981ab05f46089b2ba9caa5d39994cfdc"
+          },
+          "horizontal_pose_adjustments": {
+            "side:3": {
+              "dx": -11,
+              "before": 0.5966,
+              "after": 0.9341
+            }
+          }
+        }
+      },
+      "hair_volume_revision": {
+        "tool": "Codex built-in imagegen",
+        "atlas": ".build/guard-volume-qa/edit/sun-hammer.png",
+        "generated_atlas": ".build/guard-volume-qa/raw/sun-hammer.png",
+        "prompt": "Edit the attached original chibi pixel RPG sprite atlas. Hair has too little physical volume across the crown and temples: draw a modest but clearly visible fuller haircut on the existing character. The finished silhouette should look fluffy, with body and thickness from layered curved locks. In the crown/upper sides, redraw 2–4 medium overlapping curved clumps, each rooted naturally in the part, with a small darker band under an overlapping end. Give the outer hair contour small asymmetrical undulations at the temples and back: about +2 native pixels vertically and +2 or +3 laterally where hair fans out (the figure is around 82 native pixels tall). Let a few locks lift away from the smooth scalp, not an expanded round dome. Keep large calm readable color areas and the existing fine strands. Hair volume is on top of the same small head, not scaling the torso or skull. Keep existing hair color, signature hairstyle, face size, eye position and face details, skull dimensions, eyes, skin and entire outfit. Retain original pose and boots without rescaling or recentering. Retain every non-hair element and the same hand holding each prop. Existing game pixel density with clean stepped edges, no glow or shadows on the background. Real transparent RGBA, all empty pixels have zero alpha. \nExactly the same whole-figure grid and 18 poses as input. Three columns left exact front, middle true rear, right strict right side. Six rows at rest, first lift, anticipation, contact, follow-through, settle. Same shape of hair across cameras and movement. At rear keep far limbs occluded. All props and hair uncut and contiguous, wide empty gutters. No elements outside sprites.\nDusty rose bob, blue eyes and one long cheek strand. Add an overlapping sweep over the crown and cheek-side panels; let the lower bob flare slightly at the ears with a couple of under-turned points, a few shorter layers over the nape. Keep the asymmetric single longer cheek lock and bow-free look.",
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.43386243386243384,
+          "selected_uniform_body_scale": 0.43386243386243384,
+          "relative_to_nominal_percent": 100,
+          "sample_body_similarity": 0.9008,
+          "raw_sha256": "2ec751af9c6467b64db1b156953a36194cafd7cc5020ee3ad4e341c6fca24fe1",
+          "reference_sha256": {
+            "front": "39e8ff843b82a611436a283afd7aeb904b09ff66653b31fbba92d98a579b20e0",
+            "back": "7c0f741e64531be77e7850493601a3a051be62c3b4499451cf29c20d42233b4c",
+            "side": "d4775a3019b3ddf090ee16c3468eda5e53dcd88158e4940776ed466f417e46ec"
+          },
+          "horizontal_pose_adjustments": {
+            "side:3": {
+              "dx": -10,
+              "before": 0.6406,
+              "after": 0.9662
+            }
+          }
+        }
+      }
+    },
+    "chainbreaker": {
+      "reference_skill": "Gavial the Invincible S2",
+      "battle_skill_slot": 2,
+      "unlocks_at_stars": 2,
+      "native_sources": {
+        "front": {
+          "source": "asset/character/player/icon/source/chainbreaker/early-sd/front.png",
+          "sha256": "77d3c4912d1f38afb3023190422f515f247272df755ae3c82f564e3f82a44f4d"
+        },
+        "back": {
+          "source": "asset/character/player/icon/source/chainbreaker/early-sd/back.png",
+          "sha256": "9295fee9840b5014cbe6ef94bd688d1b59fb064df7e167e692a3aab5a4b0f720"
+        },
+        "side": {
+          "source": "asset/character/player/icon/source/chainbreaker/early-sd/side.png",
+          "sha256": "5c0c6d564be152ecd18a456e46e982f6c9edf46229e65ddc115137f029c252bb"
+        }
+      },
+      "claw_art_revision": {
+        "visual_reference": "https://endfield.gryphline.com/ko-kr/news/6179",
+        "weapon": "Paired short three-bladed claw gauntlets",
+        "appearance": "Both eyes periwinkle; cropped deep-teal vest over ivory with copper fasteners",
+        "builder": "python tools/build_early_sd_redraw.py --profiles chainbreaker --apply",
+        "attack_keys": [
+          "idle",
+          "guard",
+          "windup",
+          "lead_rake",
+          "return_rake",
+          "recovery"
+        ],
+        "previous_native_sources": {
+          "front": {
+            "source": "asset/character/player/icon/source/chainbreaker/pixel-standard-v2/front.png",
+            "sha256": "dbb5307ceff1438198cf839fa02693a0535bf7a4c0514f98857eb61d830dd62e"
+          },
+          "back": {
+            "source": "asset/character/player/icon/source/chainbreaker/pixel-standard-v2/back.png",
+            "sha256": "60f0ab9ca105c784d78827aa3a4d670405d053bde0dc093674e1ba58cc3e2908"
+          },
+          "side": {
+            "source": "asset/character/player/icon/source/chainbreaker/pixel-standard-v2/side.png",
+            "sha256": "c8ebd6eb6993fce84f47e865c7fbfac4af1f0b18af8f6fdccc184454f322a6c9"
+          }
+        }
+      },
+      "image_input": ".build/guard-art/guard-style-benchmark.png",
+      "prompt": "Make exactly nine fully drawn independent full-body pixel game sprites of one original SD character. The attached image shows examples from our game for scale/quality ONLY. Use their exact fine native pixel density, dark blue outlines, round skull and short soft jaw, warm detailed eyes, compact two-headed stylized short torso and planted boots. Do not reuse the attached characters. Character significant silhouette starts around 80 native pixels tall. Reference scale chin-to-sole ~40 of 160 pixel canvas, same skull width and height under hair, no extreme pointy chin, pixel solid clusters, transparent RGBA. No ground, text, divided lines, effects, shadows, smoke, floors or UI. Use one uniform height consistent across all 9. Keep same hair palette, costume, gear identity, same physical grip on single prop, attached arms, posture and boot baseline across all orientations and all poses. Every image has generous clear gutters with FULL uncut hair, feet and equipment.\n\nStrict 3×3 arrangement by CAMERA COLUMNS. LEFT column EXACT FRONT (face both eyes, character looks down toward viewer). MIDDLE column EXACT BACK (back of hair and garments, zero visible face). RIGHT column RIGHT-FACING SIDE PROFILE (one near eye with round tucked chin, nose minimally defined and clearly facing screen right, no frontal turn, visible boot depth). ROW 1 relaxed original neutral standing. ROW 2 preparatory pose raising or gathering the active arm and prop, head and feet unchanged. ROW 3 same character, one brisk far reach with full expressive connected arms naturally placed, no injury, targets or other beings; this is a single character's clear movement demonstration in nine native sprite drawings. Frontal prop only in assigned hand, rear mirrors that same anatomical grip, on profile fully readable. Back near shoulder occludes farther elbow naturally. Bold clean pixel clusters, true square pixels no photoreal detail gradient.\n\nCreate an ORIGINAL burly woman with short teal hair and one thin braided temple, amber eyes, stone-blue overalls, amber orange winch harness with slate canvas coat tabs and iron boots. Her one oversized notched mechanical cleaver has a small winch chain integrated into the grip and a teal gear on the back of its blade. Keep the whole chain attached to the tool and spans restrained. The demonstration pulls it back near the elbow then reaches the heavy steel forward. Bold mid-tier design.",
+      "initial_native_sources": {
+        "front": {
+          "source": "asset/character/player/icon/source/chainbreaker/pixel-standard-v1/front.png",
+          "sha256": "4791ee706242263390ba7ea4a5770c9cc37042362e8d1094390c87d2d82ac8f1"
+        },
+        "back": {
+          "source": "asset/character/player/icon/source/chainbreaker/pixel-standard-v1/back.png",
+          "sha256": "81130c008d0646aaaea1bf957392c93a66e2ad714ed82cdab2de56e57d03a632"
+        },
+        "side": {
+          "source": "asset/character/player/icon/source/chainbreaker/pixel-standard-v1/side.png",
+          "sha256": "d4be92801fd0b0ad72275f5c52bfd97a4ae335da45971d2019e56bd71faef23e"
+        }
+      },
+      "motion_revision": {
+        "image_input": ".build/guard-art/guard-proportion-review.png",
+        "prompts": {
+          "motion": "Draw a PRODUCTION transparent PNG sprite sheet, 18 sprites of ONE existing original game guard, three columns and six rows, no extra drawings. Input is the game's own pose/scale reference. First column of the ref is the standard for pixel scale and underlying head/body ratio. Identify my subject by description from the ref and keep their personal costume, hair, eyes, gear and colors across all poses; never blend with adjacent characters. The new whole drawings have the clean compact chibi look from premium anime tactical game SDs: slightly larger expressive eyes with a crisp upper lid and iris, round but not oval skull, compact cheek, little tucked chin, almost no projecting nose in profile; confident, cute and clearly readable at game size. Distinctive clumped layered hair, smooth clean stepped edges, dark blue-black one-pixel contours, layered cloth and equipment with relatively flat 3–4 tone solid pixel clusters. Aim for the first character's genuine pixel art density around 82 native pixels from skull to sole and ~40 native pixels from chin to sole. Avoid airbrushed gradients, checker noise or chunky mosaic. Never distort the skull, shrink the body or scale any body part during motion. One consistent head, shoulder width, foot stance, parity, lighting and style. The motion is mostly shoulder, elbow, hand and weapon; torso weight shift just a couple pixels. Same head height and planted soles at each of six pose stages. Natural attached hands and arms with continuous grip on weapon; avoid detached components and extra fingers/limbs.\nGrid must be exact 3×6, tall portrait aspect, three aligned columns in every row. LEFT: true front (both eyes); CENTER: true back (no facial features); RIGHT: true 90-degree profile looking SCREEN RIGHT (one eye; no frontal twist or protruding chin). Same camera throughout each column. The front attack moves diagonally toward viewer and rear away from viewer, respecting anatomical handedness. In rear view hands stay naturally tucked on the far side where body overlaps them. Rows top to bottom: (1) existing neutral stance, (2) first lift from idle, (3) full anticipation, (4) contact/maximum strike, (5) follow-through at a visibly distinct lower angle, (6) active recovery bringing the weapon and posture nearly back to idle. Align each figure at its planted sole. Entire silhouette and full equipment inside each grid cell, evenly spaced clear transparent gutters, especially for wider attack poses. All 18 independent full-body raster drawings. No effects or trailing marks, no layout markers, text, ground shadow, background or other content. Use a single long portrait canvas and fill it with six rows; every row has exactly three silhouettes.\nSubject and movement: Burly woman with short swept dusty teal hair and a braided temple, amber eyes, stone-blue overalls, amber-orange winch harness, slate tabs and steel boots. One notched oversized cleaver with a teal gear and a small chain integrated into its grip. Start low, lift near the hip, pull blade back with bent elbow, cross-body reach, cleaver hangs low after the swing, elbow draws halfway back. No loose chain.",
+          "appearance": "Edit this existing ORIGINAL game's transparent sprite atlas. Goal is a clean official-looking pixel chibi redesign of the hair, eyes and skin in the 18 existing poses. The supplied atlas is the exact edit target. Redraw those attributes as described below consistently in all cells. Hair shape and color should clearly change to the described design, and each eye is large enough to show a clean bright iris highlight at native game scale. Keep the original costume, props, colors other than hair/skin/eyes, compact short and rounded face, existing wrists and their holds, legs, coat shapes and meticulously drawn stepped navy pixel outlines, same body sizes. Preserve the original directions and motion, same full figure silhouettes from the neck down. This is an original solo character dance/motion reference with no targets or injuries. Use the same 3 columns by 6 rows, 18 complete full-body figures, uniform well separated transparent gutters with no decorative content, tall portrait about 1:2. Camera left front, center back, right exact strict right profile, and no facial features in center column. Six rows from easy neutral to preparation, drawn-in windup, extended presentation, follow-through, and return. Clean pixel edge colors, bright clearly recognizable eyes and hair, still detailed materials. No horns, animal ears, halo, logos, effects, additional outfits, background, labels or text.\nUse dark moss/olive green, not teal, as the hair's main color, with a high compact tied-back ponytail, thick swept diagonal bangs, and her original thin temple braid. Golden yellow-amber irises. Warm light beige skin with a slight healthy tan undertone. Keep the original orange winch harness, stone-blue overalls and her one gear-like cleaver. Keep the blade a little above the boot soles in the fifth right-facing pose."
+        },
+        "pose_order": [
+          "idle",
+          "start",
+          "windup",
+          "impact",
+          "follow-through",
+          "settle"
+        ],
+        "registration": {
+          "rows": 6,
+          "alpha_cutoff": 128,
+          "authoring_scale": 0.3025830258302583,
+          "raw_sha256": "b989e0494c8c9214ebe0c33a66173e8b54b0e0ff6e8e8a6b93b5cf9878959707"
+        }
+      },
+      "hairstyle_revision": {
+        "tool": "Codex built-in imagegen",
+        "game_atlas": ".build/guard-hair-qa/edit/chainbreaker.png",
+        "hairstyle_reference": ".build/guard-hair-qa/reference/chainbreaker.png",
+        "prompts": {
+          "atlas": "Edit the first attached atlas of an ORIGINAL game's own chibi pixel character. The second attached picture is reference for the haircut geometry only; do not copy its character, face, outfit, figure silhouette, headgear, ornaments, animal traits, weapon or logos. Draw the hairstyle below with explicit shape and length changes in all eighteen existing full-body drawings, keeping the same single design from all sides. At the native game scale, preserve the underlying skull width, eyes, skin tone, body/drawn shoulders, boots, hand grip, original costume, colors, proportions and movement from image 1. Hair-only change, with major silhouette differences as described. Keep the eyes where they are under any bangs. Simple broad clusters of color with stepped single-pixel dark blue contours and controlled highlights, no airbrushing. Hair roots stay attached to the head and preserve its axis through the animation.\nMaintain image 1 exact matrix: three columns left true front, center true rear (no face), right exact side profile looking right. Six rows top to bottom idle stance, lift, prepare, presentation, follow-through, recovery. In every column preserve the original body and arm choreography of each row exactly; compare every cell to image 1. Sleeve and hand maintain the same anatomical grip when the body hides it naturally. No direction or timing change. All 18 figures, camera placement, proportions at stable heel line, and transparent gutters between rows. One tall portrait sheet with true transparency. No words, effects, weapons apart from original single prop where shown, surroundings, grid lines, or other graphic marks.\n\nMake the olive-black hair gather into one clearly raised topknot/loop on the upper back of the skull, with a substantial high ponytail hanging down behind the shoulder. The ponytail has two or three long dark flat tapered locks, clearly readable on back and side. At the forehead, use a heavy broad flat slightly slanted fringe with three large overlapping chunks ending near the brow, and a longer straight wedge at that outer cheek. Keep the original narrow temple braid secondary. Eliminate short windswept crown spikes and low close-cropped back. Keep front head scale; the actual tied hair should extend above it."
+        },
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.351931330472103,
+          "selected_uniform_body_scale": 0.39169957081545065,
+          "relative_to_nominal_percent": 105,
+          "sample_body_similarity": 0.8547,
+          "raw_sha256": "4e5abaa0bc3480f1f24856b68a5a0fe63f2ef3885cae528594ac3fd32e88f33b",
+          "reference_sha256": {
+            "front": "e692621ab29a067bf697c290818601c67227c17afb2d9a249963ab704903fd30",
+            "back": "9704bf712c0e58a04b454f72e0b4c8ce2e33b7a2715fdb27d3263fefeee754be",
+            "side": "983143db93fb6857ce24008ad2c3300200d60f9ad9a89a48bbb5a50fd98cd34e"
+          },
+          "automatic_scale": 0.36952789699570815,
+          "larger_body_calibration_percent": 6,
+          "per_cel_alpha_cutoffs": {
+            "side.follow-through": 240
+          }
+        }
+      },
+      "hair_texture_revision": {
+        "tool": "Codex built-in imagegen",
+        "atlas": ".build/guard-texture-qa/edit/chainbreaker.png",
+        "generated_atlas": ".build/guard-texture-qa/raw/chainbreaker.png",
+        "prompt": "Precision pixel art texture touch-up of the ORIGINAL game character in the attached transparent sprite atlas. This is a small HAIR-ONLY finish pass. Retain the exact haircut, silhouette, apparent head size, color, haircut lengths, bangs, part, braid/ponytail, face, eyes, skin and original costumes of every reference figure. Within the existing hair masses, add several short subdued bristly and broken strokes, highlights and dark tapered marks made of clean pixel clusters. Think lively hand-drawn lightly tousled strands instead of smooth broad flat hair surfaces. Make these small purposeful brush marks visible when the whole figure is 82 pixels tall. Stagger some lengths near the very ends of the existing locks by at most 1–2 native pixels. No large new clumps, lifted quiff, curls, long new wisps, scribbling over the face, dense dither noise, sparkle dots, uniform line hatch, or different hair color. The selected contour changes are V E R Y slight. Preserve the shape and readable eyes of those attached figures.\nTreat the original source as a frame-by-frame layout. Keep every original pose's clothing, gloves, held item, hand contact, whole body, feet and proportions exactly as in its cell. Keep all 18 original whole figures, the exact grid (3 columns left straight front, middle straight rear, right right-facing strict profile; 6 rows from top to bottom idle, lift, windup, contact, follow-through, return), and empty transparent gutters. One sheet with crisp controlled original pixel edges on transparent background. No other objects, effects, lettering, labels, outlines of cells, duplicate limbs or decorative marks.\n\nDark olive hair with a high knotted loop, heavy low fringe, thin original temple braid and a long heavy ponytail. Add short rough olive highlight strokes down the tail along its original three locks, and two restrained scuffed lines where the fringe bends at the root. Separate only one or two tiny tips at the lower end of the ponytail. Same height and sweep, same braid and tied loop.",
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.3867924528301887,
+          "selected_uniform_body_scale": 0.4216037735849057,
+          "relative_to_nominal_percent": 109,
+          "sample_body_similarity": 0.9353,
+          "raw_sha256": "ce58c99ecdcd0815034b9e200ce782df834643ddbf152c18837126b479c911da",
+          "reference_sha256": {
+            "front": "544dc603cda77673602e3d65fdd41d759697406af58925d02a48fcb222b0f182",
+            "back": "c0d3f6f0962bfcbfa5fe1614a14e9682b4045de370a29d3b8bba6a4ca9b8193c",
+            "side": "a6974242ce390c11bfe9d9584902b162b949848041236dc47c90c12741afc2da"
+          }
+        }
+      },
+      "hair_volume_revision": {
+        "tool": "Codex built-in imagegen",
+        "atlas": ".build/guard-volume-qa/edit/chainbreaker.png",
+        "generated_atlas": ".build/guard-volume-qa/raw/chainbreaker.png",
+        "prompt": "Edit the attached original chibi pixel RPG sprite atlas. Hair has too little physical volume across the crown and temples: draw a modest but clearly visible fuller haircut on the existing character. The finished silhouette should look fluffy, with body and thickness from layered curved locks. In the crown/upper sides, redraw 2–4 medium overlapping curved clumps, each rooted naturally in the part, with a small darker band under an overlapping end. Give the outer hair contour small asymmetrical undulations at the temples and back: about +2 native pixels vertically and +2 or +3 laterally where hair fans out (the figure is around 82 native pixels tall). Let a few locks lift away from the smooth scalp, not an expanded round dome. Keep large calm readable color areas and the existing fine strands. Hair volume is on top of the same small head, not scaling the torso or skull. Keep existing hair color, signature hairstyle, face size, eye position and face details, skull dimensions, eyes, skin and entire outfit. Retain original pose and boots without rescaling or recentering. Retain every non-hair element and the same hand holding each prop. Existing game pixel density with clean stepped edges, no glow or shadows on the background. Real transparent RGBA, all empty pixels have zero alpha. \nExactly the same whole-figure grid and 18 poses as input. Three columns left exact front, middle true rear, right strict right side. Six rows at rest, first lift, anticipation, contact, follow-through, settle. Same shape of hair across cameras and movement. At rear keep far limbs occluded. All props and hair uncut and contiguous, wide empty gutters. No elements outside sprites.\nOlive topknot and long tied ponytail. Lift the roots between knot and fringe, add a small outward-weighted arc on either side of the unbound hair and broaden the ponytail's midsection with an overlapping curved inner lock. Keep the readable knot opening, same ponytail length and chunky low fringe. Keep temple braid distinct.",
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.3904761904761905,
+          "selected_uniform_body_scale": 0.4295238095238096,
+          "relative_to_nominal_percent": 110,
+          "sample_body_similarity": 0.9251,
+          "raw_sha256": "4f347f751e9525a696d2d9a1bbfb4b55ffda8f9a85e000394377cdc4de285df9",
+          "reference_sha256": {
+            "front": "9aeb510a5312a75a1dd93c1ebb8c5b9d03a14473be83ee6d38865dd99ad2c946",
+            "back": "5aea286828634e5cd8b5c76b892304c508d744d163b0f2016b44b06fce590824",
+            "side": "14acc3a8548db6936f63f70aba6fe0d07e0267f3a6b002c9bbb9d9506265b472"
+          },
+          "horizontal_pose_adjustments": {}
+        }
+      }
+    },
+    "ash-reaper": {
+      "reference_skill": "Executor the Ex Foedere S3",
+      "battle_skill_slot": 2,
+      "unlocks_at_stars": 2,
+      "native_sources": {
+        "front": {
+          "source": "asset/character/player/icon/source/ash-reaper/pixel-standard-v2/front.png",
+          "sha256": "450ff48e0a7dc7b3a0edf9323c0bb32b1a414718ade2b8491bdd5bb0c2c8706a"
+        },
+        "back": {
+          "source": "asset/character/player/icon/source/ash-reaper/pixel-standard-v2/back.png",
+          "sha256": "43a1b907c8ebcfbd27b590b23aa5e8fc95d10a9091a34cb39af2821bacff7db5"
+        },
+        "side": {
+          "source": "asset/character/player/icon/source/ash-reaper/pixel-standard-v2/side.png",
+          "sha256": "1dcd89e9bec351b0564301df5a8369fb85594d4726e251febb245d4996dc30d1"
+        }
+      },
+      "image_input": ".build/guard-art/guard-style-benchmark.png",
+      "prompt": "Make exactly nine fully drawn independent full-body pixel game sprites of one original SD character. The attached image shows examples from our game for scale/quality ONLY. Use their exact fine native pixel density, dark blue outlines, round skull and short soft jaw, warm detailed eyes, compact two-headed stylized short torso and planted boots. Do not reuse the attached characters. Character significant silhouette starts around 80 native pixels tall. Reference scale chin-to-sole ~40 of 160 pixel canvas, same skull width and height under hair, no extreme pointy chin, pixel solid clusters, transparent RGBA. No ground, text, divided lines, effects, shadows, smoke, floors or UI. Use one uniform height consistent across all 9. Keep same hair palette, costume, gear identity, same physical grip on single prop, attached arms, posture and boot baseline across all orientations and all poses. Every image has generous clear gutters with FULL uncut hair, feet and equipment.\n\nStrict 3×3 arrangement by CAMERA COLUMNS. LEFT column EXACT FRONT (face both eyes, character looks down toward viewer). MIDDLE column EXACT BACK (back of hair and garments, zero visible face). RIGHT column RIGHT-FACING SIDE PROFILE (one near eye with round tucked chin, nose minimally defined and clearly facing screen right, no frontal turn, visible boot depth). ROW 1 relaxed original neutral standing. ROW 2 preparatory pose raising or gathering the active arm and prop, head and feet unchanged. ROW 3 same character, one brisk far reach with full expressive connected arms naturally placed, no injury, targets or other beings; this is a single character's clear movement demonstration in nine native sprite drawings. Frontal prop only in assigned hand, rear mirrors that same anatomical grip, on profile fully readable. Back near shoulder occludes farther elbow naturally. Bold clean pixel clusters, true square pixels no photoreal detail gradient.\n\nCreate an ORIGINAL slender athletic man with charcoal cropped hair swept upward, icy grey eyes, smoky ink blue and dusty mauve high-collar vest, pale gray sash and plated walking boots. His signature one crescent-ended iron scythe has a dark round shaft and a delicate smoky purple edge. In preparation he angles it close to his own shoulder, at reach he extends the scythe out in a demonstrative sweep. Keep dark-violet color language and same original subtle face. Strong mid-tier equipment.",
+      "initial_native_sources": {
+        "front": {
+          "source": "asset/character/player/icon/source/ash-reaper/pixel-standard-v1/front.png",
+          "sha256": "f78b2a5a73870c5b1cba0b65524884839c2328c2457cffca82f5d6f688063bb7"
+        },
+        "back": {
+          "source": "asset/character/player/icon/source/ash-reaper/pixel-standard-v1/back.png",
+          "sha256": "bd2b6654f0207db39825b3ccd7b9d6e988405495a2f8db3720136f5839f01aa0"
+        },
+        "side": {
+          "source": "asset/character/player/icon/source/ash-reaper/pixel-standard-v1/side.png",
+          "sha256": "9131826a49b711556930b7aef0d1e93666a56bbf3d9d0418605f93e1e36d4555"
+        }
+      },
+      "motion_revision": {
+        "image_input": ".build/guard-art/guard-proportion-review.png",
+        "prompts": {
+          "motion": "Draw a PRODUCTION transparent PNG sprite sheet, 18 sprites of ONE existing original game guard, three columns and six rows, no extra drawings. Input is the game's own pose/scale reference. First column of the ref is the standard for pixel scale and underlying head/body ratio. Identify my subject by description from the ref and keep their personal costume, hair, eyes, gear and colors across all poses; never blend with adjacent characters. The new whole drawings have the clean compact chibi look from premium anime tactical game SDs: slightly larger expressive eyes with a crisp upper lid and iris, round but not oval skull, compact cheek, little tucked chin, almost no projecting nose in profile; confident, cute and clearly readable at game size. Distinctive clumped layered hair, smooth clean stepped edges, dark blue-black one-pixel contours, layered cloth and equipment with relatively flat 3–4 tone solid pixel clusters. Aim for the first character's genuine pixel art density around 82 native pixels from skull to sole and ~40 native pixels from chin to sole. Avoid airbrushed gradients, checker noise or chunky mosaic. Never distort the skull, shrink the body or scale any body part during motion. One consistent head, shoulder width, foot stance, parity, lighting and style. The motion is mostly shoulder, elbow, hand and weapon; torso weight shift just a couple pixels. Same head height and planted soles at each of six pose stages. Natural attached hands and arms with continuous grip on weapon; avoid detached components and extra fingers/limbs.\nGrid must be exact 3×6, tall portrait aspect, three aligned columns in every row. LEFT: true front (both eyes); CENTER: true back (no facial features); RIGHT: true 90-degree profile looking SCREEN RIGHT (one eye; no frontal twist or protruding chin). Same camera throughout each column. The front attack moves diagonally toward viewer and rear away from viewer, respecting anatomical handedness. In rear view hands stay naturally tucked on the far side where body overlaps them. Rows top to bottom: (1) existing neutral stance, (2) first lift from idle, (3) full anticipation, (4) contact/maximum strike, (5) follow-through at a visibly distinct lower angle, (6) active recovery bringing the weapon and posture nearly back to idle. Align each figure at its planted sole. Entire silhouette and full equipment inside each grid cell, evenly spaced clear transparent gutters, especially for wider attack poses. All 18 independent full-body raster drawings. No effects or trailing marks, no layout markers, text, ground shadow, background or other content. Use a single long portrait canvas and fill it with six rows; every row has exactly three silhouettes.\nSubject and movement: Slender athletic man with charcoal cropped hair swept upward, icy gray eyes, smoky blue and dusty mauve high-collar vest, pale gray sash and plated boots. One crescent iron scythe with a dark shaft and restrained purple edge. Held upright at rest, tip lowers diagonally, shaft cocks near shoulder, crescent arcs at full reach with both hands gripping, finishes low across opposite side, draws back halfway to upright.",
+          "appearance": "Edit this existing ORIGINAL game's transparent sprite atlas. Goal is a clean official-looking pixel chibi redesign of the hair, eyes and skin in the 18 existing poses. The supplied atlas is the exact edit target. Redraw those attributes as described below consistently in all cells. Hair shape and color should clearly change to the described design, and each eye is large enough to show a clean bright iris highlight at native game scale. Keep the original costume, props, colors other than hair/skin/eyes, compact short and rounded face, existing wrists and their holds, legs, coat shapes and meticulously drawn stepped navy pixel outlines, same body sizes. Preserve the original directions and motion, same full figure silhouettes from the neck down. This is an original solo character dance/motion reference with no targets or injuries. Use the same 3 columns by 6 rows, 18 complete full-body figures, uniform well separated transparent gutters with no decorative content, tall portrait about 1:2. Camera left front, center back, right exact strict right profile, and no facial features in center column. Six rows from easy neutral to preparation, drawn-in windup, extended presentation, follow-through, and return. Clean pixel edge colors, bright clearly recognizable eyes and hair, still detailed materials. No horns, animal ears, halo, logos, effects, additional outfits, background, labels or text.\nUse warm ivory/platinum blond hair, sculpted short swept layers with a wide weighty side-swept front fringe and a longer tapered lock by one cheek. Ice blue irises. Fair neutral-peach skin. Keep the original mauve-ink high collar, smoke-purple crescent prop and pale sash, including both hands in the mid-motion grip."
+        },
+        "pose_order": [
+          "idle",
+          "start",
+          "windup",
+          "impact",
+          "follow-through",
+          "settle"
+        ],
+        "registration": {
+          "rows": 6,
+          "alpha_cutoff": 128,
+          "authoring_scale": 0.3082706766917293,
+          "raw_sha256": "28d5d46f9e36d723abf84b0d2363435ab90e142fd8eff887d7ea05d239f87a22"
+        }
+      },
+      "hairstyle_revision": {
+        "tool": "Codex built-in imagegen",
+        "game_atlas": ".build/guard-hair-qa/edit/ash-reaper.png",
+        "hairstyle_reference": ".build/guard-hair-qa/reference/ash-reaper.png",
+        "prompts": {
+          "atlas": "Edit the first attached atlas of an ORIGINAL game's own chibi pixel character. The second attached picture is reference for the haircut geometry only; do not copy its character, face, outfit, figure silhouette, headgear, ornaments, animal traits, weapon or logos. Draw the hairstyle below with explicit shape and length changes in all eighteen existing full-body drawings, keeping the same single design from all sides. At the native game scale, preserve the underlying skull width, eyes, skin tone, body/drawn shoulders, boots, hand grip, original costume, colors, proportions and movement from image 1. Hair-only change, with major silhouette differences as described. Keep the eyes where they are under any bangs. Simple broad clusters of color with stepped single-pixel dark blue contours and controlled highlights, no airbrushing. Hair roots stay attached to the head and preserve its axis through the animation.\nMaintain image 1 exact matrix: three columns left true front, center true rear (no face), right exact side profile looking right. Six rows top to bottom idle stance, lift, prepare, presentation, follow-through, recovery. In every column preserve the original body and arm choreography of each row exactly; compare every cell to image 1. Sleeve and hand maintain the same anatomical grip when the body hides it naturally. No direction or timing change. All 18 figures, camera placement, proportions at stable heel line, and transparent gutters between rows. One tall portrait sheet with true transparency. No words, effects, weapons apart from original single prop where shown, surroundings, grid lines, or other graphic marks.\n\nDraw a broad smooth rounded cap of warm ivory, with a low chunky fringe made of wide shallow overlapping strands that point almost straight down. One angular fringe section hangs diagonally and lower just above one icy-blue iris. Sideburn fans are short, smooth and close to the cheek, ending by the ear/jaw. Shape the nape like a smooth compact bowl with just a pair of small tapered side tips. Add only large simple highlight shapes. Eliminate tall swept-up quiff, windswept spikes and fluffy feathered crown.",
+          "refinement": "Edit hairstyle ONLY on the first image, the original game's complete charcoal-clad scythe guard pixel sprite sheet. Keep the warm ivory short rounded crown near his real head width and keep the cyan eyes. Refine the haircut so it reads as a layered swept cut with visibly staggered ends in the 80-pixel sprite. Use a subtle part off center, one visible wide short swoop over a brow made of three broad overlapping wedges: the forehead fringe descends at a diagonal from shorter outer temple layers to a longer single center lock. The smooth crown flows toward that sweep. Small soft angular teeth visible at ears and nape, one ear partly visible in profile. Avoid evenly rounded bowl hem, helmet silhouette or tall spiky quiff. Keep the skull and body proportions, skin and eyes, torso, boots, arms, sleeves, all original grip/choreography, and all original scythe colors exactly as displayed. Use the second image as a reference for layered asymmetric hairstyle shape only. No reproduction of existing character, face, costume, gear or head accessories from the second image. Three left-to-right columns front, back, right-profile; never show an eye in rear. Six rows, 18 complete and separately drawn isolated transparent figures, same pose in each original cell. Same terminal pose height and each active arm shape as source. Clear empty gutters, no annotations, effects or text, crisp stepped pixel palette.",
+          "refinement_input": ".build/guard-hair-qa/raw/ash-reaper-first.png"
+        },
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.41,
+          "selected_uniform_body_scale": 0.4018,
+          "relative_to_nominal_percent": 98,
+          "sample_body_similarity": 0.8944,
+          "raw_sha256": "6e4d84dcf4487f68d23d831506b0a59cc8db25cd17fb436312a8487d74661383",
+          "reference_sha256": {
+            "front": "3941fc283a0fb2dfecb8372bc97e5264fa1b08ac3346ec569621103345fa4be9",
+            "back": "8efa9945c3bd8cb1a071b56710e1549604d52118b18e45c406559ee6afda0e72",
+            "side": "f649cf5f2ad1690969f8617eeef32095a833a36a9757c4d975058c9ca1a83bbc"
+          }
+        }
+      },
+      "hair_texture_revision": {
+        "tool": "Codex built-in imagegen",
+        "atlas": ".build/guard-texture-qa/edit/ash-reaper.png",
+        "generated_atlas": ".build/guard-texture-qa/raw/ash-reaper.png",
+        "prompt": "Precision pixel art texture touch-up of the ORIGINAL game character in the attached transparent sprite atlas. This is a small HAIR-ONLY finish pass. Retain the exact haircut, silhouette, apparent head size, color, haircut lengths, bangs, part, braid/ponytail, face, eyes, skin and original costumes of every reference figure. Within the existing hair masses, add several short subdued bristly and broken strokes, highlights and dark tapered marks made of clean pixel clusters. Think lively hand-drawn lightly tousled strands instead of smooth broad flat hair surfaces. Make these small purposeful brush marks visible when the whole figure is 82 pixels tall. Stagger some lengths near the very ends of the existing locks by at most 1–2 native pixels. No large new clumps, lifted quiff, curls, long new wisps, scribbling over the face, dense dither noise, sparkle dots, uniform line hatch, or different hair color. The selected contour changes are V E R Y slight. Preserve the shape and readable eyes of those attached figures.\nTreat the original source as a frame-by-frame layout. Keep every original pose's clothing, gloves, held item, hand contact, whole body, feet and proportions exactly as in its cell. Keep all 18 original whole figures, the exact grid (3 columns left straight front, middle straight rear, right right-facing strict profile; 6 rows from top to bottom idle, lift, windup, contact, follow-through, return), and empty transparent gutters. One sheet with crisp controlled original pixel edges on transparent background. No other objects, effects, lettering, labels, outlines of cells, duplicate limbs or decorative marks.\n\nShort warm ivory hair with a low asymmetric side-swept fringe. Give the matte ivory clumps a few small warm cream/taupe pixel-brush marks that follow the diagonal sweep, stronger at the tips and on the broad wedge over the brow. Add one or two broken feathered ends at the nape. Preserve the compact rounded crown and fringe coverage.",
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.44086021505376344,
+          "selected_uniform_body_scale": 0.4276344086021505,
+          "relative_to_nominal_percent": 97,
+          "sample_body_similarity": 0.9388,
+          "raw_sha256": "9d21c9fa3fd7c03d631826a075c5f603761b094990bbf8e8bf4522ba076f59ee",
+          "reference_sha256": {
+            "front": "892438150370f995adff2b637036b3a2a3a1c2fca7ea54110723aafc4539983c",
+            "back": "02bd108bd4b991b5d3e6ec2ba88d76868c6955ddcbd2197341b08f427b408199",
+            "side": "a42782eef8ebf7923a8c24b15a47215d9a95bfd594d173f73350a5550844ff1e"
+          },
+          "horizontal_pose_adjustments": {
+            "back:4": {
+              "dx": 5,
+              "before": 0.715,
+              "after": 0.9538
+            }
+          }
+        }
+      },
+      "hair_volume_revision": {
+        "tool": "Codex built-in imagegen",
+        "atlas": ".build/guard-volume-qa/edit/ash-reaper.png",
+        "generated_atlas": ".build/guard-volume-qa/raw/ash-reaper.png",
+        "prompt": "Edit the attached original chibi pixel RPG sprite atlas. Hair has too little physical volume across the crown and temples: draw a modest but clearly visible fuller haircut on the existing character. The finished silhouette should look fluffy, with body and thickness from layered curved locks. In the crown/upper sides, redraw 2–4 medium overlapping curved clumps, each rooted naturally in the part, with a small darker band under an overlapping end. Give the outer hair contour small asymmetrical undulations at the temples and back: about +2 native pixels vertically and +2 or +3 laterally where hair fans out (the figure is around 82 native pixels tall). Let a few locks lift away from the smooth scalp, not an expanded round dome. Keep large calm readable color areas and the existing fine strands. Hair volume is on top of the same small head, not scaling the torso or skull. Keep existing hair color, signature hairstyle, face size, eye position and face details, skull dimensions, eyes, skin and entire outfit. Retain original pose and boots without rescaling or recentering. Retain every non-hair element and the same hand holding each prop. Existing game pixel density with clean stepped edges, no glow or shadows on the background. Real transparent RGBA, all empty pixels have zero alpha. \nExactly the same whole-figure grid and 18 poses as input. Three columns left exact front, middle true rear, right strict right side. Six rows at rest, first lift, anticipation, contact, follow-through, settle. Same shape of hair across cameras and movement. At rear keep far limbs occluded. All props and hair uncut and contiguous, wide empty gutters. No elements outside sprites.\nIvory short, low side-swept hairstyle and icy eyes. Separate three overlapping feathered tufts peeling over the upper side, one soft lifted crown lock and a compact fan at the nape. Keep the front fringe low, the crown smooth between tufts, clean side profile.",
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.42487046632124353,
+          "selected_uniform_body_scale": 0.43336787564766843,
+          "relative_to_nominal_percent": 102,
+          "sample_body_similarity": 0.9516,
+          "raw_sha256": "86e0d9cb14e268cb1a2e0af3ec92b675f4b93ca9e85a913cedab59566389194b",
+          "reference_sha256": {
+            "front": "e58bc9df90620a2cf33760695175c8220ae3e1781de206408d81c20d5345a12a",
+            "back": "0483839925de2fdf7e4b28bd7a983e96ddfa9df261ccf22c34599d68334f5b12",
+            "side": "563cbe497c9505dc1e47b91fde68a5718aeffdd1196fd1ecdd9c562c2b55cf27"
+          },
+          "horizontal_pose_adjustments": {
+            "back:4": {
+              "dx": 5,
+              "before": 0.7286,
+              "after": 0.9607
+            }
+          }
+        }
+      }
+    },
+    "flameblade": {
+      "reference_skill": "Surtr S3",
+      "battle_skill_slot": 2,
+      "unlocks_at_stars": 2,
+      "native_sources": {
+        "front": {
+          "source": "asset/character/player/icon/source/flameblade/pixel-standard-v2/front.png",
+          "sha256": "6a94e09b54d119f0208b30f58c81edc336186661f3c5aa72762970589117967f"
+        },
+        "back": {
+          "source": "asset/character/player/icon/source/flameblade/pixel-standard-v2/back.png",
+          "sha256": "08a22c74d217432bc116e09f6dd52ae081cf225c5e69bec8b3eb4faafa9a6ca2"
+        },
+        "side": {
+          "source": "asset/character/player/icon/source/flameblade/pixel-standard-v2/side.png",
+          "sha256": "58bbb27d5183069fbd828ec46508e20c0702a18a84ec3636fb9abb9aa1ddbc11"
+        }
+      },
+      "image_input": ".build/guard-art/guard-style-benchmark.png",
+      "prompt": "Make exactly nine fully drawn independent full-body pixel game sprites of one original SD character. The attached image shows examples from our game for scale/quality ONLY. Use their exact fine native pixel density, dark blue outlines, round skull and short soft jaw, warm detailed eyes, compact two-headed stylized short torso and planted boots. Do not reuse the attached characters. Character significant silhouette starts around 80 native pixels tall. Reference scale chin-to-sole ~40 of 160 pixel canvas, same skull width and height under hair, no extreme pointy chin, pixel solid clusters, transparent RGBA. No ground, text, divided lines, effects, shadows, smoke, floors or UI. Use one uniform height consistent across all 9. Keep same hair palette, costume, gear identity, same physical grip on single prop, attached arms, posture and boot baseline across all orientations and all poses. Every image has generous clear gutters with FULL uncut hair, feet and equipment.\n\nStrict 3×3 arrangement by CAMERA COLUMNS. LEFT column EXACT FRONT (face both eyes, character looks down toward viewer). MIDDLE column EXACT BACK (back of hair and garments, zero visible face). RIGHT column RIGHT-FACING SIDE PROFILE (one near eye with round tucked chin, nose minimally defined and clearly facing screen right, no frontal turn, visible boot depth). ROW 1 relaxed original neutral standing. ROW 2 preparatory pose raising or gathering the active arm and prop, head and feet unchanged. ROW 3 same character, one brisk far reach with full expressive connected arms naturally placed, no injury, targets or other beings; this is a single character's clear movement demonstration in nine native sprite drawings. Frontal prop only in assigned hand, rear mirrors that same anatomical grip, on profile fully readable. Back near shoulder occludes farther elbow naturally. Bold clean pixel clusters, true square pixels no photoreal detail gradient.\n\nCreate an ORIGINAL confident woman with short aubergine hair tipped persimmon, a little pinned braid on one side, luminous bronze eyes, dark russet and iron layered light armor with red-orange fabric seam details and material visible at native scale. She holds one curved canary-copper edged steel sword with a short sealed amber gem at the hilt. In the demonstration lift it close to her head without obscuring the eye, extend the sword firmly in direction of pose. Layered higher-tier finish, no flames, no other props.",
+      "initial_native_sources": {
+        "front": {
+          "source": "asset/character/player/icon/source/flameblade/pixel-standard-v1/front.png",
+          "sha256": "6da7505d2a4325aa1fa831941ef230e2d7063c9a9057650e1794e07557d3a5d7"
+        },
+        "back": {
+          "source": "asset/character/player/icon/source/flameblade/pixel-standard-v1/back.png",
+          "sha256": "e95966c4303d35132d68fcbaeae41013c5b3e1e181785c46b98c5f491c4198ad"
+        },
+        "side": {
+          "source": "asset/character/player/icon/source/flameblade/pixel-standard-v1/side.png",
+          "sha256": "8a2218d7e16fb48f9d7efe591e76c5740291e4521d5a3ff4454f74fe5ded04b8"
+        }
+      },
+      "motion_revision": {
+        "image_input": ".build/guard-art/guard-proportion-review.png",
+        "prompts": {
+          "motion": "Draw a PRODUCTION transparent PNG sprite sheet, 18 sprites of ONE existing original game guard, three columns and six rows, no extra drawings. Input is the game's own pose/scale reference. First column of the ref is the standard for pixel scale and underlying head/body ratio. Identify my subject by description from the ref and keep their personal costume, hair, eyes, gear and colors across all poses; never blend with adjacent characters. The new whole drawings have the clean compact chibi look from premium anime tactical game SDs: slightly larger expressive eyes with a crisp upper lid and iris, round but not oval skull, compact cheek, little tucked chin, almost no projecting nose in profile; confident, cute and clearly readable at game size. Distinctive clumped layered hair, smooth clean stepped edges, dark blue-black one-pixel contours, layered cloth and equipment with relatively flat 3–4 tone solid pixel clusters. Aim for the first character's genuine pixel art density around 82 native pixels from skull to sole and ~40 native pixels from chin to sole. Avoid airbrushed gradients, checker noise or chunky mosaic. Never distort the skull, shrink the body or scale any body part during motion. One consistent head, shoulder width, foot stance, parity, lighting and style. The motion is mostly shoulder, elbow, hand and weapon; torso weight shift just a couple pixels. Same head height and planted soles at each of six pose stages. Natural attached hands and arms with continuous grip on weapon; avoid detached components and extra fingers/limbs.\nGrid must be exact 3×6, tall portrait aspect, three aligned columns in every row. LEFT: true front (both eyes); CENTER: true back (no facial features); RIGHT: true 90-degree profile looking SCREEN RIGHT (one eye; no frontal twist or protruding chin). Same camera throughout each column. The front attack moves diagonally toward viewer and rear away from viewer, respecting anatomical handedness. In rear view hands stay naturally tucked on the far side where body overlaps them. Rows top to bottom: (1) existing neutral stance, (2) first lift from idle, (3) full anticipation, (4) contact/maximum strike, (5) follow-through at a visibly distinct lower angle, (6) active recovery bringing the weapon and posture nearly back to idle. Align each figure at its planted sole. Entire silhouette and full equipment inside each grid cell, evenly spaced clear transparent gutters, especially for wider attack poses. All 18 independent full-body raster drawings. No effects or trailing marks, no layout markers, text, ground shadow, background or other content. Use a single long portrait canvas and fill it with six rows; every row has exactly three silhouettes.\nSubject and movement: Confident woman with aubergine hair tipped persimmon, a pinned side braid, bronze eyes, dark russet and iron armor with small red-orange seams. One curved copper-edged saber with amber gem in hilt. Blade pointing low at rest, wrist just lifts, blade high near head for windup, decisive diagonal slash with full arm extension, point down past the strike, then wrist returns; no drawn flame.",
+          "appearance": "Edit this existing ORIGINAL game's transparent sprite atlas. Goal is a clean official-looking pixel chibi redesign of the hair, eyes and skin in the 18 existing poses. The supplied atlas is the exact edit target. Redraw those attributes as described below consistently in all cells. Hair shape and color should clearly change to the described design, and each eye is large enough to show a clean bright iris highlight at native game scale. Keep the original costume, props, colors other than hair/skin/eyes, compact short and rounded face, existing wrists and their holds, legs, coat shapes and meticulously drawn stepped navy pixel outlines, same body sizes. Preserve the original directions and motion, same full figure silhouettes from the neck down. This is an original solo character dance/motion reference with no targets or injuries. Use the same 3 columns by 6 rows, 18 complete full-body figures, uniform well separated transparent gutters with no decorative content, tall portrait about 1:2. Camera left front, center back, right exact strict right profile, and no facial features in center column. Six rows from easy neutral to preparation, drawn-in windup, extended presentation, follow-through, and return. Clean pixel edge colors, bright clearly recognizable eyes and hair, still detailed materials. No horns, animal ears, halo, logos, effects, additional outfits, background, labels or text.\nUse long saturated red-orange/vermilion hair with darker crimson shadows; soft wide forehead bangs with a pointed central lock, full cheek-framing layers and longer waves behind the coat. Retain her original small pinned side braid. In profile, the hair flows back so the eye stays visible. Light cool violet irises and fair warm ivory skin. Keep the original russet armor and the copper-edge single curved stage blade."
+        },
+        "pose_order": [
+          "idle",
+          "start",
+          "windup",
+          "impact",
+          "follow-through",
+          "settle"
+        ],
+        "registration": {
+          "rows": 6,
+          "alpha_cutoff": 128,
+          "authoring_scale": 0.3178294573643411,
+          "raw_sha256": "fdffe25c31af64afda4ca7868d923844aeaaf1eb51a74fc3a65e41e622923bc5"
+        }
+      },
+      "hairstyle_revision": {
+        "tool": "Codex built-in imagegen",
+        "game_atlas": ".build/guard-hair-qa/edit/flameblade.png",
+        "hairstyle_reference": ".build/guard-hair-qa/reference/flameblade.png",
+        "prompts": {
+          "atlas": "Edit the first attached atlas of an ORIGINAL game's own chibi pixel character. The second attached picture is reference for the haircut geometry only; do not copy its character, face, outfit, figure silhouette, headgear, ornaments, animal traits, weapon or logos. Draw the hairstyle below with explicit shape and length changes in all eighteen existing full-body drawings, keeping the same single design from all sides. At the native game scale, preserve the underlying skull width, eyes, skin tone, body/drawn shoulders, boots, hand grip, original costume, colors, proportions and movement from image 1. Hair-only change, with major silhouette differences as described. Keep the eyes where they are under any bangs. Simple broad clusters of color with stepped single-pixel dark blue contours and controlled highlights, no airbrushing. Hair roots stay attached to the head and preserve its axis through the animation.\nMaintain image 1 exact matrix: three columns left true front, center true rear (no face), right exact side profile looking right. Six rows top to bottom idle stance, lift, prepare, presentation, follow-through, recovery. In every column preserve the original body and arm choreography of each row exactly; compare every cell to image 1. Sleeve and hand maintain the same anatomical grip when the body hides it naturally. No direction or timing change. All 18 figures, camera placement, proportions at stable heel line, and transparent gutters between rows. One tall portrait sheet with true transparency. No words, effects, weapons apart from original single prop where shown, surroundings, grid lines, or other graphic marks.\n\nShape a smooth rounded but close-fitting scarlet crown. Draw heavy face-framing masses that fall mostly downward beside each cheek instead of kicking outward. Across her forehead, broad swept bangs end with one emphatic narrow triangular lock centered between the eyebrows, with both violet eyes readable. Behind the neck, long red hair falls to the hips split into two or three broad tapered sections that turn gently at their very ends. Keep the existing small braid/pin as a restrained side detail. Eliminate curly loops and all repeated flame-shaped spikes or flared ends around the crown."
+        },
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.4,
+          "selected_uniform_body_scale": 0.404,
+          "relative_to_nominal_percent": 101,
+          "sample_body_similarity": 0.8699,
+          "raw_sha256": "fa124ffc63b3f7b28cf3aaec8526757b18d6881c5c64153255dda968b45e9610",
+          "reference_sha256": {
+            "front": "b23a4ad66e9d16606faf0ac35d598484409765bd31f6a7782ba062c0237212cc",
+            "back": "49eee6b17e32045ad2e78cc747db260baa91e144277c05b9175d2bd113f8cc67",
+            "side": "4ca73e20780f7ae5ba966d36741255735a0be05c92236a72c09a19b15da8c243"
+          }
+        }
+      },
+      "hair_texture_revision": {
+        "tool": "Codex built-in imagegen",
+        "atlas": ".build/guard-texture-qa/edit/flameblade.png",
+        "generated_atlas": ".build/guard-texture-qa/raw/flameblade.png",
+        "prompt": "Precision pixel art texture touch-up of the ORIGINAL game character in the attached transparent sprite atlas. This is a small HAIR-ONLY finish pass. Retain the exact haircut, silhouette, apparent head size, color, haircut lengths, bangs, part, braid/ponytail, face, eyes, skin and original costumes of every reference figure. Within the existing hair masses, add several short subdued bristly and broken strokes, highlights and dark tapered marks made of clean pixel clusters. Think lively hand-drawn lightly tousled strands instead of smooth broad flat hair surfaces. Make these small purposeful brush marks visible when the whole figure is 82 pixels tall. Stagger some lengths near the very ends of the existing locks by at most 1–2 native pixels. No large new clumps, lifted quiff, curls, long new wisps, scribbling over the face, dense dither noise, sparkle dots, uniform line hatch, or different hair color. The selected contour changes are V E R Y slight. Preserve the shape and readable eyes of those attached figures.\nTreat the original source as a frame-by-frame layout. Keep every original pose's clothing, gloves, held item, hand contact, whole body, feet and proportions exactly as in its cell. Keep all 18 original whole figures, the exact grid (3 columns left straight front, middle straight rear, right right-facing strict profile; 6 rows from top to bottom idle, lift, windup, contact, follow-through, return), and empty transparent gutters. One sheet with crisp controlled original pixel edges on transparent background. No other objects, effects, lettering, labels, outlines of cells, duplicate limbs or decorative marks.\n\nLong scarlet hair, center-point triangular fringe, rounded crown, two or three large long sections, original small gold pin. Break the broad glossy highlight at crown into a couple of uneven red brush-shaped glints. Add subtle tapered vermilion streaks and red shadow marks down the center of the large back sections. The same calm downward weighted shape. Subtle single-tipped irregularities at the bottom only, no fiery spines.",
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.43617021276595747,
+          "selected_uniform_body_scale": 0.44053191489361704,
+          "relative_to_nominal_percent": 101,
+          "sample_body_similarity": 0.937,
+          "raw_sha256": "f26b4dd5621d1d2bd1120b3b29e6bcd8f099e0883dc6555a0d54d7c5bf0522c8",
+          "reference_sha256": {
+            "front": "f6b5186590ae10d669eb6ea5409c59bbec5a4fb92c21eee22eb2b263e714de9b",
+            "back": "378b146242d8a366710c988dbc77eca7a68cbca20638e2e318677f7f9373625f",
+            "side": "046c7e09dc04a41dd5b45dd4b03679426f3db80c0f4e445f1a1c9bfa99020e35"
+          }
+        }
+      },
+      "hair_volume_revision": {
+        "tool": "Codex built-in imagegen",
+        "atlas": ".build/guard-volume-qa/edit/flameblade.png",
+        "generated_atlas": ".build/guard-volume-qa/raw/flameblade.png",
+        "prompt": "Edit the attached original chibi pixel RPG sprite atlas. Hair has too little physical volume across the crown and temples: draw a modest but clearly visible fuller haircut on the existing character. The finished silhouette should look fluffy, with body and thickness from layered curved locks. In the crown/upper sides, redraw 2–4 medium overlapping curved clumps, each rooted naturally in the part, with a small darker band under an overlapping end. Give the outer hair contour small asymmetrical undulations at the temples and back: about +2 native pixels vertically and +2 or +3 laterally where hair fans out (the figure is around 82 native pixels tall). Let a few locks lift away from the smooth scalp, not an expanded round dome. Keep large calm readable color areas and the existing fine strands. Hair volume is on top of the same small head, not scaling the torso or skull. Keep existing hair color, signature hairstyle, face size, eye position and face details, skull dimensions, eyes, skin and entire outfit. Retain original pose and boots without rescaling or recentering. Retain every non-hair element and the same hand holding each prop. Existing game pixel density with clean stepped edges, no glow or shadows on the background. Real transparent RGBA, all empty pixels have zero alpha. \nExactly the same whole-figure grid and 18 poses as input. Three columns left exact front, middle true rear, right strict right side. Six rows at rest, first lift, anticipation, contact, follow-through, settle. Same shape of hair across cameras and movement. At rear keep far limbs occluded. All props and hair uncut and contiguous, wide empty gutters. No elements outside sprites.\nLong scarlet hair and gold side pin. Bring out the upper side volume with a single softly lifted section of crown and a broad side section bending separately behind the temple. The longest hair hangs in heavier overlapping curved sections that flare out a little behind the shoulders. Keep the middle-point fringe, braid, pin, violet eyes and cheek panels.",
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.4079601990049751,
+          "selected_uniform_body_scale": 0.42835820895522386,
+          "relative_to_nominal_percent": 105,
+          "sample_body_similarity": 0.8983,
+          "raw_sha256": "37d543ebcf8c696e5ae8b4b4bdd8eb35393a0516146f01db0124de3da67d247e",
+          "reference_sha256": {
+            "front": "7d6137e852a63bbe403b82e677320951bb3daf45fc59f06938cbf795dca2c18d",
+            "back": "2e2dbb012809d59ca2ab322755c26d81beda90fe8239c2a1575bc27ab6c309f8",
+            "side": "49a36fdf3028176e9be31dd0bb25320f7eaa4c5b1d4e24db19223a158f204a97"
+          },
+          "horizontal_pose_adjustments": {}
+        }
+      }
+    },
+    "dawnblade": {
+      "reference_skill": "Mlynar S3",
+      "battle_skill_slot": 2,
+      "unlocks_at_stars": 2,
+      "native_sources": {
+        "front": {
+          "source": "asset/character/player/icon/source/dawnblade/pixel-standard-v3/front.png",
+          "sha256": "02093ff3814439914811c855a8670c4f1462b3d9aeed86ebb3c30c2294efaeb4"
+        },
+        "back": {
+          "source": "asset/character/player/icon/source/dawnblade/pixel-standard-v3/back.png",
+          "sha256": "2e6ad34c4df3f0de403bae4d3c650011c5eed3581ff8fe069561555b7247c5a5"
+        },
+        "side": {
+          "source": "asset/character/player/icon/source/dawnblade/pixel-standard-v3/side.png",
+          "sha256": "d2548c7ff7a68e48c01ce82087b55824edd89f9fb1250cdf4727eb96fb5e5f02"
+        }
+      },
+      "image_input": ".build/guard-art/guard-style-benchmark.png",
+      "prompt": "Make exactly nine fully drawn independent full-body pixel game sprites of one original SD character. The attached image shows examples from our game for scale/quality ONLY. Use their exact fine native pixel density, dark blue outlines, round skull and short soft jaw, warm detailed eyes, compact two-headed stylized short torso and planted boots. Do not reuse the attached characters. Character significant silhouette starts around 80 native pixels tall. Reference scale chin-to-sole ~40 of 160 pixel canvas, same skull width and height under hair, no extreme pointy chin, pixel solid clusters, transparent RGBA. No ground, text, divided lines, effects, shadows, smoke, floors or UI. Use one uniform height consistent across all 9. Keep same hair palette, costume, gear identity, same physical grip on single prop, attached arms, posture and boot baseline across all orientations and all poses. Every image has generous clear gutters with FULL uncut hair, feet and equipment.\n\nStrict 3×3 arrangement by CAMERA COLUMNS. LEFT column EXACT FRONT (face both eyes, character looks down toward viewer). MIDDLE column EXACT BACK (back of hair and garments, zero visible face). RIGHT column RIGHT-FACING SIDE PROFILE (one near eye with round tucked chin, nose minimally defined and clearly facing screen right, no frontal turn, visible boot depth). ROW 1 relaxed original neutral standing. ROW 2 preparatory pose raising or gathering the active arm and prop, head and feet unchanged. ROW 3 same character, one brisk far reach with full expressive connected arms naturally placed, no injury, targets or other beings; this is a single character's clear movement demonstration in nine native sprite drawings. Frontal prop only in assigned hand, rear mirrors that same anatomical grip, on profile fully readable. Back near shoulder occludes farther elbow naturally. Bold clean pixel clusters, true square pixels no photoreal detail gradient.\n\nCreate an ORIGINAL handsome adult man with cinnamon brown hair tied low and two pale silver highlights, ochre eyes, ivory and slate brigandine with dark navy sleeves, small amber ornaments and short court coat panels, planted dark boots. He has a single long adorned antique yellow-gold curved saber, dark wood grip and ring guard. Demonstrate withdrawing saber near shoulder then a decisive long forward extension. High-tier gold rim treatment and an open readable face without copying existing characters.",
+      "initial_native_sources": {
+        "front": {
+          "source": "asset/character/player/icon/source/dawnblade/pixel-standard-v1/front.png",
+          "sha256": "23bb338e93fed26bc35f5ffb6f104fc52f8ce1625cae530acb44bc3737ee94ef"
+        },
+        "back": {
+          "source": "asset/character/player/icon/source/dawnblade/pixel-standard-v1/back.png",
+          "sha256": "c8e1e39c00c5c29e97b5592fb762dbd3848f9f3092ec8bcea755d328caa356ec"
+        },
+        "side": {
+          "source": "asset/character/player/icon/source/dawnblade/pixel-standard-v1/side.png",
+          "sha256": "df87d9995152b1562d011dce7e6648c15a2ec5978c42ef6366a9a2dd4a08b3ef"
+        }
+      },
+      "motion_revision": {
+        "image_input": ".build/guard-art/guard-proportion-review.png",
+        "prompts": {
+          "motion": "Create a tall transparent 2D pixel art game sprite sheet of the existing original cinnamon-haired court dancer, identified in the attached game lineup as the sixth character from the left. Keep his pale silver hair streaks, tied low hair, ochre eyes, ivory-and-slate brigandine, navy sleeves, antique gold curved ceremonial prop, short embroidered coat, and dark boots. Use the clean detailed chibi proportions and pixel density of the leftmost character in the attached original lineup: compact body and rounded lower cheek, tucked chin, readable near eye in profile, dark navy single-pixel contours and clean stepped highlights. Full-body sprites, no text or special effects. \nExact 3 columns by 6 rows, 18 independent whole-body drawings with clear gutters on transparent background. Columns left to right: straight front, straight back, profile facing screen right. Same pose choreography across views, naturally occluding the far arm on rear view. Rows top to bottom: 1 standing at ease with the rounded gold stage prop held low, 2 the held prop starts lifting in a gentle diagonal, 3 the wrist raises it high near the shoulder, 4 the forearm extends to present it out in a theatrical flourish, 5 the prop follows through lower in a graceful diagonal sweep, 6 the arm returns halfway to the same relaxed initial stand. Preserve the existing gold stage prop silhouette and same handedness, physically attached grip, consistent character costume in all views. Keep the head and feet at the same height through the whole graceful solo dance and all body proportions stable. Entire head, hands, prop and feet in each cell. Portrait 1:2 aspect, true transparency with a clean empty gap between each of the six rows.",
+          "appearance": "Edit this existing ORIGINAL game's transparent sprite atlas. Goal is a clean official-looking pixel chibi redesign of the hair, eyes and skin in the 18 existing poses. The supplied atlas is the exact edit target. Redraw those attributes as described below consistently in all cells. Hair shape and color should clearly change to the described design, and each eye is large enough to show a clean bright iris highlight at native game scale. Keep the original costume, props, colors other than hair/skin/eyes, compact short and rounded face, existing wrists and their holds, legs, coat shapes and meticulously drawn stepped navy pixel outlines, same body sizes. Preserve the original directions and motion, same full figure silhouettes from the neck down. This is an original solo character dance/motion reference with no targets or injuries. Use the same 3 columns by 6 rows, 18 complete full-body figures, uniform well separated transparent gutters with no decorative content, tall portrait about 1:2. Camera left front, center back, right exact strict right profile, and no facial features in center column. Six rows from easy neutral to preparation, drawn-in windup, extended presentation, follow-through, and return. Clean pixel edge colors, bright clearly recognizable eyes and hair, still detailed materials. No horns, animal ears, halo, logos, effects, additional outfits, background, labels or text.\nUse rich honey-gold blond hair with pale champagne highlights, loose layered framing locks and a long asymmetric sweeping side fringe. Preserve the original low tied portion and his human ears. Warm amber-gold irises and light cream-peach skin. Keep the original slate and ivory brigandine, gold-trim coat and single curved gold ceremonial prop. The six quiet solo stage choreography beats and all three views stay precisely as in the attached grid."
+        },
+        "pose_order": [
+          "idle",
+          "start",
+          "windup",
+          "impact",
+          "follow-through",
+          "settle"
+        ],
+        "registration": {
+          "rows": 6,
+          "alpha_cutoff": 128,
+          "authoring_scale": 0.3293172690763052,
+          "raw_sha256": "f1c5c62c4ee10be70cb2da3ed55dff5e1d017293df63a1a9eedb9df0cca57593"
+        }
+      },
+      "hairstyle_revision": {
+        "tool": "Codex built-in imagegen",
+        "game_atlas": ".build/guard-hair-qa/edit/dawnblade.png",
+        "hairstyle_reference": ".build/guard-hair-qa/reference/dawnblade.png",
+        "prompts": {
+          "atlas": "Edit the first attached atlas of an ORIGINAL game's own chibi pixel character. The second attached picture is reference for the haircut geometry only; do not copy its character, face, outfit, figure silhouette, headgear, ornaments, animal traits, weapon or logos. Draw the hairstyle below with explicit shape and length changes in all eighteen existing full-body drawings, keeping the same single design from all sides. At the native game scale, preserve the underlying skull width, eyes, skin tone, body/drawn shoulders, boots, hand grip, original costume, colors, proportions and movement from image 1. Hair-only change, with major silhouette differences as described. Keep the eyes where they are under any bangs. Simple broad clusters of color with stepped single-pixel dark blue contours and controlled highlights, no airbrushing. Hair roots stay attached to the head and preserve its axis through the animation.\nMaintain image 1 exact matrix: three columns left true front, center true rear (no face), right exact side profile looking right. Six rows top to bottom idle stance, lift, prepare, presentation, follow-through, recovery. In every column preserve the original body and arm choreography of each row exactly; compare every cell to image 1. Sleeve and hand maintain the same anatomical grip when the body hides it naturally. No direction or timing change. All 18 figures, camera placement, proportions at stable heel line, and transparent gutters between rows. One tall portrait sheet with true transparency. No words, effects, weapons apart from original single prop where shown, surroundings, grid lines, or other graphic marks.\n\nGive his golden hair a deliberately asymmetric, straight heavy diagonal fringe. A single broad flat triangular bang slants from a deep off-center root over the screen-right eye in front view, obscures most of that iris, and reaches the upper cheek. The other amber eye stays clear under a separate shorter tapered bang. Keep the crown smooth and close, with only one slim distinct stray forelock, and shorter angled nape layers. No centered part, fluffy upward quiff, repeated outward curls or low ponytail. Side and back must read as the same closely cropped layered cut and the same side for the long fringe."
+        },
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.3744292237442922,
+          "selected_uniform_body_scale": 0.4043835616438356,
+          "relative_to_nominal_percent": 108,
+          "sample_body_similarity": 0.9092,
+          "raw_sha256": "a867135e14756c97446e1a2412e484ca751cc8818368627111cc81ba3066f8ef",
+          "reference_sha256": {
+            "front": "75ca84b798f4f406a8d74923907df6b958cc5ecb4040f9f064a25af30ceba177",
+            "back": "399cd942784ee346ca2d9ec4727be8902643e2ef9b7afba315f6fbaf11afceec",
+            "side": "607e67abbf90e0f75918a2f0fac3c5b92ea726c44fd4d9354c139fdbdd7fd71a"
+          }
+        }
+      },
+      "hair_texture_revision": {
+        "tool": "Codex built-in imagegen",
+        "atlas": ".build/guard-texture-qa/edit/dawnblade.png",
+        "generated_atlas": ".build/guard-texture-qa/raw/dawnblade.png",
+        "prompt": "Precision pixel art texture touch-up of the ORIGINAL game character in the attached transparent sprite atlas. This is a small HAIR-ONLY finish pass. Retain the exact haircut, silhouette, apparent head size, color, haircut lengths, bangs, part, braid/ponytail, face, eyes, skin and original costumes of every reference figure. Within the existing hair masses, add several short subdued bristly and broken strokes, highlights and dark tapered marks made of clean pixel clusters. Think lively hand-drawn lightly tousled strands instead of smooth broad flat hair surfaces. Make these small purposeful brush marks visible when the whole figure is 82 pixels tall. Stagger some lengths near the very ends of the existing locks by at most 1–2 native pixels. No large new clumps, lifted quiff, curls, long new wisps, scribbling over the face, dense dither noise, sparkle dots, uniform line hatch, or different hair color. The selected contour changes are V E R Y slight. Preserve the shape and readable eyes of those attached figures.\nTreat the original source as a frame-by-frame layout. Keep every original pose's clothing, gloves, held item, hand contact, whole body, feet and proportions exactly as in its cell. Keep all 18 original whole figures, the exact grid (3 columns left straight front, middle straight rear, right right-facing strict profile; 6 rows from top to bottom idle, lift, windup, contact, follow-through, return), and empty transparent gutters. One sheet with crisp controlled original pixel edges on transparent background. No other objects, effects, lettering, labels, outlines of cells, duplicate limbs or decorative marks.\n\nHoney-gold hair with one large diagonal bang over the same one eye, compact nape, and one clear slim flyaway. Break gold highlights into a few short slanted jagged glints along original broad fringe; keep the one eye occluded, one small flyaway, and only a subtle broken edge at lower ends. No opening or lifting of fringe, no extra tuft above the existing one.",
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.39805825242718446,
+          "selected_uniform_body_scale": 0.43388349514563107,
+          "relative_to_nominal_percent": 109,
+          "sample_body_similarity": 0.9411,
+          "raw_sha256": "48070182de96b3c7a72e4e53b821aef63081e55fc846a89ef2e4c55da28f4e6a",
+          "reference_sha256": {
+            "front": "b00e7557e7d3a6d8c6760d737b02da1188e12e205eeec235bd5a8c2073486013",
+            "back": "5d97165e03972d7190e58480de69d443486481c2a3f3f164685c944562f13800",
+            "side": "86faae87c87184077b89afc1a5bebca145f45cc7e649083bd05063e51b135d54"
+          }
+        }
+      },
+      "hair_volume_revision": {
+        "tool": "Codex built-in imagegen",
+        "atlas": ".build/guard-volume-qa/edit/dawnblade.png",
+        "generated_atlas": ".build/guard-volume-qa/raw/dawnblade.png",
+        "prompt": "Edit the attached original chibi pixel RPG sprite atlas. Hair has too little physical volume across the crown and temples: draw a modest but clearly visible fuller haircut on the existing character. The finished silhouette should look fluffy, with body and thickness from layered curved locks. In the crown/upper sides, redraw 2–4 medium overlapping curved clumps, each rooted naturally in the part, with a small darker band under an overlapping end. Give the outer hair contour small asymmetrical undulations at the temples and back: about +2 native pixels vertically and +2 or +3 laterally where hair fans out (the figure is around 82 native pixels tall). Let a few locks lift away from the smooth scalp, not an expanded round dome. Keep large calm readable color areas and the existing fine strands. Hair volume is on top of the same small head, not scaling the torso or skull. Keep existing hair color, signature hairstyle, face size, eye position and face details, skull dimensions, eyes, skin and entire outfit. Retain original pose and boots without rescaling or recentering. Retain every non-hair element and the same hand holding each prop. Existing game pixel density with clean stepped edges, no glow or shadows on the background. Real transparent RGBA, all empty pixels have zero alpha. \nExactly the same whole-figure grid and 18 poses as input. Three columns left exact front, middle true rear, right strict right side. Six rows at rest, first lift, anticipation, contact, follow-through, settle. Same shape of hair across cameras and movement. At rear keep far limbs occluded. All props and hair uncut and contiguous, wide empty gutters. No elements outside sprites.\nHoney-gold diagonal fringe covering the SAME eye and one small flyaway. Keep the big flat front bang as main shape, add shorter overlapping root locks sweeping into it and two visible soft outward tips at upper sides and nape. Do not expose the covered eye or double the flyaway.",
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.4019607843137255,
+          "selected_uniform_body_scale": 0.4381372549019608,
+          "relative_to_nominal_percent": 109,
+          "sample_body_similarity": 0.9457,
+          "raw_sha256": "e822541a27288c40a81a69d93b92d13a12e2a187ee6437be7bb77b3304fe1c79",
+          "reference_sha256": {
+            "front": "67033d2d54e700de533ff5d11d56dd32d2bbb070f7f7dde4f321b38574d724ca",
+            "back": "ea649afc61a9b518862b37c28eaf689c3184f330da802b94cf2e514f4492e5cf",
+            "side": "3da81abadec292962ab8c571d935bbb18d00288db60d4c4a7ecdd7e38d704e2b"
+          },
+          "horizontal_pose_adjustments": {}
+        }
+      },
+      "sword_motion_revision": {
+        "tool": "Codex built-in imagegen",
+        "reference": ".build/dawn-motion-qa/dawnblade-current.png",
+        "registration": {
+          "source_sha256": "f4dbd9b53548df773e5f77cc7b06a121916085f54a5e3a2a8a683fa1fba57867",
+          "reference_pose": "current whole idle cel, verbatim",
+          "neutral_similarity": 0.9192,
+          "uniform_scale": 0.4728125,
+          "alpha_cutoff": 128,
+          "whole_pose_dx": {
+            "front": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "back": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "side": [
+              0,
+              1,
+              1,
+              3,
+              1,
+              3
+            ]
+          },
+          "passing_sheet": {
+            "cutoff": 128,
+            "uniform_scale": 0.30004870129870126,
+            "contact_reference_similarity": 0.8652,
+            "x_adjust": {
+              "front": [
+                0,
+                0,
+                0
+              ],
+              "back": [
+                0,
+                0,
+                0
+              ],
+              "side": [
+                0,
+                0,
+                0
+              ]
+            },
+            "source_sha256": "01247c2d4f75c75a7edf85d839de609e62a6fa12d74882f980457fcd685d3064",
+            "back_contact": "rear_sheet"
+          },
+          "rear_sheet": {
+            "uniform_scale": 0.19172656960873521,
+            "alpha_cutoff": 128,
+            "head_and_boot_similarity": 0.8633,
+            "whole_pose_dx": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "source_sha256": "ee8747e4550c46e1fda2bd4de4c681344feb6b0fafce8bf1a9b5858dc7085a9d",
+            "selected": [
+              "lift",
+              "passing",
+              "impact",
+              "follow-through"
+            ]
+          }
+        },
+        "pose_order": [
+          "idle",
+          "start",
+          "lift",
+          "windup",
+          "passing",
+          "impact",
+          "follow-through",
+          "settle"
+        ],
+        "hit_frame": 7,
+        "prompt": "Edit this exact game sprite atlas to replace ONLY the basic sword attack of the blond Dawn swordsman. This is a production sprite animation, true transparent background. The first reference is the approved neutral model, the second reference is a template for the actual six rows and three cameras. Art direction: tiny polished SD pixel tactical RPG, chunky legible pixel clusters, same colors, contours, proportions, highlights, features and resolution as reference. EXACT regular 3-column by 6-row atlas of 18 separate isolated whole-body sprites, zero other marks, labels, boxes, effects or shadows. Three columns in every row: facing screen down/front; seen straight from behind/facing screen up; true right profile facing east. Each column is the same character and the same six-frame sword action from that camera. Each pose fully visible; generous clear gutters between cells. Head remains approximately at same height, both boots stay grounded, torso can turn a little at the waist. Keep current blond side-swept hair covering one eye, flyaway tuft, compact dark undersuit, buff-gold armor and tabard, *the same single curved gold saber with a small round guard, a real short grip and its single pointed, continuous tapered blade* in the same anatomical RIGHT hand at all times. Keep weapon length and slight curve consistent even at contact. DESIGN AN ACTUAL SWEEPING SLASH, not an extending arm with a little horn on the fist. New arm/elbow movement must be unmistakable: take the sword back, raise it to a high guard, slice diagonally from the fighter's sword side to the opposite side, follow through low beyond the belt, then draw it back to rest. Every pose should feel capable of connecting to the next one and have a clearly different silhouette. Hand visibly wraps hilt, elbow bends, empty left hand balances and never holds a second blade. Hair and coat ends drag slightly through the cut. Row1 exact original neutral, saber tip down. Row2 starts from it: bend elbow, lift wrist toward ribs, roll shoulder back, tip opens sideways in a backswing. Row3 full anticipation: bent elbow raises wrist near RIGHT shoulder, the SAME blade rises diagonally above the shoulder, well clear of the body silhouette; side-view tip sweeps above and to screen left of shoulder. Row4 HIT: slash across at chest height, arm and shoulder following hand, elbow still slightly bent, gold blade draws a strong distinct diagonal out toward the target. In front view blade crosses body and extends to screen right, back view travels away with face fully hidden, in right profile cuts out to the right. Row5 side view wrist drops forward of the knee pointing saber diagonally down-right, front view wrist crosses towards opposite hip, every camera with dynamic low follow-through. Row6 bring wrist and blade down beside sword-side thigh on a halfway recovery to rest. Stable boots and recognisable calm head, change arm, actual blade angle and shoulder twist rather than bobbing the entire torso. Draw each whole cel in its proper perspective, not collaged body parts. Show pixel art only, no sparkles nor painted blade trail.",
+        "passing_prompt": "Draw three rows of whole sprites for the attached exact golden blond SD swordsman's 16-frame RPG animation. Source 1 is the 18-pose animation that these cels are being inserted into. Source 2 shows the exact neutral model to match. Output ONLY a transparent sprite sheet with EXACTLY 3 evenly spaced columns by 3 evenly spaced rows, NO other poses, no labels, margin or display decorations. Columns in all three rows: front facing the viewer; back facing away with no face at all; true right profile facing right. Crisp grouped pixel illustration, squat SD like source, one-eye blond fringe and grazing yellow ahoge, original layered hair volume and warm armor, boots of same length planted on identical baseline. Show the full figure including full golden saber always connected to its round hand guard and right fist, consistent blade size. Each row is the same physical pose from three cameras; small right shoulder and elbow movement carried by a stable pelvis, off-hand provides balance. ROW 1: mid-lift on the backswing, halfway between source row 2 and source row 3. His RIGHT elbow is folded, sword hand is next to sword-side shoulder at collarbone/chin height, blade tip between OUTER temple and eyebrow height, diagonally away on the sword side. Only partly lifted and NOT the fully raised overhead pose of source row 3. In right profile wrist drawn slightly BEHIND face, around chin height, tip angled up-left behind head so that side silhouette reads clearly. ROW 2: passing pose as the slash is released, an instant BEFORE source row 4. Wrist has moved FORWARD but not all the way to the contact end, and drops from temple to upper chest; elbow still visibly bent. Tip angles 30–40 degrees UP above final outgoing horizontal contact toward screen right in right profile. Foreshorten the gold blade naturally in rear as it sweeps away without coming in front of body, front view turning wrist to direct blade across the front. The top-to-bottom difference between row 1 preparation and row 2 release must be legible at tiny scale; don’t repeat the same pose! ROW 3: CONTACT frames for all three. Use source row 4 for front and right profile, a complete shoulder-to-hip diagonal sweep into a nearly horizontal reach. For the REAR VIEW ONLY, rotate the shoulder away, hide most of the hand/forearm behind the torso with the hilt visible at one side, outgoing tip FORESHORTENED beyond the far side (viewer left), so it reads as the opposite camera angle on the same front-view across-body strike. Rearview must not be the exact same flat sidewards arm-point as the right-profile camera. Maintain same ears, hand thickness and armor shapes. Every cell is a clean full isolated fully composed sprite. Generous clear gutters horizontally and vertically. No flashes, no trails, no speed lines, no scene, no subtitles, just nine poses in the requested 3x3 format.",
+        "rear_prompt": "undefined"
+      }
+    },
+    "thunder-fist": {
+      "reference_skill": "Chongyue S3",
+      "battle_skill_slot": 2,
+      "unlocks_at_stars": 2,
+      "native_sources": {
+        "front": {
+          "source": "asset/character/player/icon/source/thunder-fist/pixel-standard-v2/front.png",
+          "sha256": "493546fba8d36f7ccbdf4df9d91bc55ee968f622a772107eeb0cbaefd95e8b01"
+        },
+        "back": {
+          "source": "asset/character/player/icon/source/thunder-fist/pixel-standard-v2/back.png",
+          "sha256": "dd3bbfeaeb2e803587aadb6db12f065518d7ede1cd2e781d3ee46d1fd06eeac4"
+        },
+        "side": {
+          "source": "asset/character/player/icon/source/thunder-fist/pixel-standard-v2/side.png",
+          "sha256": "d1fdfed338ce8013e79538e6a8d9d22ac9fcf042637086069250ed9f244a7145"
+        }
+      },
+      "image_input": ".build/guard-art/guard-style-benchmark.png",
+      "prompt": "Make exactly nine fully drawn independent full-body pixel game sprites of one original SD character. The attached image shows examples from our game for scale/quality ONLY. Use their exact fine native pixel density, dark blue outlines, round skull and short soft jaw, warm detailed eyes, compact two-headed stylized short torso and planted boots. Do not reuse the attached characters. Character significant silhouette starts around 80 native pixels tall. Reference scale chin-to-sole ~40 of 160 pixel canvas, same skull width and height under hair, no extreme pointy chin, pixel solid clusters, transparent RGBA. No ground, text, divided lines, effects, shadows, smoke, floors or UI. Use one uniform height consistent across all 9. Keep same hair palette, costume, gear identity, same physical grip on single prop, attached arms, posture and boot baseline across all orientations and all poses. Every image has generous clear gutters with FULL uncut hair, feet and equipment.\n\nStrict 3×3 arrangement by CAMERA COLUMNS. LEFT column EXACT FRONT (face both eyes, character looks down toward viewer). MIDDLE column EXACT BACK (back of hair and garments, zero visible face). RIGHT column RIGHT-FACING SIDE PROFILE (one near eye with round tucked chin, nose minimally defined and clearly facing screen right, no frontal turn, visible boot depth). ROW 1 relaxed original neutral standing. ROW 2 preparatory pose raising or gathering the active arm and prop, head and feet unchanged. ROW 3 same character, one brisk far reach with full expressive connected arms naturally placed, no injury, targets or other beings; this is a single character's clear movement demonstration in nine native sprite drawings. Frontal prop only in assigned hand, rear mirrors that same anatomical grip, on profile fully readable. Back near shoulder occludes farther elbow naturally. Bold clean pixel clusters, true square pixels no photoreal detail gradient.\n\nCreate an ORIGINAL strong dark-brown-skinned adult man with short high dark curls, tapered sides, sea-blue eyes, rich jade-cloth jacket lined with cream and teal, navy fitted armor trousers, amber metallic belt accents and dark boots. He has two chunky warm brass square padded practice gauntlets with white and teal knuckle plates, no handheld weapon. Friendly calm face. Anticipation bends one elbow into a guarded training stance; extension puts one protected fist forward while other remains by the waist in a solo exercise. Elite gold-silver edge details.",
+      "initial_native_sources": {
+        "front": {
+          "source": "asset/character/player/icon/source/thunder-fist/pixel-standard-v1/front.png",
+          "sha256": "700e6be136e3513c6a0a3e06a70cff6903ee10d06c08aa90e0197e7c925247af"
+        },
+        "back": {
+          "source": "asset/character/player/icon/source/thunder-fist/pixel-standard-v1/back.png",
+          "sha256": "fd55e1460c481219d5b16f1dcfbdff64246da1680ad4b9dc6f96b63aaf9005e8"
+        },
+        "side": {
+          "source": "asset/character/player/icon/source/thunder-fist/pixel-standard-v1/side.png",
+          "sha256": "53198fc48429a47f5a86fdfcf031cb09938594ba6ede5cc8eefa7804537a0e75"
+        }
+      },
+      "motion_revision": {
+        "image_input": ".build/guard-art/guard-proportion-review.png",
+        "prompts": {
+          "motion": "Draw a PRODUCTION transparent PNG sprite sheet, 18 sprites of ONE existing original game guard, three columns and six rows, no extra drawings. Input is the game's own pose/scale reference. First column of the ref is the standard for pixel scale and underlying head/body ratio. Identify my subject by description from the ref and keep their personal costume, hair, eyes, gear and colors across all poses; never blend with adjacent characters. The new whole drawings have the clean compact chibi look from premium anime tactical game SDs: slightly larger expressive eyes with a crisp upper lid and iris, round but not oval skull, compact cheek, little tucked chin, almost no projecting nose in profile; confident, cute and clearly readable at game size. Distinctive clumped layered hair, smooth clean stepped edges, dark blue-black one-pixel contours, layered cloth and equipment with relatively flat 3–4 tone solid pixel clusters. Aim for the first character's genuine pixel art density around 82 native pixels from skull to sole and ~40 native pixels from chin to sole. Avoid airbrushed gradients, checker noise or chunky mosaic. Never distort the skull, shrink the body or scale any body part during motion. One consistent head, shoulder width, foot stance, parity, lighting and style. The motion is mostly shoulder, elbow, hand and weapon; torso weight shift just a couple pixels. Same head height and planted soles at each of six pose stages. Natural attached hands and arms with continuous grip on weapon; avoid detached components and extra fingers/limbs.\nGrid must be exact 3×6, tall portrait aspect, three aligned columns in every row. LEFT: true front (both eyes); CENTER: true back (no facial features); RIGHT: true 90-degree profile looking SCREEN RIGHT (one eye; no frontal twist or protruding chin). Same camera throughout each column. The front attack moves diagonally toward viewer and rear away from viewer, respecting anatomical handedness. In rear view hands stay naturally tucked on the far side where body overlaps them. Rows top to bottom: (1) existing neutral stance, (2) first lift from idle, (3) full anticipation, (4) contact/maximum strike, (5) follow-through at a visibly distinct lower angle, (6) active recovery bringing the weapon and posture nearly back to idle. Align each figure at its planted sole. Entire silhouette and full equipment inside each grid cell, evenly spaced clear transparent gutters, especially for wider attack poses. All 18 independent full-body raster drawings. No effects or trailing marks, no layout markers, text, ground shadow, background or other content. Use a single long portrait canvas and fill it with six rows; every row has exactly three silhouettes.\nSubject and movement: Dark-brown-skinned adult man with short high dark curls, tapered sides, sea-blue eyes, jade jacket with cream and teal edging, navy fitted trousers, amber belt, dark boots, two square brass padded gauntlets with white and teal knuckle plates. Neutral fists low, fists rise slightly, punching arm chambers by waist and other fist guards, a planted straight connected punch, arm starts retracting with forearm still ahead, both fists come down. No weapons held in his hands.",
+          "appearance": "Edit this existing ORIGINAL game's transparent sprite atlas. Goal is a clean official-looking pixel chibi redesign of the hair, eyes and skin in the 18 existing poses. The supplied atlas is the exact edit target. Redraw those attributes as described below consistently in all cells. Hair shape and color should clearly change to the described design, and each eye is large enough to show a clean bright iris highlight at native game scale. Keep the original costume, props, colors other than hair/skin/eyes, compact short and rounded face, existing wrists and their holds, legs, coat shapes and meticulously drawn stepped navy pixel outlines, same body sizes. Preserve the original directions and motion, same full figure silhouettes from the neck down. This is an original solo character dance/motion reference with no targets or injuries. Use the same 3 columns by 6 rows, 18 complete full-body figures, uniform well separated transparent gutters with no decorative content, tall portrait about 1:2. Camera left front, center back, right exact strict right profile, and no facial features in center column. Six rows from easy neutral to preparation, drawn-in windup, extended presentation, follow-through, and return. Clean pixel edge colors, bright clearly recognizable eyes and hair, still detailed materials. No horns, animal ears, halo, logos, effects, additional outfits, background, labels or text.\nUse layered near-black or very dark brown hair with a wide ash-beige highlighted forelock swept to one side, compact textured layers and swept sideburn tufts, no horns or animal ears. Use red-orange amber irises, medium-light warm neutral beige skin. Keep the dark jade jacket, cream edging, gold trim and the original two padded gauntlets."
+        },
+        "pose_order": [
+          "idle",
+          "start",
+          "windup",
+          "impact",
+          "follow-through",
+          "settle"
+        ],
+        "registration": {
+          "rows": 6,
+          "alpha_cutoff": 128,
+          "authoring_scale": 0.30597014925373134,
+          "raw_sha256": "87e23d97c67ec6b021f055cee1f919995e964158dee7dd65f4a6ce7a946ee324"
+        }
+      },
+      "hairstyle_revision": {
+        "tool": "Codex built-in imagegen",
+        "game_atlas": ".build/guard-hair-qa/edit/thunder-fist.png",
+        "hairstyle_reference": ".build/guard-hair-qa/reference/thunder-fist.png",
+        "prompts": {
+          "atlas": "Edit the first attached atlas of an ORIGINAL game's own chibi pixel character. The second attached picture is reference for the haircut geometry only; do not copy its character, face, outfit, figure silhouette, headgear, ornaments, animal traits, weapon or logos. Draw the hairstyle below with explicit shape and length changes in all eighteen existing full-body drawings, keeping the same single design from all sides. At the native game scale, preserve the underlying skull width, eyes, skin tone, body/drawn shoulders, boots, hand grip, original costume, colors, proportions and movement from image 1. Hair-only change, with major silhouette differences as described. Keep the eyes where they are under any bangs. Simple broad clusters of color with stepped single-pixel dark blue contours and controlled highlights, no airbrushing. Hair roots stay attached to the head and preserve its axis through the animation.\nMaintain image 1 exact matrix: three columns left true front, center true rear (no face), right exact side profile looking right. Six rows top to bottom idle stance, lift, prepare, presentation, follow-through, recovery. In every column preserve the original body and arm choreography of each row exactly; compare every cell to image 1. Sleeve and hand maintain the same anatomical grip when the body hides it naturally. No direction or timing change. All 18 figures, camera placement, proportions at stable heel line, and transparent gutters between rows. One tall portrait sheet with true transparency. No words, effects, weapons apart from original single prop where shown, surroundings, grid lines, or other graphic marks.\n\nDraw a compact charcoal near-black layered cut with mostly straight locks. A broad warm ash-beige triangular color panel begins from one side of the crown and sweeps steeply down at an angle over that temple into the forehead, reaching near the brow/cheek, with a crisp shaded edge and two flat tips. One or two nearly vertical dark sections hang alongside the other eyebrow and cheek. Keep nape and side layers short and angular. Keep both amber-red irises legible. Remove the curled cream quiff, high stacked sweep, scalloped curl ends and uniformly light central highlights."
+        },
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.4205128205128205,
+          "selected_uniform_body_scale": 0.4036923076923077,
+          "relative_to_nominal_percent": 96,
+          "sample_body_similarity": 0.9281,
+          "raw_sha256": "fed6e3fd7896d5d85238f3b77d4abfbad8f9000b5099432124524a8f9fd93ba5",
+          "reference_sha256": {
+            "front": "4d046b4d06694a0f0cb8303605f2cd66f5c0843e679ddbcbb6da3a8c9f71a377",
+            "back": "fc24bd97ffa1f9c5965dcea62c476d95ddebe78e363bd5ce5d41fc5dfa482991",
+            "side": "eb724e86e161c9170bee56652841240c1e31aa32178b5ac8a52bd8bd0c9e84e2"
+          }
+        }
+      },
+      "hair_texture_revision": {
+        "tool": "Codex built-in imagegen",
+        "atlas": ".build/guard-texture-qa/edit/thunder-fist.png",
+        "generated_atlas": ".build/guard-texture-qa/raw/thunder-fist.png",
+        "prompt": "Precision pixel art texture touch-up of the ORIGINAL game character in the attached transparent sprite atlas. This is a small HAIR-ONLY finish pass. Retain the exact haircut, silhouette, apparent head size, color, haircut lengths, bangs, part, braid/ponytail, face, eyes, skin and original costumes of every reference figure. Within the existing hair masses, add several short subdued bristly and broken strokes, highlights and dark tapered marks made of clean pixel clusters. Think lively hand-drawn lightly tousled strands instead of smooth broad flat hair surfaces. Make these small purposeful brush marks visible when the whole figure is 82 pixels tall. Stagger some lengths near the very ends of the existing locks by at most 1–2 native pixels. No large new clumps, lifted quiff, curls, long new wisps, scribbling over the face, dense dither noise, sparkle dots, uniform line hatch, or different hair color. The selected contour changes are V E R Y slight. Preserve the shape and readable eyes of those attached figures.\nTreat the original source as a frame-by-frame layout. Keep every original pose's clothing, gloves, held item, hand contact, whole body, feet and proportions exactly as in its cell. Keep all 18 original whole figures, the exact grid (3 columns left straight front, middle straight rear, right right-facing strict profile; 6 rows from top to bottom idle, lift, windup, contact, follow-through, return), and empty transparent gutters. One sheet with crisp controlled original pixel edges on transparent background. No other objects, effects, lettering, labels, outlines of cells, duplicate limbs or decorative marks.\n\nDark charcoal layered hair with one broad warm ash-colored diagonal panel and dark long temple locks. Introduce small uneven taupe marks along the existing direction of the ash panel and faint slate-brown rough streaks on dark clumps. Keep the color-block design and both eyes legible. A couple uneven jagged tips at nape, same original compact shape.",
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.4530386740331492,
+          "selected_uniform_body_scale": 0.4349171270718232,
+          "relative_to_nominal_percent": 96,
+          "sample_body_similarity": 0.9513,
+          "raw_sha256": "9a81ed7f3c7d5869e2b3bc94d33d1b1ae4aed9caa7c9aa08c13df6ad276a04e8",
+          "reference_sha256": {
+            "front": "50298b2a0c3658e4cb3666ae334d30ba72bf2486a4b276f83ea607fd908b56b7",
+            "back": "4179614a3daaab31c226124b872f3505da829435a734e61bb35e41e1f9452641",
+            "side": "ee4b899a68688c5fbae5cbce749ad9d39dc1d3cf8e6fc3207fe1865821f5f947"
+          }
+        }
+      },
+      "hair_volume_revision": {
+        "tool": "Codex built-in imagegen",
+        "atlas": ".build/guard-volume-qa/edit/thunder-fist.png",
+        "generated_atlas": ".build/guard-volume-qa/raw/thunder-fist.png",
+        "prompt": "Edit the attached original chibi pixel RPG sprite atlas. Hair has too little physical volume across the crown and temples: draw a modest but clearly visible fuller haircut on the existing character. The finished silhouette should look fluffy, with body and thickness from layered curved locks. In the crown/upper sides, redraw 2–4 medium overlapping curved clumps, each rooted naturally in the part, with a small darker band under an overlapping end. Give the outer hair contour small asymmetrical undulations at the temples and back: about +2 native pixels vertically and +2 or +3 laterally where hair fans out (the figure is around 82 native pixels tall). Let a few locks lift away from the smooth scalp, not an expanded round dome. Keep large calm readable color areas and the existing fine strands. Hair volume is on top of the same small head, not scaling the torso or skull. Keep existing hair color, signature hairstyle, face size, eye position and face details, skull dimensions, eyes, skin and entire outfit. Retain original pose and boots without rescaling or recentering. Retain every non-hair element and the same hand holding each prop. Existing game pixel density with clean stepped edges, no glow or shadows on the background. Real transparent RGBA, all empty pixels have zero alpha. \nExactly the same whole-figure grid and 18 poses as input. Three columns left exact front, middle true rear, right strict right side. Six rows at rest, first lift, anticipation, contact, follow-through, settle. Same shape of hair across cameras and movement. At rear keep far limbs occluded. All props and hair uncut and contiguous, wide empty gutters. No elements outside sprites.\nNear-black hair with its existing broad warm ash forelock panel and red-orange eyes. Lift the roots gently and give the dark sides fuller overlapping angular clumps. Three broad points of different lengths on the back create fullness without a tall quiff. Preserve the exact direction and width of the ash-colored section and underlying head.",
+        "registration": {
+          "alpha_cutoff": 128,
+          "nominal_hair_based_scale": 0.4385026737967914,
+          "selected_uniform_body_scale": 0.4341176470588235,
+          "relative_to_nominal_percent": 99,
+          "sample_body_similarity": 0.9549,
+          "raw_sha256": "773a4bde51255aa8aa4e84819d7f039b3ec83fe53ce2e69ea7fbefa94646495f",
+          "reference_sha256": {
+            "front": "1ffab670196194c41ed19b55315a1045dbe3318ff80e702713d18ec76c649b4e",
+            "back": "6e831c0d56e4e9a556aff294d45c55000feb0c60396f4e663f5204cb19a06503",
+            "side": "9327caf73b88fa6ae774f535d7f51b5f9708e49e01ff53db068e90eaf9135cd0"
+          },
+          "horizontal_pose_adjustments": {}
+        }
+      }
+    }
+  },
+  "native_art_revision": "pixel-standard-v2",
+  "motion_reference": "Original game Guardian and Guard lineup for native size and identity; user-supplied SD screenshots for facial proportions, hairstyle, hair color, eyes and skin tone."
+}

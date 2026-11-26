@@ -1,0 +1,78 @@
+{
+  "id": "flameblade",
+  "name": "홍염 검사",
+  "authoring_tool": "tools/build_guard_sprites.py",
+  "method": "whole_cels",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "start",
+    "windup",
+    "impact",
+    "follow-through",
+    "settle"
+  ],
+  "cel_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/flameblade/pixel-standard-v2/front.png",
+      "sha256": "6a94e09b54d119f0208b30f58c81edc336186661f3c5aa72762970589117967f"
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/flameblade/pixel-standard-v2/back.png",
+      "sha256": "08a22c74d217432bc116e09f6dd52ae081cf225c5e69bec8b3eb4faafa9a6ca2"
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/flameblade/pixel-standard-v2/side.png",
+      "sha256": "58bbb27d5183069fbd828ec46508e20c0702a18a84ec3636fb9abb9aa1ddbc11"
+    }
+  },
+  "registration": {
+    "method": "registered_strips",
+    "rows": 6
+  }
+}

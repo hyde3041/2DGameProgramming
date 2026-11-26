@@ -1,0 +1,78 @@
+{
+  "id": "thunder-fist",
+  "name": "벽력 권사",
+  "authoring_tool": "tools/build_guard_sprites.py",
+  "method": "whole_cels",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "start",
+    "windup",
+    "impact",
+    "follow-through",
+    "settle"
+  ],
+  "cel_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/thunder-fist/pixel-standard-v2/front.png",
+      "sha256": "493546fba8d36f7ccbdf4df9d91bc55ee968f622a772107eeb0cbaefd95e8b01"
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/thunder-fist/pixel-standard-v2/back.png",
+      "sha256": "dd3bbfeaeb2e803587aadb6db12f065518d7ede1cd2e781d3ee46d1fd06eeac4"
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/thunder-fist/pixel-standard-v2/side.png",
+      "sha256": "d1fdfed338ce8013e79538e6a8d9d22ac9fcf042637086069250ed9f244a7145"
+    }
+  },
+  "registration": {
+    "method": "registered_strips",
+    "rows": 6
+  }
+}

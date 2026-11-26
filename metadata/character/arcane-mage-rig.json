@@ -1,0 +1,252 @@
+{
+  "id": "arcane-mage",
+  "name": "마력술사",
+  "cell_size": [
+    320,
+    320
+  ],
+  "pivot": [
+    160,
+    288
+  ],
+  "fps": 16,
+  "frames_per_direction": 16,
+  "authoring_tool": "tools/build_arcane_mage_turnaround.py",
+  "source": "asset/character/player/icon/source/arcane-mage/redesign/turnaround.png",
+  "source_sha256": "79f687dae146bd324f06681e63ffd6ed5db8fe0900f923e66f8d62d6e9141bd1",
+  "guides": "asset/character/player/icon/source/arcane-mage/redesign/rig-guides.json",
+  "standing_size": {
+    "height": 82,
+    "head": [
+      49,
+      41
+    ]
+  },
+  "views": {
+    "front": {
+      "layers_directory": "asset/character/player/icon/layers/arcane-mage/front",
+      "poses": {
+        "idle": {
+          "directory": "asset/character/player/icon/layers/arcane-mage/front/sd-idle-00",
+          "order": [
+            "boots",
+            "cloak",
+            "torso",
+            "other-arm",
+            "other-hand",
+            "casting-upper-arm",
+            "casting-forearm",
+            "catalyst-glove",
+            "back-hair",
+            "face",
+            "fringe"
+          ],
+          "release": [
+            196,
+            214
+          ],
+          "joints": {
+            "shoulder": [
+              174,
+              214
+            ],
+            "elbow": [
+              178,
+              232
+            ],
+            "wrist": [
+              186,
+              224
+            ]
+          }
+        },
+        "attack": {
+          "directory": "asset/character/player/icon/layers/arcane-mage/front/sd-attack-07",
+          "order": [
+            "boots",
+            "cloak",
+            "torso-repair",
+            "torso",
+            "other-arm",
+            "other-hand",
+            "joint-support",
+            "casting-upper-arm",
+            "casting-forearm",
+            "catalyst-glove",
+            "back-hair",
+            "face",
+            "fringe"
+          ],
+          "release": [
+            208,
+            242
+          ],
+          "joints": {
+            "shoulder": [
+              174,
+              216
+            ],
+            "elbow": [
+              184,
+              232
+            ],
+            "wrist": [
+              194,
+              236
+            ]
+          }
+        }
+      }
+    },
+    "back": {
+      "layers_directory": "asset/character/player/icon/layers/arcane-mage/back",
+      "poses": {
+        "idle": {
+          "directory": "asset/character/player/icon/layers/arcane-mage/back/sd-idle-00",
+          "order": [
+            "boots",
+            "cloak",
+            "torso",
+            "other-arm",
+            "other-hand",
+            "casting-upper-arm",
+            "casting-forearm",
+            "catalyst-glove",
+            "back-hair",
+            "face",
+            "fringe"
+          ],
+          "release": [
+            126,
+            216
+          ],
+          "joints": {
+            "shoulder": [
+              148,
+              214
+            ],
+            "elbow": [
+              138,
+              228
+            ],
+            "wrist": [
+              134,
+              224
+            ]
+          }
+        },
+        "attack": {
+          "directory": "asset/character/player/icon/layers/arcane-mage/back/sd-attack-07",
+          "order": [
+            "boots",
+            "joint-support",
+            "casting-upper-arm",
+            "casting-forearm",
+            "catalyst-glove",
+            "torso-repair",
+            "cloak",
+            "torso",
+            "other-arm",
+            "other-hand",
+            "back-hair",
+            "face",
+            "fringe"
+          ],
+          "release": [
+            152,
+            200
+          ],
+          "joints": {
+            "shoulder": [
+              148,
+              212
+            ],
+            "elbow": [
+              134,
+              202
+            ],
+            "wrist": [
+              140,
+              202
+            ]
+          }
+        }
+      }
+    },
+    "side": {
+      "layers_directory": "asset/character/player/icon/layers/arcane-mage/side",
+      "poses": {
+        "idle": {
+          "directory": "asset/character/player/icon/layers/arcane-mage/side/sd-idle-00",
+          "order": [
+            "boots",
+            "cloak",
+            "torso",
+            "other-arm",
+            "other-hand",
+            "casting-upper-arm",
+            "casting-forearm",
+            "catalyst-glove",
+            "back-hair",
+            "face",
+            "fringe"
+          ],
+          "release": [
+            202,
+            216
+          ],
+          "joints": {
+            "shoulder": [
+              174,
+              214
+            ],
+            "elbow": [
+              182,
+              232
+            ],
+            "wrist": [
+              192,
+              226
+            ]
+          }
+        },
+        "attack": {
+          "directory": "asset/character/player/icon/layers/arcane-mage/side/sd-attack-07",
+          "order": [
+            "boots",
+            "cloak",
+            "torso-repair",
+            "torso",
+            "other-arm",
+            "other-hand",
+            "joint-support",
+            "casting-upper-arm",
+            "casting-forearm",
+            "catalyst-glove",
+            "back-hair",
+            "face",
+            "fringe"
+          ],
+          "release": [
+            220,
+            202
+          ],
+          "joints": {
+            "shoulder": [
+              178,
+              212
+            ],
+            "elbow": [
+              198,
+              214
+            ],
+            "wrist": [
+              208,
+              210
+            ]
+          }
+        }
+      }
+    }
+  }
+}

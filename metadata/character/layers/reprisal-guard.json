@@ -1,0 +1,176 @@
+{
+  "id": "reprisal-guard",
+  "name": "천둥 방패기사",
+  "cell_size": [
+    320,
+    320
+  ],
+  "pivot": [
+    160,
+    288
+  ],
+  "fps": 16,
+  "frames_per_direction": 16,
+  "authoring_tool": "tools/build_defender_sprites.py",
+  "source": "asset/character/player/icon/source/reprisal-guard/turnaround-unified-sd-v3.png",
+  "source_sha256": "18abc94ff493199e1869866689ad2504ecdbb9b40fc363134c9ac49b56c830b6",
+  "guides": "asset/character/player/icon/source/reprisal-guard/rig-guides-unified-sd-v3.json",
+  "views": {
+    "front": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/reprisal-guard/front/unified-sd-v3-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          176,
+          218
+        ],
+        "grip": [
+          188,
+          244
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/reprisal-guard/front/unified-sd-v3-full-attack-07",
+        "order": [
+          "composite"
+        ],
+        "source": "asset/character/player/icon/source/reprisal-guard/attack-full-v1/front.png",
+        "source_sha256": "fb53145e1a3b5eeb20266462f3c3509406fce5458543b566a7dde7bbf6eff7ae",
+        "cel_order": [
+          null,
+          null,
+          0,
+          0,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "back": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/reprisal-guard/back/unified-sd-v3-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          154,
+          216
+        ],
+        "grip": [
+          146,
+          242
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/reprisal-guard/back/unified-sd-v3-full-attack-07",
+        "order": [
+          "composite"
+        ],
+        "source": "asset/character/player/icon/source/reprisal-guard/attack-full-v1/back.png",
+        "source_sha256": "e331761494f19d2de20f1a1eeaffba160b6de1ad2dd2193904c4bf2bd2f19da2",
+        "cel_order": [
+          null,
+          null,
+          0,
+          0,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "side": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/reprisal-guard/side/side-redraw-v2-idle-00",
+        "order": [
+          "composite"
+        ],
+        "source": "asset/character/player/icon/source/reprisal-guard/side-redraw-v2.png",
+        "source_sha256": "5b17d85e4d58e94d8dfe6063fd75697a48565280c14ad65837398085dc01e55d",
+        "cel_order": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/reprisal-guard/side/side-redraw-v2-attack-07",
+        "order": [
+          "composite"
+        ],
+        "source": "asset/character/player/icon/source/reprisal-guard/side-redraw-v2.png",
+        "source_sha256": "5b17d85e4d58e94d8dfe6063fd75697a48565280c14ad65837398085dc01e55d",
+        "cel_order": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "weapon_motion": "full_cels"
+}

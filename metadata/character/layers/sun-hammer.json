@@ -1,0 +1,78 @@
+{
+  "id": "sun-hammer",
+  "name": "해무리 망치병",
+  "authoring_tool": "tools/build_guard_sprites.py",
+  "method": "whole_cels",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "start",
+    "windup",
+    "impact",
+    "follow-through",
+    "settle"
+  ],
+  "cel_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/sun-hammer/pixel-standard-v2/front.png",
+      "sha256": "cb8b84f33c81f4cc80f25427c9908abab543ba1cdc965e77e90e7f585074f3d9"
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/sun-hammer/pixel-standard-v2/back.png",
+      "sha256": "2676839886142388adb8f8ed0b1f95e7218c5036fb7d0ad9798a4b7358df3fcb"
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/sun-hammer/pixel-standard-v2/side.png",
+      "sha256": "fd50355b7f2ee5e37ee123bb5ae4824e041ae7dbe5643bdaed1dd07ee7887d13"
+    }
+  },
+  "registration": {
+    "method": "registered_strips",
+    "rows": 6
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "tool": "Codex built-in imagegen",
+  "sprites_builder": "tools/build_defender_sprites.py",
+  "portraits_builder": "tools/build_defender_cards.py",
+  "profiles": [
+    {
+      "id": "field-medic",
+      "equipment": "leaf buckler",
+      "source": "game/asset/character/player/icon/source/field-medic/turnaround-reference.png",
+      "reference": "Shu screenshot hair/eye reference",
+      "prompt": "Render a game-ready TURNAROUND SPRITE ASSET for the existing project, based on the pose, proportions and pixel density of the two supplied project images. Create original female adult defender character in clean handcrafted pixel-art. Four upright full-body views in one row in order front, back, left, right, same body height and ground line; 2 SD heads tall, big readable eyes, short compact boots, lively but natural. Give each view matching features, wearer-relative dominant hand and right/left grip, hair arranged correctly in rear view. All objects rest in neutral idle, the prominent shield has a visible hand touching its grip, the second hand is clearly visible. Shield sits to one side and leaves head, coat hem and boots readable. Keep whole sprite with ample blank gutters and no overlap, pads at 2%, 27%, 52%, 77% or ideally evenly space centered at 12.5% 37.5% 62.5% 87.5%; equal sizes. Strict indexed-video-game pixel aesthetic with small hard rectangular clusters and flat colors, dark non-black contour and two or three tones per material. Full alpha background, no floor, shadow, glow, text, layout, frames, labels or guides. Character design is original: keep the personal features in the specification below and make its practical defense gear and silhouette new. One image containing only four views.\n\nHer silver-ivory bob has broad pale golden-yellow streaks near the ears and a side-swept long fringe, with layered tips curling outward. Her visible irises are soft pale lavender-gray with a dark violet outline. Clearly female, confident medic. Design a small cream side kerchief clipped above the ear with blue thread rather than a horn. Original spring clinic courier medic with cream-lavender woven wrap, leaf-green strap and ochre lining, ivory short overcoat, salt-stained belt, saddlebrown gloves and a compact pale mint leaf-shaped buckler with a rounded gold rim. Low-cost practical design, restrained ornament.",
+      "image_inputs": [
+        ".build/defender-roster/style-reference.png",
+        "game/asset/character/player/icon/source/field-medic/turnaround.png"
+      ],
+      "view_columns": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "bastion",
+      "equipment": "iron gate shield",
+      "source": "game/asset/character/player/icon/source/bastion/turnaround-reference.png",
+      "reference": "Saria screenshot hair/eye reference",
+      "prompt": "Render a game-ready TURNAROUND SPRITE ASSET for the existing project, based on the pose, proportions and pixel density of the two supplied project images. Create original female adult defender character in clean handcrafted pixel-art. Four upright full-body views in one row in order front, back, left, right, same body height and ground line; 2 SD heads tall, big readable eyes, short compact boots, lively but natural. Give each view matching features, wearer-relative dominant hand and right/left grip, hair arranged correctly in rear view. All objects rest in neutral idle, the prominent shield has a visible hand touching its grip, the second hand is clearly visible. Shield sits to one side and leaves head, coat hem and boots readable. Keep whole sprite with ample blank gutters and no overlap, pads at 2%, 27%, 52%, 77% or ideally evenly space centered at 12.5% 37.5% 62.5% 87.5%; equal sizes. Strict indexed-video-game pixel aesthetic with small hard rectangular clusters and flat colors, dark non-black contour and two or three tones per material. Full alpha background, no floor, shadow, glow, text, layout, frames, labels or guides. Character design is original: keep the personal features in the specification below and make its practical defense gear and silhouette new. One image containing only four views.\n\nShe has steel silver-gray hair with dark graphite shadow, blunt parted bangs falling over the brows, and long straight layers tied into a low flattened ponytail that stays visible above the belt. Warm amber-orange eyes. A black cloth headband and orange side pin keep loose strands off the face. Original steelworks gate marshal: graphite layered minework coat, broad burnt-orange asymmetric surveying sash, copper rivets, reinforced steel collar, and a hefty rectangular steelworks gate shield embossed with a diagonal copper rail. Female adult, compact SD. No military cap.",
+      "image_inputs": [
+        ".build/defender-roster/style-reference.png",
+        "game/asset/character/player/icon/source/bastion/turnaround.png"
+      ],
+      "view_columns": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "ember-bulwark",
+      "equipment": "radial furnace club",
+      "source": "game/asset/character/player/icon/source/ember-bulwark/turnaround-reference.png",
+      "reference": "Nian hair/eyes, circular metalwork",
+      "prompt": "Create a NEW ORIGINAL ADULT WOMAN DEFENDER SPRITE TURNAROUND for a pixel-art game. Image 1 is the project's 2-heads-tall SD pose, outline and dot density reference. Image 2 is a user-provided screenshot, for the specified hairstyle flow, eye and hair colors and broad weapon type ONLY. Do not reproduce the commercial character identity, accessories, individual outfit, ornamentation, graphics, interface, backdrop or signature features. Design the wholly new wardrobe and weapon below. Show exactly THREE equal separated full-body sprite views in one wide line: FRONT, REAR, RIGHT three-quarter. Head nearly half the visible figure's height; generous transparent gutters; same baseline; feet and both hands legible. Strict pixel art, physical neutral idle pose, angular block clusters, compact dark ink, flat opaque colors and no glow. Not a smooth illustration. No text, silhouettes outside the character, interface, labels, floor or shadow. Have the illustrated weapon fixed firmly within a visible gripping hand in every view. Visual continuity: the same hand grips the same part of the same weapon from every angle. In the front the active weapon is on screen-right; in rear it is screen-left next to the body and obscured naturally; in profile face right and show the weapon in front at waist level. Weapon does not cross or hide the head or the boots and should be no longer than 80% character height. Leave face and costume readable. Emphasize the distinctive hair silhouette and eye colors, not extraneous decorations. RGBA transparent background, three views only.\n\nVery light warm ivory hair, soft near-center fringe swept diagonally with staggered tapered side strands and a loose short high rear loop with broken curling tips; a few narrow coral red accents in hair, eyes a vivid reddish purple. Face unobstructed and clearly female. No horns or animal features. New foundry firefighter costume, boxy ash bodice, a cinnabar woven half skirt, oxidized green forearm laminations and off-white short sleeves. A compact thick bronze circular furnace wheel mounted to the head of a short handled radial breaching club (clearly seen handle, not a shield), black hub, red heated vents and jade inlay, rests low at her side. Dark leather brow band with rectangular copper fastener.",
+      "image_inputs": [
+        ".build/defender-roster/style-reference.png",
+        "attachment 1446.jpg"
+      ],
+      "view_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "gravity-warden",
+      "equipment": "gravity crook",
+      "source": "game/asset/character/player/icon/source/gravity-warden/turnaround-reference.png",
+      "reference": "Yu hair/eyes, pole implement",
+      "prompt": "Create a NEW ORIGINAL ADULT WOMAN DEFENDER SPRITE TURNAROUND for a pixel-art game. Image 1 is the project's 2-heads-tall SD pose, outline and dot density reference. Image 2 is a user-provided screenshot, for the specified hairstyle flow, eye and hair colors and broad weapon type ONLY. Do not reproduce the commercial character identity, accessories, individual outfit, ornamentation, graphics, interface, backdrop or signature features. Design the wholly new wardrobe and weapon below. Show exactly THREE equal separated full-body sprite views in one wide line: FRONT, REAR, RIGHT three-quarter. Head nearly half the visible figure's height; generous transparent gutters; same baseline; feet and both hands legible. Strict pixel art, physical neutral idle pose, angular block clusters, compact dark ink, flat opaque colors and no glow. Not a smooth illustration. No text, silhouettes outside the character, interface, labels, floor or shadow. Have the illustrated weapon fixed firmly within a visible gripping hand in every view. Visual continuity: the same hand grips the same part of the same weapon from every angle. In the front the active weapon is on screen-right; in rear it is screen-left next to the body and obscured naturally; in profile face right and show the weapon in front at waist level. Weapon does not cross or hide the head or the boots and should be no longer than 80% character height. Leave face and costume readable. Emphasize the distinctive hair silhouette and eye colors, not extraneous decorations. RGBA transparent background, three views only.\n\nCrimson-red hair with warm pink highlight and dark mulberry underlayers. One long high bound tail, dense asymmetric bangs with two longer locks that taper beside the cheeks and distinct tousled ends. Two thin dark navy fabric ties in the tail, no horns. Turquoise pale-green eyes. New tide surveyor in asymmetric pale seafoam layered coat with dusty coral piping, cold slate trousers, ivory sleeves and amber compass pads. One brass and navy hooked gravity crook, made like a compact pole tool with a C-shaped pulling head and a rigid shaft around a hand span longer than a forearm, rather than worn on arm. Hook gap completely transparent. Upright grip close to hip on the specified hand, visual hierarchy hair, outer coat, large physical head of tool.",
+      "image_inputs": [
+        ".build/defender-roster/style-reference.png",
+        "attachment 1448.jpg"
+      ],
+      "view_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "stone-shell",
+      "equipment": "quarry maul",
+      "source": "game/asset/character/player/icon/source/stone-shell/turnaround-reference.png",
+      "reference": "Mudrock flowing ash silver hair/ruby eyes and heavy hammer",
+      "prompt": "Create a NEW ORIGINAL ADULT WOMAN DEFENDER SPRITE TURNAROUND for a pixel-art game. Image 1 is the project's 2-heads-tall SD pose, outline and dot density reference. Image 2 is a user-provided screenshot, for the specified hairstyle flow, eye and hair colors and broad weapon type ONLY. Do not reproduce the commercial character identity, accessories, individual outfit, ornamentation, graphics, interface, backdrop or signature features. Design the wholly new wardrobe and weapon below. Show exactly THREE equal separated full-body sprite views in one wide line: FRONT, REAR, RIGHT three-quarter. Head nearly half the visible figure's height; generous transparent gutters; same baseline; feet and both hands legible. Strict pixel art, physical neutral idle pose, angular block clusters, compact dark ink, flat opaque colors and no glow. Not a smooth illustration. No text, silhouettes outside the character, interface, labels, floor or shadow. Have the illustrated weapon fixed firmly within a visible gripping hand in every view. Visual continuity: the same hand grips the same part of the same weapon from every angle. In the front the active weapon is on screen-right; in rear it is screen-left next to the body and obscured naturally; in profile face right and show the weapon in front at waist level. Weapon does not cross or hide the head or the boots and should be no longer than 80% character height. Leave face and costume readable. Emphasize the distinctive hair silhouette and eye colors, not extraneous decorations. RGBA transparent background, three views only.\n\nThe hairstyle is the priority: pale ash silver-blond, uneven short parted fringe and face-framing slanted locks, loose unbound layers flowing sideways along the shoulders, wind-shaped feathered tips with alternating lengths. Side and rear views clearly show broad windswept shoulder-length locks. Absolutely no braid, bun, ponytail or curtain of hair tied at one shoulder. Ruby-red eyes. Use a brushed metal hair slide low above the ear, no horns, animal ears or forehead tattoo. Original quarry knight with thick slate and anthracite angular plating, short cream work overcoat, worn red utility straps and substantial boots. Hold a massive original short quarry maul with a blocky faceted basalt hammerhead, gold metal axle, dark malachite fracture inlay and bound gray grip. Shaft tilted slightly rearwards beside hip in right view and clearly connected to a hand. The oiled black hammer head is visible at hip to knee level. She uses the hammer in place of any shield. Beauty in detailed materials, still compact SD.",
+      "image_inputs": [
+        ".build/defender-roster/style-reference.png",
+        "attachment 1438.jpg"
+      ],
+      "view_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "reprisal-guard",
+      "equipment": "storm saber",
+      "source": "game/asset/character/player/icon/source/reprisal-guard/turnaround-reference.png",
+      "reference": "Hoshiguma high emerald ponytail, yellow-green eyes and sword",
+      "prompt": "Create a NEW ORIGINAL ADULT WOMAN DEFENDER SPRITE TURNAROUND for a pixel-art game. Image 1 is the project's 2-heads-tall SD pose, outline and dot density reference. Image 2 is a user-provided screenshot, for the specified hairstyle flow, eye and hair colors and broad weapon type ONLY. Do not reproduce the commercial character identity, accessories, individual outfit, ornamentation, graphics, interface, backdrop or signature features. Design the wholly new wardrobe and weapon below. Show exactly THREE equal separated full-body sprite views in one wide line: FRONT, REAR, RIGHT three-quarter. Head nearly half the visible figure's height; generous transparent gutters; same baseline; feet and both hands legible. Strict pixel art, physical neutral idle pose, angular block clusters, compact dark ink, flat opaque colors and no glow. Not a smooth illustration. No text, silhouettes outside the character, interface, labels, floor or shadow. Have the illustrated weapon fixed firmly within a visible gripping hand in every view. Visual continuity: the same hand grips the same part of the same weapon from every angle. In the front the active weapon is on screen-right; in rear it is screen-left next to the body and obscured naturally; in profile face right and show the weapon in front at waist level. Weapon does not cross or hide the head or the boots and should be no longer than 80% character height. Leave face and costume readable. Emphasize the distinctive hair silhouette and eye colors, not extraneous decorations. RGBA transparent background, three views only.\n\nPrioritize the recognizable HAIR ARRANGEMENT from the sample: dark emerald green with jade highlights, very thick high ponytail tied near the crown, tail falls far down in loose split flowing strands nearly to the lower coat, crown fringe roughly diagonal between the brows, the long straight front sidelocks clearly frame BOTH sides of her face and continue down onto upper chest. Golden chartreuse eyes. She has a tiny gold conductor loop in hair, no horns. Original thunder knight with dark walnut-violet and gold fencing cuirass, broad ultramarine sleeves, bone colored short-over-long split overcoat and heavy deep blue boots. One slim long saber with tapered single edge, plasma-blue steel fuller and gold crossguard. Held securely in hand, diagonal from hip pointing down and outward at 45 degrees, clearly readable sword shape. Small scabbard on the back at opposing angle is optional. No triangular shield, no white hakama or cropped top. Hands and boots must be visible.",
+      "image_inputs": [
+        ".build/defender-roster/style-reference.png",
+        "attachment 1440.jpg"
+      ],
+      "view_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "rune-bastion",
+      "equipment": "ceremonial runic blade",
+      "source": "game/asset/character/player/icon/source/rune-bastion/turnaround-reference.png",
+      "reference": "Penance wavy ash gray concealing bangs, gold eye and black sword",
+      "prompt": "Create a NEW ORIGINAL ADULT WOMAN DEFENDER SPRITE TURNAROUND for a pixel-art game. Image 1 is the project's 2-heads-tall SD pose, outline and dot density reference. Image 2 is a user-provided screenshot, for the specified hairstyle flow, eye and hair colors and broad weapon type ONLY. Do not reproduce the commercial character identity, accessories, individual outfit, ornamentation, graphics, interface, backdrop or signature features. Design the wholly new wardrobe and weapon below. Show exactly THREE equal separated full-body sprite views in one wide line: FRONT, REAR, RIGHT three-quarter. Head nearly half the visible figure's height; generous transparent gutters; same baseline; feet and both hands legible. Strict pixel art, physical neutral idle pose, angular block clusters, compact dark ink, flat opaque colors and no glow. Not a smooth illustration. No text, silhouettes outside the character, interface, labels, floor or shadow. Have the illustrated weapon fixed firmly within a visible gripping hand in every view. Visual continuity: the same hand grips the same part of the same weapon from every angle. In the front the active weapon is on screen-right; in rear it is screen-left next to the body and obscured naturally; in profile face right and show the weapon in front at waist level. Weapon does not cross or hide the head or the boots and should be no longer than 80% character height. Leave face and costume readable. Emphasize the distinctive hair silhouette and eye colors, not extraneous decorations. RGBA transparent background, three views only.\n\nSmoky ash-gray wavy layered hair with a gray-blue dark underlayer, heavy long diagonally angled fringe hides her anatomical right eye in the front view but shows her left yellow-gold iris. Loose waves reach the collar, with light blue gray edge clusters. One pewter temple clasp and twisted braid of fabric above opposite ear, no animal ears and no floral crown. Original noble rune ward officer with bone ivory layered double-breasted coat, muted lavender cord and forest-dark green half-mantle. A long elegant low-held runic ceremonial blade, original straight dark steel with broadened near tip and a narrow etched lavender glass fuller, wide gate-shaped bronze guard, pointed blade, good sword contour, hilt at hip with firm grasp. No shield. Elaborate luminous cloth and gilt details without excessive decoration; differentiated from blue saber.",
+      "image_inputs": [
+        ".build/defender-roster/style-reference.png",
+        "attachment 1450.jpg"
+      ],
+      "view_columns": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

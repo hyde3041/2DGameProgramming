@@ -1,0 +1,78 @@
+{
+  "id": "chainbreaker",
+  "name": "쇄도 전사",
+  "authoring_tool": "tools/build_guard_sprites.py",
+  "method": "whole_cels",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "start",
+    "windup",
+    "impact",
+    "follow-through",
+    "settle"
+  ],
+  "cel_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/chainbreaker/pixel-standard-v2/front.png",
+      "sha256": "dbb5307ceff1438198cf839fa02693a0535bf7a4c0514f98857eb61d830dd62e"
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/chainbreaker/pixel-standard-v2/back.png",
+      "sha256": "60f0ab9ca105c784d78827aa3a4d670405d053bde0dc093674e1ba58cc3e2908"
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/chainbreaker/pixel-standard-v2/side.png",
+      "sha256": "c8ebd6eb6993fce84f47e865c7fbfac4af1f0b18af8f6fdccc184454f322a6c9"
+    }
+  },
+  "registration": {
+    "method": "registered_strips",
+    "rows": 6
+  }
+}

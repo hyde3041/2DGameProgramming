@@ -1,0 +1,32 @@
+{
+  "reference_profile": "1-guardian",
+  "measurement_cell_size": [160, 160],
+  "body_scale": {
+    "swordsman": 1.10,
+    "archer": 1.10,
+    "crossbowman": 1.10,
+    "shadow-thief": 1.10,
+    "whitehair": 0.94
+  },
+  "profiles": {
+    "swordsman": {
+      "side": {
+        "head_columns": [53, 65, 88, 95],
+        "crown": 68,
+        "fixed_below": 93,
+        "lift": 3,
+        "protect_blade": {
+          "6": [86, 60, 82, 97, 12],
+          "7": [56, 59, 81, 99, 10],
+          "8": [41, 61, 72, 92, 12]
+        }
+      }
+    },
+    "crossbowman": {
+      "side": {"head_columns": [54, 66, 89, 99], "crown": 66, "fixed_below": 98, "lift": 2}
+    },
+    "cleric": {
+      "side": {"head_columns": [48, 62, 83, 93], "crown": 68, "fixed_below": 94, "lift": 3}
+    }
+  }
+}

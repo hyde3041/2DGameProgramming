@@ -1134,5 +1134,71 @@
         }
       ]
     }
+  },
+  "native_pixel_art": true,
+  "native_fine_art": true,
+  "side_facing": "right",
+  "hit_frame": 8,
+  "native_pixel_source": {
+    "cell_size": [
+      160,
+      160
+    ],
+    "pivot": [
+      80,
+      144
+    ],
+    "cel_order": {
+      "idle": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "attack": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        0,
+        0
+      ]
+    },
+    "views": {
+      "front": {
+        "source": "asset/character/player/icon/source/guardian/pixel-standard-v1/front.png",
+        "sha256": "9612e427b4b6407714930eca9e9d112dade58fa4a83a8d7c2e08eb7ae5b6ccee"
+      },
+      "back": {
+        "source": "asset/character/player/icon/source/guardian/pixel-standard-v1/back.png",
+        "sha256": "1b4cb6d2fa339cde46e1f4bb70a36192c740a6fd35932c14cab77b117bb53f76"
+      },
+      "side": {
+        "source": "asset/character/player/icon/source/guardian/pixel-standard-v1/side.png",
+        "sha256": "62c9064c9c4859f54d90ae6caabca06299b0adface96292b9dfa97203421aa26"
+      }
+    }
   }
 }

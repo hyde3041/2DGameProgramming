@@ -1,0 +1,165 @@
+{
+  "id": "field-medic",
+  "name": "야전 방패병",
+  "cell_size": [
+    320,
+    320
+  ],
+  "pivot": [
+    160,
+    288
+  ],
+  "fps": 16,
+  "frames_per_direction": 16,
+  "authoring_tool": "tools/build_defender_sprites.py",
+  "source": "asset/character/player/icon/source/field-medic/turnaround-reference.png",
+  "source_sha256": "c69394ada8a2d9dc6b1cbf3e513e11a4bb2bd32a8c1ed9d8a5ebd883e55a5fba",
+  "guides": "asset/character/player/icon/source/field-medic/rig-guides-reference.json",
+  "views": {
+    "front": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/field-medic/front/reference-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "shield-arm",
+          "shield",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          166,
+          214
+        ],
+        "grip": [
+          168,
+          230
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/field-medic/front/reference-attack-07",
+        "order": [
+          "boots",
+          "repair",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "arm-underlay",
+          "shield-arm",
+          "shield",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          166,
+          216
+        ],
+        "grip": [
+          178,
+          238
+        ]
+      }
+    },
+    "back": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/field-medic/back/reference-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "shield-arm",
+          "shield",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          142,
+          214
+        ],
+        "grip": [
+          122,
+          224
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/field-medic/back/reference-attack-07",
+        "order": [
+          "arm-underlay",
+          "shield-arm",
+          "shield",
+          "boot-socket",
+          "boots",
+          "repair",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          142,
+          210
+        ],
+        "grip": [
+          114,
+          216
+        ]
+      }
+    },
+    "side": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/field-medic/side/reference-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "shield-arm",
+          "shield",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          170,
+          214
+        ],
+        "grip": [
+          192,
+          224
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/field-medic/side/reference-attack-07",
+        "order": [
+          "boot-socket",
+          "boots",
+          "repair",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "arm-underlay",
+          "shield-arm",
+          "shield",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          176,
+          212
+        ],
+        "grip": [
+          210,
+          216
+        ]
+      }
+    }
+  },
+  "source_columns": [
+    0,
+    1,
+    3
+  ]
+}

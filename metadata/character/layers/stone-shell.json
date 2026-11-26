@@ -1,0 +1,175 @@
+{
+  "id": "stone-shell",
+  "name": "현무 방벽",
+  "cell_size": [
+    320,
+    320
+  ],
+  "pivot": [
+    160,
+    288
+  ],
+  "fps": 16,
+  "frames_per_direction": 16,
+  "authoring_tool": "tools/build_defender_sprites.py",
+  "source": "asset/character/player/icon/source/stone-shell/turnaround-unified-sd.png",
+  "source_sha256": "4f4e7c78db7562b585e9bc2513e7de3cbd545ff9e23813af4b321af777b7e3b8",
+  "guides": "asset/character/player/icon/source/stone-shell/rig-guides-unified-sd.json",
+  "views": {
+    "front": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/stone-shell/front/unified-sd-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          180,
+          216
+        ],
+        "grip": [
+          188,
+          240
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/stone-shell/front/unified-sd-attack-07",
+        "order": [
+          "boot-socket",
+          "boots",
+          "repair",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "arm-underlay",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          184,
+          222
+        ],
+        "grip": [
+          200,
+          252
+        ]
+      }
+    },
+    "back": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/stone-shell/back/unified-sd-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          134,
+          216
+        ],
+        "grip": [
+          126,
+          238
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/stone-shell/back/unified-sd-attack-07",
+        "order": [
+          "arm-underlay",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "boot-socket",
+          "boots",
+          "repair",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          130,
+          218
+        ],
+        "grip": [
+          114,
+          236
+        ]
+      }
+    },
+    "side": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/stone-shell/side/side-redraw-v2-idle-00",
+        "order": [
+          "composite"
+        ],
+        "source": "asset/character/player/icon/source/stone-shell/side-redraw-v2.png",
+        "source_sha256": "608eb63387428b7d0679dfda10168ae9e80bb2416f90e04b673d5eed8d74b030",
+        "cel_order": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/stone-shell/side/side-redraw-v2-attack-07",
+        "order": [
+          "composite"
+        ],
+        "source": "asset/character/player/icon/source/stone-shell/side-redraw-v2.png",
+        "source_sha256": "608eb63387428b7d0679dfda10168ae9e80bb2416f90e04b673d5eed8d74b030",
+        "cel_order": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "weapon_motion": "authored_keyframes"
+}

@@ -1,0 +1,173 @@
+{
+  "id": "ember-bulwark",
+  "name": "잿불 파수꾼",
+  "cell_size": [
+    320,
+    320
+  ],
+  "pivot": [
+    160,
+    288
+  ],
+  "fps": 16,
+  "frames_per_direction": 16,
+  "authoring_tool": "tools/build_defender_sprites.py",
+  "source": "asset/character/player/icon/source/ember-bulwark/turnaround-unified-sd.png",
+  "source_sha256": "d03cdb595d1201f17d42a1d6ef053aced0fe55fb75d9d6c4f7ca5f27f13392d6",
+  "guides": "asset/character/player/icon/source/ember-bulwark/rig-guides-unified-sd.json",
+  "views": {
+    "front": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/ember-bulwark/front/unified-sd-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          168,
+          222
+        ],
+        "grip": [
+          192,
+          242
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/ember-bulwark/front/unified-sd-attack-07",
+        "order": [
+          "boot-socket",
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "arm-underlay",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head",
+          "face"
+        ],
+        "shoulder": [
+          172,
+          224
+        ],
+        "grip": [
+          206,
+          252
+        ]
+      }
+    },
+    "back": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/ember-bulwark/back/unified-sd-idle-00",
+        "order": [
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          146,
+          222
+        ],
+        "grip": [
+          126,
+          242
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/ember-bulwark/back/unified-sd-attack-07",
+        "order": [
+          "arm-underlay",
+          "weapon-arm",
+          "weapon",
+          "hand",
+          "boot-socket",
+          "boots",
+          "cloak",
+          "torso",
+          "opposite-arm",
+          "back-hair",
+          "head"
+        ],
+        "shoulder": [
+          142,
+          220
+        ],
+        "grip": [
+          112,
+          232
+        ]
+      }
+    },
+    "side": {
+      "idle": {
+        "directory": "asset/character/player/icon/layers/ember-bulwark/side/side-redraw-v2-idle-00",
+        "order": [
+          "composite"
+        ],
+        "source": "asset/character/player/icon/source/ember-bulwark/side-redraw-v2.png",
+        "source_sha256": "35557a2ca8f7c57582bab89df63f8f86c13ec59f6962776cd173ab55abf2f042",
+        "cel_order": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "attack": {
+        "directory": "asset/character/player/icon/layers/ember-bulwark/side/side-redraw-v2-attack-07",
+        "order": [
+          "composite"
+        ],
+        "source": "asset/character/player/icon/source/ember-bulwark/side-redraw-v2.png",
+        "source_sha256": "35557a2ca8f7c57582bab89df63f8f86c13ec59f6962776cd173ab55abf2f042",
+        "cel_order": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "weapon_motion": "authored_keyframes"
+}

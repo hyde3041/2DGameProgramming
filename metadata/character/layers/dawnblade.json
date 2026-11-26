@@ -1,0 +1,80 @@
+{
+  "id": "dawnblade",
+  "name": "새벽 검객",
+  "authoring_tool": "tools/build_guard_sprites.py",
+  "method": "whole_cels",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "start",
+    "lift",
+    "windup",
+    "passing",
+    "impact",
+    "follow-through",
+    "settle"
+  ],
+  "cel_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      2,
+      3,
+      3,
+      4,
+      5,
+      5,
+      6,
+      6,
+      7,
+      7,
+      7,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/dawnblade/pixel-standard-v3/front.png",
+      "sha256": "02093ff3814439914811c855a8670c4f1462b3d9aeed86ebb3c30c2294efaeb4"
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/dawnblade/pixel-standard-v3/back.png",
+      "sha256": "2e6ad34c4df3f0de403bae4d3c650011c5eed3581ff8fe069561555b7247c5a5"
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/dawnblade/pixel-standard-v3/side.png",
+      "sha256": "d2548c7ff7a68e48c01ce82087b55824edd89f9fb1250cdf4727eb96fb5e5f02"
+    }
+  },
+  "registration": {
+    "method": "registered_strips",
+    "rows": 8
+  }
+}
