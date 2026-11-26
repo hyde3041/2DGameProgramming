@@ -31,9 +31,40 @@ JSON의 `asset/...` 이미지 경로는 **`game/` 폴더**를 기준으로 읽�
 
 전투에 들어가면 방의 몬스터 편성 수만큼 생성하고, 도달 가능한 입구들을 번갈아 사용합니다. `main.MONSTER_SPAWN_INTERVAL`은 기본 1초이며 이동·출현·애니메이션 모두 전투 배속을 따릅니다. 거점에 도착한 몬스터는 화면에서 제거하고 남은 적 수를 갱신합니다. 현재 연결 범위는 생성·경로 이동·도착까지이며 저지·피해·자동 승패 처리는 아직 없습니다.
 
-검사, 수호기사, 궁수, 석궁병, 성직자, 약초사, 냉기술사, 그림자 도적의 8명입니다.
+### 직군별 동료 구성
 
-- `asset/character/player/main/<번호>-<캐릭터명>/skill/icon/`: 캐릭터별 스킬 아이콘 2개씩, 총 16개
+각 직군에 상점 1~5코스트별로 2명씩 두어 총 60명을 구성합니다. 현재 17명이 등록되어 있습니다.
+
+| 직군 | 1코스트 | 2코스트 | 3코스트 | 4코스트 | 5코스트 |
+| --- | --- | --- | --- | --- | --- |
+| 디펜더 | 수호기사, 빈자리 | 야전 방패병, 빈자리 | 철벽 수문장, 잿불 파수꾼 | 중력 수호자, 현무 방벽 | 천둥 방패기사, 결계 대장 |
+| 가드 | 백발 검사, 빈자리 | 검사, 빈자리 | 빈자리 2 | 빈자리 2 | 빈자리 2 |
+| 원거리 | 궁수, 석궁병 | 빈자리 2 | 빈자리 2 | 빈자리 2 | 빈자리 2 |
+| 마법사 | 마력술사, 빈자리 | 빈자리 2 | 냉기술사, 빈자리 | 빈자리 2 | 빈자리 2 |
+| 힐러 | 성직자, 약초사 | 빈자리 2 | 빈자리 2 | 빈자리 2 | 빈자리 2 |
+| 특수 | 그림자 도적, 빈자리 | 빈자리 2 | 빈자리 2 | 빈자리 2 | 빈자리 2 |
+
+상점·편성창에 표시되는 직군은 [skills.json](character/skills.json)의 `class`를 사용합니다. 상점 구매 가격은 `game/code/user.py`의 `CHAMPION_SHOP_PRICES`에서 지정합니다.
+
+### 신규 디펜더의 두 번째 스킬
+
+일곱 명은 지상에 배치하고, 2성이 되면 아래 스킬을 수동으로 사용합니다.
+
+| 동료 | MP | 효과 |
+| --- | ---: | --- |
+| 야전 방패병 | 22 | 1.5칸 안의 자신과 아군 HP 25 회복 |
+| 철벽 수문장 | 28 | 8초간 기본 공격 중지, 현재·최대 HP +50, 저지 +2 |
+| 잿불 파수꾼 | 26 | 자신의 HP 20을 써서 1.5칸 안의 적 모두에게 피해 40 |
+| 중력 수호자 | 30 | 2.5칸 안의 지상 적을 기존 경로 위에서 최대 1.5칸 끌어당김 |
+| 현무 방벽 | 28 | 8초간 보호막을 두르고, 피해 12 이상 또는 고대 수호자 강타를 흡수하면 자신의 HP 30 회복. 아군 회복은 적용되지 않음 |
+| 천둥 방패기사 | 30 | 10초 안에 네 번째로 공격한 적에게 반격 피해 75 |
+| 결계 대장 | 32 | 10초간 2.5칸 결계 안의 자신과 아군이 받는 피해 35% 감소 |
+
+[디펜더 의상·무기 교체 기록](character/defender-reference-costumes.json)에 현재 전투와 카드에 적용된 여성 SD 원화 경로와 제작 프롬프트를 정리했습니다. [초기 원화 제작 기록](character/defender-art-prompts.json)도 보관합니다. `python tools/build_defender_sprites.py --apply`로 전투 시트를 적용하고, `python tools/build_defender_cards.py`로 상점·편성 카드와 스킬 아이콘을 생성합니다.
+
+잿불 파수꾼부터 결계 대장까지 다섯 명의 정면·후면·측면 원화와 관절 가이드는 [수호기사 비율을 기준으로 한 원화 기록](character/defender-unified-turnarounds.json)에 있습니다. `python tools/build_defender_sprites.py --unified-sd`로 대기·공격 시트를 검토하고 `--apply`로 적용합니다. [이전 측면 원화 기록](character/defender-native-sd-redraw.json)도 함께 볼 수 있습니다.
+
+- `asset/character/player/main/<번호>-<캐릭터명>/skill/icon/`: 구현된 캐릭터 스킬 아이콘 33개
 - `asset/etc/direction/`: 상하좌우 배치 방향 선택 UI, 256×256 PNG와 통합 시트
 - `asset/character/player/main/<번호>-<캐릭터명>/front/`: 정면 대기·공격 시트 2개
 - `asset/character/player/main/<번호>-<캐릭터명>/back/`: 뒷면 대기·공격 시트 2개
@@ -121,6 +152,8 @@ JSON의 `asset/...` 이미지 경로는 **`game/` 폴더**를 기준으로 읽�
 지상 몬스터의 실제 경로는 맵을 읽을 때 `walkable` 칸의 상하좌우 연결과 원본 WALK 경로에 명시된 순간이동 연결을 사용해 계산·보관합니다. 걸어야 하는 칸 수가 가장 적은 도착 거점을 선택하고 캐릭터 배치에 따라 우회하지 않습니다. 원본의 대기 연출·경유점 순서를 그대로 재생하는 방식은 아닙니다. 명시된 입구가 없는 보스맵은 기록된 WALK 시작점을 사용합니다. 일반 43개·보스 21개 모두 지상 경로가 있으며, 비행 전용 특수 맵 `cave-77`에는 지상 몬스터를 생성하지 않습니다.
 
 다시 생성하려면 `python tools/import_rogue4_maps.py --fetch --output .build/clean-maps`로 공개 데이터를 받아 좌표를 만들고, `python tools/render_cave_maps.py .build/clean-maps --overview`로 PNG를 만듭니다. 이미 받은 데이터를 사용할 때는 `--fetch`를 생략합니다. 실제 적용 전에 기존 이미지와 JSON을 백업합니다. 2026-11-12 교체 전 20개 맵은 `.build/backups/maps-before-rogue4-20261112-102930/`, 시점 변경 전 78개 맵은 `.build/backups/maps-before-oblique-20261112-110006/`에 보관했습니다.
+
+게임에서 읽는 픽셀 전투 맵 78장은 `python tools/build_stylized_pixel_maps.py`로 `.build/pixel-mine-art/staged/`에 생성합니다. `--maps 22`로 한 장을 확인하고, `--apply`로 전체 미리보기 PNG를 생성한 뒤 기존 맵을 `.build/pixel-mine-art/before-*`에 백업하여 적용합니다. 그림은 기존 투영 좌표와 장식 배치를 사용합니다. 약도만 다시 만들 때는 `node tools/build_pixel_maps.mjs --route-only`를 실행합니다.
 
 층별 명암과 재질 구분을 강화하기 전 맵 78개와 전체 목록 이미지는 `.build/backups/maps-before-floor-contrast-20261112-132155/`에 보관했습니다. 이 변경에서는 이미지와 렌더링 색상만 수정했으며 타일 타입·좌표·경로 JSON은 보존했습니다.
 

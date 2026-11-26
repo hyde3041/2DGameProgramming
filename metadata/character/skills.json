@@ -1,24 +1,23 @@
 {
   "version": 1,
-  "status": "draft",
+  "status": "implemented",
   "source_plan": "docs/기획서.md",
   "activation": "manual",
   "skills_per_character": 2,
-  "skill_count": 18,
-  "note": "스킬 2개 중 S1으로 시작하고 강화로 S2를 해금한다. 효과와 수치, 해금 조건은 기획 초안이며 전투 테스트 후 조정한다.",
+  "skill_count": 45,
+  "note": "전투에서 스킬 아이콘을 눌러 MP를 소모한다. 벽력 연환은 다섯 번째 발동 뒤 MP가 차면 자동으로 발동한다. 실제 효과와 수치는 game/code/character_skills.py에 정의한다.",
   "characters": [
     {
       "id": "swordsman",
       "name": "검사",
-      "class": "근접",
+      "class": "가드",
       "skills": [
         {
           "id": "azure-slash",
-          "name": "청광 베기",
-          "type": "공격",
+          "name": "청광 집중",
+          "type": "강화",
           "effect": [
-            "전방의 적 하나에게",
-            "강한 근접 피해"
+            "6초간 자신의 공격력 +30%"
           ],
           "icon_file": "asset/character/player/main/0-swordsman/skill/icon/azure-slash.png",
           "atlas_rect": [
@@ -61,7 +60,7 @@
     {
       "id": "guardian",
       "name": "수호기사",
-      "class": "근접",
+      "class": "디펜더",
       "skills": [
         {
           "id": "guardian-oath",
@@ -167,11 +166,10 @@
       "skills": [
         {
           "id": "piercing-bolt",
-          "name": "관통 사격",
-          "type": "공격",
+          "name": "강화 장전",
+          "type": "강화",
           "effect": [
-            "일직선 위의 적들을",
-            "관통하는 사격"
+            "5초간 자신의 공격력 +50%"
           ],
           "icon_file": "asset/character/player/main/3-crossbowman/skill/icon/piercing-bolt.png",
           "atlas_rect": [
@@ -316,15 +314,14 @@
     {
       "id": "frost-mage",
       "name": "냉기술사",
-      "class": "특수",
+      "class": "마법사",
       "skills": [
         {
           "id": "frost-bind",
-          "name": "서리 속박",
-          "type": "방해",
+          "name": "서리 가속",
+          "type": "강화",
           "effect": [
-            "범위 안 적들의",
-            "이동 속도 감소"
+            "7초간 자신의 공격 속도 +35%"
           ],
           "icon_file": "asset/character/player/main/6-frost-mage/skill/icon/frost-bind.png",
           "atlas_rect": [
@@ -371,11 +368,10 @@
       "skills": [
         {
           "id": "vital-stab",
-          "name": "급소 찌르기",
-          "type": "공격",
+          "name": "그림자 속공",
+          "type": "강화",
           "effect": [
-            "적 하나의 급소를 노려",
-            "강한 근접 피해"
+            "6초간 자신의 공격 속도 +55%"
           ],
           "icon_file": "asset/character/player/main/7-shadow-thief/skill/icon/vital-stab.png",
           "atlas_rect": [
@@ -418,26 +414,370 @@
     {
       "id": "whitehair",
       "name": "백발 검사",
-      "class": "근접",
-      "status": "icons_only",
+      "class": "가드",
       "skills": [
         {
           "id": "crimson-draw",
-          "name": "적월 발도",
-          "type": "공격",
-          "effect": [],
+          "name": "적월의 기세",
+          "type": "강화",
+          "effect": [
+            "7초간 자신의 공격력 +40%"
+          ],
           "icon_file": "asset/character/player/main/9-whitehair/skill/icon/crimson-draw.png"
         },
         {
-          "id": "blade-focus",
-          "name": "검의 집중",
+          "id": "white-storm",
+          "name": "백섬 연격",
+          "type": "피해",
+          "effect": [
+            "범위 내 적을 찾아 10회 연속 베고 마지막 적을 2초간 기절"
+          ],
+          "icon_file": "asset/character/player/main/9-whitehair/skill/icon/white-storm.png"
+        }
+      ]
+    },
+    {
+      "id": "arcane-mage",
+      "name": "마력술사",
+      "class": "마법사",
+      "skills": [
+        {
+          "id": "arcane-focus",
+          "name": "마력 집중",
           "type": "강화",
-          "effect": [],
-          "icon_file": "asset/character/player/main/9-whitehair/skill/icon/blade-focus.png"
+          "effect": [
+            "6초간 자신의 공격력 +30%"
+          ],
+          "icon_file": "asset/character/player/main/10-arcane-mage/skill/icon/arcane-focus.png"
+        }
+      ]
+    },
+    {
+      "id": "field-medic",
+      "name": "야전 방패병",
+      "class": "디펜더",
+      "skills": [
+        {
+          "id": "guard-stance",
+          "name": "철갑 태세",
+          "type": "강화",
+          "effect": [
+            "6초간 자신이 받는 피해 30% 감소"
+          ],
+          "icon_file": "asset/character/player/main/11-field-medic/skill/icon/guard-stance.png"
+        },
+        {
+          "id": "field-aid",
+          "name": "야전 응급처치",
+          "type": "회복",
+          "effect": [
+            "1.5칸 내 자신과 아군의 HP 25 회복"
+          ],
+          "icon_file": "asset/character/player/main/11-field-medic/skill/icon/field-aid.png"
+        }
+      ]
+    },
+    {
+      "id": "bastion",
+      "name": "철벽 수문장",
+      "class": "디펜더",
+      "skills": [
+        {
+          "id": "guard-stance",
+          "name": "철갑 태세",
+          "type": "강화",
+          "effect": [
+            "6초간 자신이 받는 피해 30% 감소"
+          ],
+          "icon_file": "asset/character/player/main/12-bastion/skill/icon/guard-stance.png"
+        },
+        {
+          "id": "bastion-stance",
+          "name": "철벽 태세",
+          "type": "강화",
+          "effect": [
+            "8초간 기본 공격 중지 · 최대/현재 HP +50 · 저지 +2"
+          ],
+          "icon_file": "asset/character/player/main/12-bastion/skill/icon/bastion-stance.png"
+        }
+      ]
+    },
+    {
+      "id": "ember-bulwark",
+      "name": "잿불 파수꾼",
+      "class": "디펜더",
+      "skills": [
+        {
+          "id": "guard-stance",
+          "name": "철갑 태세",
+          "type": "강화",
+          "effect": [
+            "6초간 자신이 받는 피해 30% 감소"
+          ],
+          "icon_file": "asset/character/player/main/13-ember-bulwark/skill/icon/guard-stance.png"
+        },
+        {
+          "id": "ember-burst",
+          "name": "잿불 폭발",
+          "type": "피해",
+          "effect": [
+            "자신 HP 20 소모 · 1.5칸 내 모든 적에게 피해 40"
+          ],
+          "icon_file": "asset/character/player/main/13-ember-bulwark/skill/icon/ember-burst.png"
+        }
+      ]
+    },
+    {
+      "id": "gravity-warden",
+      "name": "중력 수호자",
+      "class": "디펜더",
+      "skills": [
+        {
+          "id": "guard-stance",
+          "name": "철갑 태세",
+          "type": "강화",
+          "effect": [
+            "6초간 자신이 받는 피해 30% 감소"
+          ],
+          "icon_file": "asset/character/player/main/14-gravity-warden/skill/icon/guard-stance.png"
+        },
+        {
+          "id": "gravity-pull",
+          "name": "중력 집결",
+          "type": "방해",
+          "effect": [
+            "2.5칸 내 지상 적을 이동 경로 위에서 최대 1.5칸 끌어당김"
+          ],
+          "icon_file": "asset/character/player/main/14-gravity-warden/skill/icon/gravity-pull.png"
+        }
+      ]
+    },
+    {
+      "id": "stone-shell",
+      "name": "현무 방벽",
+      "class": "디펜더",
+      "skills": [
+        {
+          "id": "guard-stance",
+          "name": "철갑 태세",
+          "type": "강화",
+          "effect": [
+            "6초간 자신이 받는 피해 30% 감소"
+          ],
+          "icon_file": "asset/character/player/main/15-stone-shell/skill/icon/guard-stance.png"
+        },
+        {
+          "id": "stone-shell",
+          "name": "현무 각질",
+          "type": "보호막",
+          "effect": [
+            "8초 내 피해 12 이상 또는 고대 수호자의 강타 1회 흡수 · 자신 HP 30 회복 · 아군 회복 불가"
+          ],
+          "icon_file": "asset/character/player/main/15-stone-shell/skill/icon/stone-shell.png"
+        }
+      ]
+    },
+    {
+      "id": "reprisal-guard",
+      "name": "천둥 방패기사",
+      "class": "디펜더",
+      "skills": [
+        {
+          "id": "guard-stance",
+          "name": "철갑 태세",
+          "type": "강화",
+          "effect": [
+            "6초간 자신이 받는 피해 30% 감소"
+          ],
+          "icon_file": "asset/character/player/main/16-reprisal-guard/skill/icon/guard-stance.png"
+        },
+        {
+          "id": "thunder-reprisal",
+          "name": "천둥 반격",
+          "type": "피해",
+          "effect": [
+            "10초 내 네 번째 공격을 받으면 공격한 적에게 반격 피해 75"
+          ],
+          "icon_file": "asset/character/player/main/16-reprisal-guard/skill/icon/thunder-reprisal.png"
+        }
+      ]
+    },
+    {
+      "id": "rune-bastion",
+      "name": "결계 대장",
+      "class": "디펜더",
+      "skills": [
+        {
+          "id": "guard-stance",
+          "name": "철갑 태세",
+          "type": "강화",
+          "effect": [
+            "6초간 자신이 받는 피해 30% 감소"
+          ],
+          "icon_file": "asset/character/player/main/17-rune-bastion/skill/icon/guard-stance.png"
+        },
+        {
+          "id": "rune-ward",
+          "name": "결계 전개",
+          "type": "강화",
+          "effect": [
+            "10초간 2.5칸 내 자신과 아군이 받는 물리·마법 피해 35% 감소"
+          ],
+          "icon_file": "asset/character/player/main/17-rune-bastion/skill/icon/rune-ward.png"
+        }
+      ]
+    },
+    {
+      "id": "sun-hammer",
+      "name": "해무리 망치병",
+      "class": "가드",
+      "skills": [
+        {
+          "id": "hammer-tempo",
+          "name": "잽싼 망치",
+          "type": "강화",
+          "effect": [
+            "6초간 공격 속도 +35%"
+          ],
+          "icon_file": "asset/character/player/main/18-sun-hammer/skill/icon/hammer-tempo.png"
+        },
+        {
+          "id": "sun-wheel",
+          "name": "해무리 회전",
+          "type": "강화",
+          "effect": [
+            "8초간 사거리·공격력 증가, 범위 안의 무작위 적에게 주변 피해. 사용할수록 공격 속도 증가."
+          ],
+          "icon_file": "asset/character/player/main/18-sun-hammer/skill/icon/sun-wheel.png"
+        }
+      ]
+    },
+    {
+      "id": "chainbreaker",
+      "name": "쇄도 전사",
+      "class": "가드",
+      "skills": [
+        {
+          "id": "rush-readiness",
+          "name": "쇄도 준비",
+          "type": "강화",
+          "effect": [
+            "6초간 공격력 +30%"
+          ],
+          "icon_file": "asset/character/player/main/19-chainbreaker/skill/icon/rush-readiness.png"
+        },
+        {
+          "id": "chain-surge",
+          "name": "쇄도 절단",
+          "type": "강화",
+          "effect": [
+            "8초간 사거리 증가·공격력 +50%·받는 피해 30% 감소. 저지되지 않은 피격 적을 0.75칸 끌어당김."
+          ],
+          "icon_file": "asset/character/player/main/19-chainbreaker/skill/icon/chain-surge.png"
+        }
+      ]
+    },
+    {
+      "id": "ash-reaper",
+      "name": "회색 집행자",
+      "class": "가드",
+      "skills": [
+        {
+          "id": "reaper-tempo",
+          "name": "집행 태세",
+          "type": "강화",
+          "effect": [
+            "6초간 공격력 +30%"
+          ],
+          "icon_file": "asset/character/player/main/20-ash-reaper/skill/icon/reaper-tempo.png"
+        },
+        {
+          "id": "ash-judgment",
+          "name": "잿빛 심판",
+          "type": "강화",
+          "effect": [
+            "최대 8회 또는 14초. 사거리 확장·공격할수록 공격력 증가·자기 회복. 종료 시 표식 적에게 추가 피해."
+          ],
+          "icon_file": "asset/character/player/main/20-ash-reaper/skill/icon/ash-judgment.png"
+        }
+      ]
+    },
+    {
+      "id": "flameblade",
+      "name": "홍염 검사",
+      "class": "가드",
+      "skills": [
+        {
+          "id": "flame-focus",
+          "name": "화염 집중",
+          "type": "강화",
+          "effect": [
+            "6초간 공격력 +40%"
+          ],
+          "icon_file": "asset/character/player/main/21-flameblade/skill/icon/flame-focus.png"
+        },
+        {
+          "id": "flame-twilight",
+          "name": "홍염의 황혼",
+          "type": "강화",
+          "effect": [
+            "최대 HP +45, HP 전부 회복. 사거리·공격력이 오르며 최대 4명을 타격. 초마다 늘어나는 자기 피해를 받음."
+          ],
+          "icon_file": "asset/character/player/main/21-flameblade/skill/icon/flame-twilight.png"
+        }
+      ]
+    },
+    {
+      "id": "dawnblade",
+      "name": "새벽 검객",
+      "class": "가드",
+      "skills": [
+        {
+          "id": "dawn-focus",
+          "name": "여명 준비",
+          "type": "강화",
+          "effect": [
+            "6초간 공격력 +35%"
+          ],
+          "icon_file": "asset/character/player/main/22-dawnblade/skill/icon/dawn-focus.png"
+        },
+        {
+          "id": "dawn-cleave",
+          "name": "여명 전개",
+          "type": "강화",
+          "effect": [
+            "대기 중 충전을 6중첩까지 모음. 발동하면 9초간 넓은 범위와 추가 피해. 처치할 때 충전 1 감소."
+          ],
+          "icon_file": "asset/character/player/main/22-dawnblade/skill/icon/dawn-cleave.png"
+        }
+      ]
+    },
+    {
+      "id": "thunder-fist",
+      "name": "벽력 권사",
+      "class": "가드",
+      "skills": [
+        {
+          "id": "fist-tempo",
+          "name": "권격 집중",
+          "type": "강화",
+          "effect": [
+            "6초간 공격 속도 +40%"
+          ],
+          "icon_file": "asset/character/player/main/23-thunder-fist/skill/icon/fist-tempo.png"
+        },
+        {
+          "id": "thunder-forms",
+          "name": "벽력 연환",
+          "type": "피해",
+          "effect": [
+            "대상과 주변 적에게 공격력 170% 피해. 5번째 사용 후 사거리가 늘고 기본공격 2연타, MP 충전 시 자동 발동."
+          ],
+          "icon_file": "asset/character/player/main/23-thunder-fist/skill/icon/thunder-forms.png"
         }
       ]
     }
   ],
   "initial_skill": "S1",
-  "unlock_skill": "첫 동료 강화 시 S2 해금 (기획 초안)"
+  "unlock_skill": "두 번째 스킬이 있는 동료는 2성 달성 시 S2 해금"
 }
