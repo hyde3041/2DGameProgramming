@@ -1,0 +1,31 @@
+{
+  "poses": {
+    "front": {
+      "idle": {
+        "shift_x": 17
+      },
+      "impact": {
+        "shift_x": 17,
+        "shift_y": 2
+      }
+    },
+    "side": {
+      "idle": {
+        "shift_x": 18
+      },
+      "impact": {
+        "shift_x": 23,
+        "shift_y": 1
+      }
+    },
+    "back": {
+      "idle": {
+        "shift_x": 17
+      },
+      "impact": {
+        "shift_x": 22,
+        "shift_y": 2
+      }
+    }
+  }
+}

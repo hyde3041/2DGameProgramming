@@ -1,0 +1,28 @@
+{
+  "poses": {
+    "front": {
+      "idle": {
+        "shift_x": -26
+      },
+      "settle": {
+        "shift_x": -25
+      }
+    },
+    "side": {
+      "idle": {
+        "shift_x": 18
+      },
+      "settle": {
+        "shift_x": 19
+      }
+    },
+    "back": {
+      "idle": {
+        "shift_x": 26
+      },
+      "settle": {
+        "shift_x": 27
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "poses": {
+    "front": {
+      "impact": {
+        "sole_x": 158
+      }
+    },
+    "side": {
+      "impact": {
+        "sole_x": 130
+      }
+    },
+    "back": {
+      "impact": {
+        "sole_x": 108
+      }
+    }
+  }
+}

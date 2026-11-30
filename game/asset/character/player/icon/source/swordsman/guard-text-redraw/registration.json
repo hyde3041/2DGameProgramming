@@ -1,0 +1,25 @@
+{
+  "poses": {
+    "front": {
+      "idle": {
+        "shift_x": -14
+      },
+      "follow-through": {
+        "shift_x": -12
+      }
+    },
+    "side": {
+      "idle": {
+        "shift_x": 11
+      },
+      "follow-through": {
+        "shift_x": -8
+      }
+    },
+    "back": {
+      "follow-through": {
+        "shift_x": 14
+      }
+    }
+  }
+}

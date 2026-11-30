@@ -1,0 +1,45 @@
+{
+  "poses": {
+    "front": {
+      "idle": {
+        "shift_x": -8
+      },
+      "start": {
+        "shift_x": -10
+      },
+      "impact": {
+        "shift_x": -7,
+        "shift_y": 1
+      },
+      "settle": {
+        "shift_x": -8
+      }
+    },
+    "side": {
+      "idle": {
+        "shift_x": 10
+      },
+      "start": {
+        "shift_x": 12
+      },
+      "impact": {
+        "shift_x": 22,
+        "shift_y": 1
+      },
+      "settle": {
+        "shift_x": 10
+      }
+    },
+    "back": {
+      "start": {
+        "shift_x": 10
+      },
+      "impact": {
+        "shift_x": 17
+      },
+      "settle": {
+        "shift_x": 8
+      }
+    }
+  }
+}
