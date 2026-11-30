@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "map_count": 3,
+  "map_count": 6,
   "maps": [
     {
       "id": "forest-0",
@@ -46,6 +46,51 @@
         64
       ],
       "metadata": "metadata/map/forest-2.json"
+    },
+    {
+      "id": "forest-3",
+      "number": 3,
+      "name": "고사리 협곡",
+      "file": "asset/map/stage/main/forest/forest-3.png",
+      "category": "battle",
+      "tier": 4,
+      "columns": 10,
+      "rows": 7,
+      "cell_size": [
+        64,
+        64
+      ],
+      "metadata": "metadata/map/forest-3.json"
+    },
+    {
+      "id": "forest-4",
+      "number": 4,
+      "name": "은달 연못",
+      "file": "asset/map/stage/main/forest/forest-4.png",
+      "category": "battle",
+      "tier": 5,
+      "columns": 10,
+      "rows": 7,
+      "cell_size": [
+        64,
+        64
+      ],
+      "metadata": "metadata/map/forest-4.json"
+    },
+    {
+      "id": "forest-5",
+      "number": 5,
+      "name": "가시나무 성문",
+      "file": "asset/map/stage/main/forest/forest-5.png",
+      "category": "battle",
+      "tier": 6,
+      "columns": 11,
+      "rows": 7,
+      "cell_size": [
+        64,
+        64
+      ],
+      "metadata": "metadata/map/forest-5.json"
     }
   ]
 }

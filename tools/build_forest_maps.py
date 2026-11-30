@@ -39,6 +39,33 @@ MAPS = (
         "_~......_",
         "___HH_H__",
     )),
+    ("고사리 협곡", "battle", (
+        "__HH__HH__",
+        "R.....H___",
+        "__HH~.HH__",
+        "___......B",
+        "_H_.~~.H__",
+        "R......H__",
+        "_H__HH____",
+    )),
+    ("은달 연못", "battle", (
+        "__H____H__",
+        "R........B",
+        "_.H~~~~H._",
+        "_.~~HH~~._",
+        "_.H~~~~H._",
+        "_.H~~~~H.R",
+        "B........_",
+    )),
+    ("가시나무 성문", "battle", (
+        "__HH_R_HH__",
+        "R........._",
+        "_H.HH.H.H._",
+        "_H....H..._",
+        "_H.H.....H_",
+        "__........R",
+        "__HH_B_HH__",
+    )),
 )
 
 INK = "#28352e"
@@ -49,6 +76,12 @@ PALETTES = (
      ("#85916e", "#879575", "#879474"), "#a6b295", "#485d4e", "#335049"),
     (("#737464", "#767665", "#777968", "#6d7363"), "#a2a38a", "#4c5749",
      ("#8c8d70", "#909176", "#8d9274"), "#b0ae8d", "#4a5849", "#414c41"),
+    (("#747956", "#797c59", "#777d60", "#717956"), "#aaa47c", "#556047",
+     ("#879569", "#8b986b", "#899368"), "#b0b281", "#525b40", "#3c4a34"),
+    (("#638080", "#668383", "#6b8581", "#627d7d"), "#8ba9a2", "#435d62",
+     ("#7b8f82", "#7f938b", "#81958a"), "#a2b5a4", "#455e60", "#334c50"),
+    (("#696e65", "#6f7068", "#716f6b", "#666d64"), "#999e8a", "#49574c",
+     ("#817c70", "#858174", "#867e72"), "#afa692", "#54574e", "#42483e"),
 )
 
 
@@ -225,11 +258,14 @@ def forest_backdrop(number):
 def blocked_cell(pen, cell, rng, number):
     polygon = cell["surface_polygon"]
     if cell["type"] == "~":
-        paint_polygon(pen, polygon, "#3a625e")
-        terrain_line(pen, polygon, ((.05, .05), (.94, .05)), "#4f786f")
+        water, rim, ripple = ("#346b70", "#50898a", "#6c9c97") if number == 4 else (
+            "#3a625e", "#4f786f", "#577f76"
+        )
+        paint_polygon(pen, polygon, water)
+        terrain_line(pen, polygon, ((.05, .05), (.94, .05)), rim)
         for y in (.2, .44, .73):
             start = rng.uniform(.07, .5)
-            terrain_line(pen, polygon, ((start, y), (start + rng.uniform(.16, .41), y)), "#577f76")
+            terrain_line(pen, polygon, ((start, y), (start + rng.uniform(.16, .41), y)), ripple)
         if rng.randrange(4) == 0:
             x, y = map(round, point(polygon, .52, .45))
             pen.ellipse((x - 6, y - 3, x + 6, y + 3), fill="#698358")
@@ -240,8 +276,10 @@ def blocked_cell(pen, cell, rng, number):
         return
     x, y = cell["canvas_center"]
     x, y = round(x), round(y + 2)
-    if number == 2 and (cell["column"], cell["row"]) in ((1, 1), (7, 0), (8, 5), (1, 6)):
-        # Slanted ruin posts stay within these blocked cells.
+    location = cell["column"], cell["row"]
+    ruin = (number == 2 and location in ((1, 1), (7, 0), (8, 5), (1, 6))
+            or number == 5 and location in ((0, 3), (10, 3), (4, 6), (6, 6)))
+    if ruin:
         for points, color in (
             (((x - 18, y + 3), (x - 13, y - 1), (x + 8, y - 2), (x + 16, y + 6), (x - 4, y + 10)), "#324237"),
             (((x - 10, y + 2), (x - 9, y - 21), (x - 3, y - 29), (x + 9, y - 28),
@@ -253,6 +291,16 @@ def blocked_cell(pen, cell, rng, number):
             paint_polygon(pen, points, color)
         paint_line(pen, ((x - 4, y - 19), (x - 5, y - 12), (x + 2, y - 10), (x - 1, y - 5)), "#485644")
         draw_grass(pen, x + 5, y + 6, -1, 6, "#788657")
+        return
+    if number == 3:
+        for side in (-1, 1):
+            for height, spread in ((19, 12), (12, 21)):
+                tip = x + spread * side, y - height
+                paint_line(pen, ((x, y + 2), (x + 5 * side, y - height + 6), tip), "#788658")
+                for distance in (.42, .66, .86):
+                    u = round(x + (tip[0] - x) * distance)
+                    v = round(y + (tip[1] - y) * distance)
+                    paint_line(pen, ((u - 4 * side, v - 6), (u, v), (u + 5 * side, v + 1)), "#667d51")
         return
     width = rng.randrange(9, 18)
     pen.ellipse((x - width - 5, y - 3, x + width + 5, y + 8), fill="#344d40")

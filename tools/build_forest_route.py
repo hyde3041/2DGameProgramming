@@ -37,11 +37,11 @@ def forest_backdrop():
             pine(draw, x + randomizer.randrange(-5, 6), base + randomizer.randrange(-6, 7),
                  randomizer.randint(*size), leaves, trunk)
     draw.rectangle((0, 1, 399, 40), fill="#172a27")
-    draw.rectangle((20, 89, 380, 214), fill=PANEL, outline="#577258", width=1)
-    draw.line((24, 93, 376, 93), fill="#415d49")
-    draw.line((24, 210, 376, 210), fill="#253f33")
+    draw.rectangle((20, 55, 380, 216), fill=PANEL, outline="#577258", width=1)
+    draw.line((24, 58, 376, 58), fill="#415d49")
+    draw.line((24, 212, 376, 212), fill="#253f33")
     for left in (22, 364):
-        for top in (91, 202):
+        for top in (57, 205):
             draw.line((left, top, left + 13, top), fill="#829068")
             draw.line((left, top + 1, left + 5, top + 1), fill="#829068")
     return world.resize((800, 600), Image.Resampling.NEAREST)
@@ -55,16 +55,22 @@ def main():
     for one, two in links:
         x1, y1 = rooms[one][1:3]
         x2, y2 = rooms[two][1:3]
+        if (x1 == x2) == (y1 == y2):
+            raise ValueError(f"Forest route connection must be axis-aligned: {one}, {two}")
         point = (x1 + ROOM_SIZE // 2, y1 + ROOM_SIZE // 2, x2 + ROOM_SIZE // 2, y2 + ROOM_SIZE // 2)
         draw.line(point, fill="#263c2c", width=11)
         draw.line(point, fill="#829166", width=5)
-        draw.line((point[0], point[1] - 2, point[2], point[3] - 2), fill="#a6ae76")
-    icons = {0: "basic-room", 1: "battle-room", 4: "boss-room"}
-    for kind, x, y, _ in rooms:
+        if x1 == x2:
+            draw.line((point[0] - 2, point[1], point[2] - 2, point[3]), fill="#a6ae76")
+        else:
+            draw.line((point[0], point[1] - 2, point[2], point[3] - 2), fill="#a6ae76")
+    icons = {0: "basic-room", 1: "battle-room", 2: "shop-room", 3: "treasure-room", 4: "boss-room"}
+    bases = {0: (78, 105, 88), 1: (89, 107, 85), 2: (115, 104, 75),
+             3: (91, 109, 99), 4: (126, 118, 85)}
+    for index, (kind, x, y, _, *titles) in enumerate(rooms):
         with Image.open(FIELD / "icon" / f"{icons[kind]}.png") as source:
             icon = source.convert("RGB")
-        base = (126, 118, 85) if kind == 4 else (89, 107, 85)
-        palette = {(121, 125, 134): base, (53, 43, 36): (35, 50, 40)}
+        palette = {(121, 125, 134): bases[kind], (53, 43, 36): (35, 50, 40)}
         pixels = icon.load()
         for py in range(icon.height):
             for px in range(icon.width):
@@ -72,10 +78,15 @@ def main():
                 pixels[px, py] = palette.get(color, color)
         image.paste(icon, (x, y))
         draw.rectangle((x, y, x + 63, y + 63), outline="#92a078", width=2)
-        if kind == 0:
+        if index == 0:
             draw.polygon(((x + 18, y + 44), (x + 32, y + 16), (x + 46, y + 44)), fill="#e1e3b3")
             draw.polygon(((x + 25, y + 42), (x + 32, y + 26), (x + 39, y + 42)), fill="#3b5242")
             draw.line((x + 15, y + 47, x + 49, y + 47), fill="#c1c692", width=3)
+        elif kind == 0:
+            draw.line(((x + 16, y + 21), (x + 32, y + 36), (x + 48, y + 21)),
+                      fill="#c5cf9d", width=4)
+            draw.line((x + 32, y + 34, x + 32, y + 49), fill="#c5cf9d", width=4)
+            draw.ellipse((x + 28, y + 32, x + 36, y + 40), fill="#edf0c7")
     image.save(FIELD / "main/forest-route.png")
     Image.new("RGB", (ROOM_SIZE, ROOM_SIZE), PANEL).save(FIELD / "main/forest-cover.png")
 
