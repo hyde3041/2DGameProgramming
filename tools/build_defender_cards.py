@@ -133,10 +133,12 @@ def build_portraits(profiles, destination, rig_root):
 
 def build_skills(profiles):
     metadata = json.loads(SKILLS.read_text(encoding="utf-8"))
+    existing_names = {entry["id"]: entry["name"] for entry in metadata["characters"]}
     replacements = {}
     for profile in profiles:
-        name, special, kind, accent = DEFENDERS[profile]
+        default_name, special, kind, accent = DEFENDERS[profile]
         slug = profile.split("-", 1)[1]
+        name = existing_names.get(slug, default_name)
         icon_directory = GAME / PLAYER / "main" / profile / "skill/icon"
         icon_directory.mkdir(parents=True, exist_ok=True)
         skills = []

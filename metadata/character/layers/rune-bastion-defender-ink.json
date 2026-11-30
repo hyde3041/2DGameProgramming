@@ -1,0 +1,73 @@
+{
+  "id": "rune-bastion",
+  "authoring_tool": "tools/build_defender_redraw.py",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "anticipation",
+    "windup",
+    "contact",
+    "follow",
+    "settle"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "sockets": "asset/character/player/icon/source/rune-bastion/defender-ink/sockets.json",
+  "views": {
+    "front": {
+      "registered": "asset/character/player/icon/source/rune-bastion/defender-ink/registered/front.png",
+      "sha256": "93932b177ff0f5a27444a8ec79a0d6a405f2bc5eb80d89a246cc49031aeb5b79"
+    },
+    "side": {
+      "registered": "asset/character/player/icon/source/rune-bastion/defender-ink/registered/side.png",
+      "sha256": "396ca8d6ee86ec517e036eb10e71e620c355f9f08af620b4c9ef94493593682d"
+    },
+    "back": {
+      "registered": "asset/character/player/icon/source/rune-bastion/defender-ink/registered/back.png",
+      "sha256": "e52b679e24131c3f7d298e938769e27f76d0c52a65feb7fe3a1dbf8407755aba"
+    }
+  }
+}

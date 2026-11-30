@@ -1,0 +1,73 @@
+{
+  "id": "gravity-warden",
+  "authoring_tool": "tools/build_defender_redraw.py",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "anticipation",
+    "windup",
+    "contact",
+    "follow",
+    "settle"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "sockets": "asset/character/player/icon/source/gravity-warden/defender-redraw/sockets.json",
+  "views": {
+    "front": {
+      "registered": "asset/character/player/icon/source/gravity-warden/defender-redraw/registered/front.png",
+      "sha256": "2e726eeb6e02a2487c3cabd62ca273870479fe92922854e86b86805f7fbbc2fe"
+    },
+    "side": {
+      "registered": "asset/character/player/icon/source/gravity-warden/defender-redraw/registered/side.png",
+      "sha256": "3ac82d27f2d274b66e2a1dc44e991fbf411b75cf2632f12382f19a7328415682"
+    },
+    "back": {
+      "registered": "asset/character/player/icon/source/gravity-warden/defender-redraw/registered/back.png",
+      "sha256": "adca53bf714359cfc631efc0b7fc026ed707e51a3d719015474a051c1ec136bb"
+    }
+  }
+}

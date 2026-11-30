@@ -1,0 +1,28 @@
+{
+  "id": "rune-bastion",
+  "authoring_tool": "tools/build_defender_healer_fit.py",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "proportions": "metadata/character/defender-healer-proportions.json",
+  "source_sockets": "metadata/character/attack/defender-original-sockets.json",
+  "views": {
+    "front": {
+      "idle": "asset/pixel/character/player/main/17-rune-bastion/front/idle-sheet-redrawn.png",
+      "attack": "asset/pixel/character/player/main/17-rune-bastion/front/attack-sheet-redrawn.png"
+    },
+    "side": {
+      "idle": "asset/pixel/character/player/main/17-rune-bastion/side/idle-sheet-redrawn.png",
+      "attack": "asset/pixel/character/player/main/17-rune-bastion/side/attack-sheet-redrawn.png"
+    },
+    "back": {
+      "idle": "asset/pixel/character/player/main/17-rune-bastion/back/idle-sheet-redrawn.png",
+      "attack": "asset/pixel/character/player/main/17-rune-bastion/back/attack-sheet-redrawn.png"
+    }
+  }
+}

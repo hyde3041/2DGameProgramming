@@ -1,0 +1,74 @@
+{
+  "id": "guardian",
+  "authoring_tool": "tools/build_defender_redraw.py",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "anticipation",
+    "windup",
+    "contact",
+    "follow",
+    "settle"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "sockets": "asset/character/player/icon/source/guardian/defender-redraw/sockets.json",
+  "views": {
+    "front": {
+      "registered": "asset/character/player/icon/source/guardian/defender-redraw/registered/front.png",
+      "sha256": "728b503b3c145d6247f6fedda15de7633af253da2c0c1d6876b5a4a5e7b1ea82"
+    },
+    "side": {
+      "registered": "asset/character/player/icon/source/guardian/defender-redraw/registered/side.png",
+      "sha256": "3266ea6e9ed221cf2fd2110e5b52facb8e01eb88647f80d8f20b6ba52ae1478f"
+    },
+    "back": {
+      "registered": "asset/character/player/icon/source/guardian/defender-redraw/registered/back.png",
+      "sha256": "51e0a1a628be8f5598155f5fb14524cd4f98e2eab1f32af2896ead5b87150fa7"
+    }
+  },
+  "shield_sockets": "asset/character/player/icon/source/guardian/defender-redraw/shield-sockets.json"
+}

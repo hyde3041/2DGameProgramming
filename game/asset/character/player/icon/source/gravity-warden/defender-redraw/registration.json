@@ -1,0 +1,160 @@
+{
+  "poses": {
+    "front": {
+      "idle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 90,
+        "sole_y": 260
+      },
+      "start": {
+        "target_height": 81,
+        "crown_y": 1,
+        "sole_x": 91,
+        "sole_y": 245
+      },
+      "windup": {
+        "target_height": 79,
+        "strokes": [
+          [
+            14,
+            14,
+            16,
+            14
+          ]
+        ],
+        "crown_y": 1,
+        "sole_x": 116,
+        "sole_y": 239
+      },
+      "impact": {
+        "target_height": 76,
+        "strokes": [
+          [
+            73,
+            35,
+            73,
+            37
+          ]
+        ],
+        "crown_y": 1,
+        "sole_x": 94,
+        "sole_y": 233
+      },
+      "follow-through": {
+        "target_height": 78,
+        "crown_y": 1,
+        "sole_x": 93,
+        "sole_y": 230
+      },
+      "settle": {
+        "target_height": 82,
+        "crown_y": 2,
+        "sole_x": 84,
+        "sole_y": 240
+      }
+    },
+    "side": {
+      "idle": {
+        "target_height": 82,
+        "crown_y": 2,
+        "sole_x": 110,
+        "sole_y": 255
+      },
+      "start": {
+        "target_height": 81,
+        "crown_y": 1,
+        "sole_x": 94,
+        "sole_y": 245
+      },
+      "windup": {
+        "target_height": 79,
+        "crown_y": 0,
+        "sole_x": 104,
+        "sole_y": 236
+      },
+      "impact": {
+        "target_height": 76,
+        "strokes": [
+          [
+            90,
+            34,
+            90,
+            36
+          ]
+        ],
+        "crown_y": 1,
+        "sole_x": 91,
+        "sole_y": 225
+      },
+      "follow-through": {
+        "target_height": 78,
+        "crown_y": 1,
+        "sole_x": 108,
+        "sole_y": 224
+      },
+      "settle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 108,
+        "sole_y": 233
+      }
+    },
+    "back": {
+      "idle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 76,
+        "sole_y": 256
+      },
+      "start": {
+        "target_height": 81,
+        "crown_y": 1,
+        "sole_x": 84,
+        "sole_y": 244
+      },
+      "windup": {
+        "target_height": 79,
+        "crown_y": 1,
+        "sole_x": 84,
+        "sole_y": 235
+      },
+      "impact": {
+        "target_height": 76,
+        "strokes": [
+          [
+            84,
+            33,
+            84,
+            35
+          ]
+        ],
+        "crown_y": 1,
+        "sole_x": 82,
+        "sole_y": 223
+      },
+      "follow-through": {
+        "target_height": 78,
+        "crown_y": 1,
+        "sole_x": 92,
+        "sole_y": 222
+      },
+      "settle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 78,
+        "sole_y": 232
+      }
+    }
+  },
+  "original_atlas": "asset/character/player/icon/source/gravity-warden/defender-redraw/pose-atlas.png",
+  "sha256": "f70605623700c8e1ce54e8443a8df6262d14160db77294a3677a597ba89899ef",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ]
+}

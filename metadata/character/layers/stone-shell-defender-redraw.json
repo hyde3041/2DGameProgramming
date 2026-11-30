@@ -1,0 +1,73 @@
+{
+  "id": "stone-shell",
+  "authoring_tool": "tools/build_defender_redraw.py",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "anticipation",
+    "windup",
+    "contact",
+    "follow",
+    "settle"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "sockets": "asset/character/player/icon/source/stone-shell/defender-redraw/sockets.json",
+  "views": {
+    "front": {
+      "registered": "asset/character/player/icon/source/stone-shell/defender-redraw/registered/front.png",
+      "sha256": "72a09121da0db13b91446e587d1f7b6231c2289656d926465f8c3215a2c2e7e1"
+    },
+    "side": {
+      "registered": "asset/character/player/icon/source/stone-shell/defender-redraw/registered/side.png",
+      "sha256": "de349ff85a837caa7b46c79a2681d013288118590000adba4b726914f1366e34"
+    },
+    "back": {
+      "registered": "asset/character/player/icon/source/stone-shell/defender-redraw/registered/back.png",
+      "sha256": "650999bfe62d7b96d4e561bd9359f83750619975c1d33ca616d14a247b159da2"
+    }
+  }
+}

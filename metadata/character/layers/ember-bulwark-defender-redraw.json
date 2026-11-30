@@ -1,0 +1,73 @@
+{
+  "id": "ember-bulwark",
+  "authoring_tool": "tools/build_defender_redraw.py",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "anticipation",
+    "windup",
+    "contact",
+    "follow",
+    "settle"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "sockets": "asset/character/player/icon/source/ember-bulwark/defender-redraw/sockets.json",
+  "views": {
+    "front": {
+      "registered": "asset/character/player/icon/source/ember-bulwark/defender-redraw/registered/front.png",
+      "sha256": "e5c6391f872df5457ad7c2eccfe9a214c91623f59b038b5982a516f76262f0ce"
+    },
+    "side": {
+      "registered": "asset/character/player/icon/source/ember-bulwark/defender-redraw/registered/side.png",
+      "sha256": "275dbabe2005cb3cff86129d95691f852eda448aa736d07048d6efebfa5b3978"
+    },
+    "back": {
+      "registered": "asset/character/player/icon/source/ember-bulwark/defender-redraw/registered/back.png",
+      "sha256": "56a6d8f85de9fc2586b189ee76623874008cb8c1aef544ef465e62e00940fb5d"
+    }
+  }
+}

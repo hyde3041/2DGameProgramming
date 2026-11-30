@@ -1,0 +1,82 @@
+{
+  "guardian": {
+    "crown": [64, 64, 64],
+    "chin": [100, 100, 100],
+    "target_crown": 63,
+    "target_chin": 100,
+    "head_width": 1.0,
+    "torso_width": 0.99,
+    "boot_width": 1.0,
+    "axis": [80, 80, 80]
+  },
+  "field-medic": {
+    "crown": [59, 59, 59],
+    "chin": [99, 99, 99],
+    "target_crown": 62,
+    "target_chin": 100,
+    "head_width": 0.95,
+    "torso_width": 0.97,
+    "boot_width": 0.98,
+    "axis": [80, 79, 80]
+  },
+  "bastion": {
+    "crown": [58, 58, 58],
+    "chin": [99, 99, 99],
+    "target_crown": 62,
+    "target_chin": 100,
+    "head_width": 0.94,
+    "torso_width": 0.95,
+    "boot_width": 0.96,
+    "axis": [80, 79, 80]
+  },
+  "ember-bulwark": {
+    "crown": [54, 54, 54],
+    "chin": [101, 101, 101],
+    "target_crown": 61,
+    "target_chin": 100,
+    "head_width": 0.92,
+    "torso_width": 0.94,
+    "boot_width": 0.94,
+    "axis": [81, 80, 80]
+  },
+  "gravity-warden": {
+    "crown": [51, 51, 51],
+    "chin": [99, 98, 99],
+    "target_crown": 61,
+    "target_chin": 100,
+    "head_width": 0.88,
+    "torso_width": 0.92,
+    "boot_width": 0.95,
+    "axis": [80, 81, 80]
+  },
+  "stone-shell": {
+    "crown": [59, 60, 59],
+    "chin": [102, 103, 102],
+    "target_crown": 62,
+    "target_chin": 101,
+    "head_width": 0.90,
+    "torso_width": 0.92,
+    "boot_width": 0.91,
+    "axis": [80, 80, 80]
+  },
+  "reprisal-guard": {
+    "crown": [54, 55, 54],
+    "chin": [104, 103, 104],
+    "target_crown": 61,
+    "target_chin": 101,
+    "head_width": 0.94,
+    "torso_width": 1.02,
+    "boot_width": 1.03,
+    "axis": [79, 79, 80]
+  },
+  "rune-bastion": {
+    "crown": [57, 59, 58],
+    "chin": [98, 98, 98],
+    "target_crown": 62,
+    "target_chin": 100,
+    "head_width": 0.94,
+    "torso_width": 0.97,
+    "boot_width": 0.98,
+    "axis": [80, 79, 80]
+  }
+}

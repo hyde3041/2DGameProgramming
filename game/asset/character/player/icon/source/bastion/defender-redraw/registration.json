@@ -1,0 +1,128 @@
+{
+  "poses": {
+    "front": {
+      "idle": {
+        "target_height": 82,
+        "sole_x": 62,
+        "sole_y": 239,
+        "crown_y": 0
+      },
+      "start": {
+        "target_height": 81,
+        "sole_x": 67,
+        "sole_y": 227,
+        "crown_y": 0
+      },
+      "windup": {
+        "target_height": 78,
+        "sole_x": 74,
+        "sole_y": 214,
+        "crown_y": 0
+      },
+      "impact": {
+        "target_height": 76,
+        "sole_x": 81,
+        "sole_y": 219,
+        "crown_y": 0
+      },
+      "follow-through": {
+        "target_height": 78,
+        "sole_x": 66,
+        "sole_y": 212,
+        "crown_y": 1
+      },
+      "settle": {
+        "target_height": 82,
+        "sole_x": 60,
+        "sole_y": 242,
+        "crown_y": 1
+      }
+    },
+    "side": {
+      "idle": {
+        "target_height": 82,
+        "sole_x": 69,
+        "sole_y": 234,
+        "crown_y": 4
+      },
+      "start": {
+        "target_height": 81,
+        "sole_x": 52,
+        "sole_y": 226,
+        "crown_y": 5
+      },
+      "windup": {
+        "target_height": 78,
+        "sole_x": 60,
+        "sole_y": 212,
+        "crown_y": 5
+      },
+      "impact": {
+        "target_height": 76,
+        "sole_x": 76,
+        "sole_y": 213,
+        "crown_y": 3
+      },
+      "follow-through": {
+        "target_height": 78,
+        "sole_x": 70,
+        "sole_y": 203,
+        "crown_y": 3
+      },
+      "settle": {
+        "target_height": 82,
+        "sole_x": 66,
+        "sole_y": 233,
+        "crown_y": 4
+      }
+    },
+    "back": {
+      "idle": {
+        "target_height": 82,
+        "sole_x": 94,
+        "sole_y": 239,
+        "crown_y": 0
+      },
+      "start": {
+        "target_height": 81,
+        "sole_x": 104,
+        "sole_y": 227,
+        "crown_y": 0
+      },
+      "windup": {
+        "target_height": 78,
+        "sole_x": 104,
+        "sole_y": 214,
+        "crown_y": 1
+      },
+      "impact": {
+        "target_height": 76,
+        "sole_x": 112,
+        "sole_y": 219,
+        "crown_y": 0
+      },
+      "follow-through": {
+        "target_height": 78,
+        "sole_x": 94,
+        "sole_y": 213,
+        "crown_y": 1
+      },
+      "settle": {
+        "target_height": 82,
+        "sole_x": 90,
+        "sole_y": 241,
+        "crown_y": 1
+      }
+    }
+  },
+  "original_atlas": "asset/character/player/icon/source/bastion/defender-redraw/pose-atlas.png",
+  "sha256": "68acc7981407e1a25a1149091bcfc6dd1517a12611749a9d13bdd90c848b3756",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ]
+}

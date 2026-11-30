@@ -39,8 +39,14 @@ def frame_sequence(cels, indices, view, motion):
 def stage():
     attack = metadata(SPRITE_INFO)
     idle = metadata(IDLE_INFO)
-    if (metadata(MOTION_INFO)["impact_frame"], idle["fps"], idle["pivot"]) != (HIT, 16, [160, 288]):
+    motion = metadata(MOTION_INFO)
+    if (motion["impact_frame"], idle["fps"], idle["pivot"]) != (HIT, 16, [160, 288]):
         raise ValueError("Guardian timing or pivot differs from the six-cel source standard")
+    if attack.get("idle_animation_id") in {"guardian-defender-redraw", "guardian-defender-healer-fit", "guardian-defender-ink"}:
+        for key in ("idle_animation_id", "weapon_socket_frames", "release_points", "direction_aliases",
+                    "deployment_card", "layer_rig", "fps", "frames_per_direction"):
+            attack.pop(key, None)
+        attack["directional_attack_sheets"] = motion["animations"]
 
     cels_by_view = {view: read_registered_cels(GAME / SOURCE / f"{view}.png") for view in VIEWS}
     sprite_paths = (idle["animations"], attack["directional_attack_sheets"])
@@ -88,7 +94,12 @@ def stage():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="Back up and install only the Guardian's battle art")
+    parser.add_argument("--legacy", action="store_true", help="Build the earlier pixel-standard-v1 edition")
     options = parser.parse_args()
+    if not options.legacy:
+        from build_defender_redraw import INK_EDITION, build
+        build(("guardian",), options.apply, INK_EDITION)
+        return
     outputs = stage()
     if options.apply:
         staged = WORK / "staged"

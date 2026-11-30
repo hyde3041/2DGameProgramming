@@ -700,15 +700,16 @@ def pack(poses):
     return sheet.resize((CEL * 4, CEL * 4), PIXEL)
 
 
-def validate_poses(profile, view, motion, sequence, neutral):
+def validate_poses(profile, view, motion, sequence, neutral, *, component_counts=None):
     if any(sequence[index][0].tobytes() != neutral.tobytes() for index in (0, 15)):
         raise ValueError(f"{profile} {view} {motion} does not meet its neutral endpoints")
     for index, (image, parts, order, _, _) in enumerate(sequence):
         if set(order) != set(parts):
             raise ValueError(f"{profile} {view} {motion} {index} omits an authored layer")
         bounds = image.getbbox()
-        if not bounds or bounds[3] != PIVOT[1] or len(connected_components(image.getchannel("A"))) != 1:
-            raise ValueError(f"{profile} {view} {motion} {index} has a detached part or drifting soles")
+        expected = component_counts[index] if component_counts is not None else 1
+        if not bounds or bounds[3] != PIVOT[1] or len(connected_components(image.getchannel("A"))) != expected:
+            raise ValueError(f"{profile} {view} {motion} {index} has unexpected parts or drifting soles")
         if "arm-underlay" in parts:
             sleeve = parts["arm-underlay"].getchannel("A")
             held = "weapon" if "weapon" in parts else "shield"
@@ -955,9 +956,11 @@ def side_redraw_changes(outputs, work):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profiles", nargs="+", choices=tuple(ROLES))
+    parser.add_argument("--profiles", nargs="+", choices=("guardian", *ROLES))
     parser.add_argument("--prepare", action="store_true")
     art = parser.add_mutually_exclusive_group()
+    art.add_argument("--healer-fit", action="store_true", help="Build the previous fitted Defender art")
+    art.add_argument("--legacy", action="store_true", help="Build the original layered lineup")
     art.add_argument("--candidate", action="store_true", help="Register the previous high-tier alternatives for review")
     art.add_argument("--reference", action="store_true", help="Use the wardrobe-reference turnaround for selected profiles")
     art.add_argument("--side-profile", action="store_true", help="Use the isolated right-facing profile art")
@@ -966,6 +969,17 @@ def main():
     art.add_argument("--unified-sd", action="store_true", help="Use one redrawn SD turnaround for all three views")
     parser.add_argument("--apply", action="store_true")
     options = parser.parse_args()
+    if not any((options.prepare, options.legacy, options.candidate, options.reference, options.side_profile,
+                options.side_sd, options.side_redraw, options.unified_sd)):
+        from build_defender_redraw import INK_EDITION, ROSTER, build
+        if options.healer_fit:
+            from build_defender_healer_fit import build as build_fitted
+            build_fitted(options.profiles or ROSTER, options.apply)
+        else:
+            build(options.profiles or ROSTER, options.apply, INK_EDITION)
+        return
+    if options.profiles and "guardian" in options.profiles:
+        parser.error("The Guardian's earlier whole-pose artwork uses build_guardian_hd_pixel.py --legacy")
     if options.prepare and options.apply:
         parser.error("Registration previews do not install battle assets")
     if options.candidate and not options.prepare:

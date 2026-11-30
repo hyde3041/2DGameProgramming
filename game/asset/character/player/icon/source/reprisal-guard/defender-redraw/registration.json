@@ -1,0 +1,128 @@
+{
+  "poses": {
+    "front": {
+      "idle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 112,
+        "sole_y": 246
+      },
+      "start": {
+        "target_height": 81,
+        "crown_y": 1,
+        "sole_x": 113,
+        "sole_y": 237
+      },
+      "windup": {
+        "target_height": 79,
+        "crown_y": 7,
+        "sole_x": 123,
+        "sole_y": 244
+      },
+      "impact": {
+        "target_height": 78,
+        "crown_y": 2,
+        "sole_x": 151,
+        "sole_y": 234
+      },
+      "follow-through": {
+        "target_height": 80,
+        "crown_y": 1,
+        "sole_x": 134,
+        "sole_y": 236
+      },
+      "settle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 112,
+        "sole_y": 241
+      }
+    },
+    "side": {
+      "idle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 104,
+        "sole_y": 244
+      },
+      "start": {
+        "target_height": 81,
+        "crown_y": 1,
+        "sole_x": 103,
+        "sole_y": 235
+      },
+      "windup": {
+        "target_height": 79,
+        "crown_y": 9,
+        "sole_x": 114,
+        "sole_y": 245
+      },
+      "impact": {
+        "target_height": 78,
+        "crown_y": 2,
+        "sole_x": 96,
+        "sole_y": 234
+      },
+      "follow-through": {
+        "target_height": 80,
+        "crown_y": 1,
+        "sole_x": 114,
+        "sole_y": 235
+      },
+      "settle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 115,
+        "sole_y": 240
+      }
+    },
+    "back": {
+      "idle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 60,
+        "sole_y": 245
+      },
+      "start": {
+        "target_height": 81,
+        "crown_y": 1,
+        "sole_x": 66,
+        "sole_y": 236
+      },
+      "windup": {
+        "target_height": 79,
+        "crown_y": 7,
+        "sole_x": 81,
+        "sole_y": 245
+      },
+      "impact": {
+        "target_height": 78,
+        "crown_y": 2,
+        "sole_x": 88,
+        "sole_y": 234
+      },
+      "follow-through": {
+        "target_height": 80,
+        "crown_y": 2,
+        "sole_x": 96,
+        "sole_y": 236
+      },
+      "settle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 61,
+        "sole_y": 240
+      }
+    }
+  },
+  "original_atlas": "asset/character/player/icon/source/reprisal-guard/defender-redraw/pose-atlas.png",
+  "sha256": "36e3f14cbac133aed103b6d19dce65a0dac58145de064cc66f160aef773ad787",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ]
+}

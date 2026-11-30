@@ -1,0 +1,28 @@
+{
+  "id": "guardian",
+  "authoring_tool": "tools/build_defender_healer_fit.py",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "proportions": "metadata/character/defender-healer-proportions.json",
+  "source_sockets": "metadata/character/attack/defender-original-sockets.json",
+  "views": {
+    "front": {
+      "idle": "asset/pixel/character/player/main/1-guardian/front/idle-sheet-fine.png",
+      "attack": "asset/pixel/character/player/main/1-guardian/front/attack-sheet-fine.png"
+    },
+    "side": {
+      "idle": "asset/pixel/character/player/main/1-guardian/side/idle-sheet-fine.png",
+      "attack": "asset/pixel/character/player/main/1-guardian/side/attack-sheet-fine.png"
+    },
+    "back": {
+      "idle": "asset/pixel/character/player/main/1-guardian/back/idle-sheet-fine.png",
+      "attack": "asset/pixel/character/player/main/1-guardian/back/attack-sheet-fine.png"
+    }
+  }
+}

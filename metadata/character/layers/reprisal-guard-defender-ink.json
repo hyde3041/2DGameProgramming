@@ -1,0 +1,81 @@
+{
+  "id": "reprisal-guard",
+  "authoring_tool": "tools/build_defender_redraw.py",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "anticipation",
+    "windup",
+    "contact",
+    "follow",
+    "settle",
+    "release",
+    "recoil"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      6,
+      3,
+      3,
+      7,
+      7,
+      4,
+      4,
+      5,
+      5,
+      0
+    ]
+  },
+  "sockets": "asset/character/player/icon/source/reprisal-guard/defender-ink/sockets.json",
+  "views": {
+    "front": {
+      "registered": "asset/character/player/icon/source/reprisal-guard/defender-ink/registered/front.png",
+      "sha256": "112209beb5ac6411d211965a0816bd404bf5d09b2f6e50b77c1b5f5c3a9083b3",
+      "extra": "asset/character/player/icon/source/reprisal-guard/defender-ink/registered/front-extra.png",
+      "extra_sha256": "fcdd12486c8db43f36e6ea720adce60b6a0101c040df6b62b172939a2c730ca1"
+    },
+    "side": {
+      "registered": "asset/character/player/icon/source/reprisal-guard/defender-ink/registered/side.png",
+      "sha256": "089e147d792e64982b1aa16a805431348d601ff2c3bc4dd3a912c7ef5a486426",
+      "extra": "asset/character/player/icon/source/reprisal-guard/defender-ink/registered/side-extra.png",
+      "extra_sha256": "48864297917ea9a267d0c770b62975e4b00767b4ac34c9bf15cf424934496a04"
+    },
+    "back": {
+      "registered": "asset/character/player/icon/source/reprisal-guard/defender-ink/registered/back.png",
+      "sha256": "f55a3ec07ef7400c027fca94359dc828b5449990bf93f90f7b3e08f686b5f0e8",
+      "extra": "asset/character/player/icon/source/reprisal-guard/defender-ink/registered/back-extra.png",
+      "extra_sha256": "340853e7ac398e48fa278cc9e4020d20472db818b75de6167f6cb1e8bd4e80e6"
+    }
+  }
+}

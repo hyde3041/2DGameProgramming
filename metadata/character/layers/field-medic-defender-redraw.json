@@ -1,0 +1,73 @@
+{
+  "id": "field-medic",
+  "authoring_tool": "tools/build_defender_redraw.py",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "anticipation",
+    "windup",
+    "contact",
+    "follow",
+    "settle"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "sockets": "asset/character/player/icon/source/field-medic/defender-redraw/sockets.json",
+  "views": {
+    "front": {
+      "registered": "asset/character/player/icon/source/field-medic/defender-redraw/registered/front.png",
+      "sha256": "6ba64e4d3402762d0d8a0956ef6112e529dcd337825f480097017a087f1d20f3"
+    },
+    "side": {
+      "registered": "asset/character/player/icon/source/field-medic/defender-redraw/registered/side.png",
+      "sha256": "d2f791ad710e4f78ac07c63521d8fe1aedbb4dd584d900ea013a12693a86e5e8"
+    },
+    "back": {
+      "registered": "asset/character/player/icon/source/field-medic/defender-redraw/registered/back.png",
+      "sha256": "7651468be3e24aa94d04ce05cd8e092cc9e42c8e26dea55b751f4d59b146c814"
+    }
+  }
+}

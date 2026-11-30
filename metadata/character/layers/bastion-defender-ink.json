@@ -1,0 +1,73 @@
+{
+  "id": "bastion",
+  "authoring_tool": "tools/build_defender_redraw.py",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "anticipation",
+    "windup",
+    "contact",
+    "follow",
+    "settle"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "sockets": "asset/character/player/icon/source/bastion/defender-ink/sockets.json",
+  "views": {
+    "front": {
+      "registered": "asset/character/player/icon/source/bastion/defender-ink/registered/front.png",
+      "sha256": "d144ce3493c98c6abb1fad8719462780f00db96c24bd9838d5092b1dcee86c36"
+    },
+    "side": {
+      "registered": "asset/character/player/icon/source/bastion/defender-ink/registered/side.png",
+      "sha256": "7993cb075adb1ec078ec88d26336c83abc4b198da90e339b8b86b989356b95cd"
+    },
+    "back": {
+      "registered": "asset/character/player/icon/source/bastion/defender-ink/registered/back.png",
+      "sha256": "d9b627089f088a95aef2c3e7d65b6ce4a4fdeee4fb1a88af0f57a14041f76042"
+    }
+  }
+}

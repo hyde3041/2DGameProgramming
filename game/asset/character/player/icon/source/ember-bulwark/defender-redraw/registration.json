@@ -1,0 +1,128 @@
+{
+  "poses": {
+    "front": {
+      "idle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 99,
+        "sole_y": 262
+      },
+      "start": {
+        "target_height": 81,
+        "crown_y": 1,
+        "sole_x": 112,
+        "sole_y": 241
+      },
+      "windup": {
+        "target_height": 78,
+        "crown_y": 1,
+        "sole_x": 107,
+        "sole_y": 240
+      },
+      "impact": {
+        "target_height": 76,
+        "crown_y": 1,
+        "sole_x": 80,
+        "sole_y": 229
+      },
+      "follow-through": {
+        "target_height": 78,
+        "crown_y": 1,
+        "sole_x": 76,
+        "sole_y": 224
+      },
+      "settle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 104,
+        "sole_y": 231
+      }
+    },
+    "side": {
+      "idle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 80,
+        "sole_y": 262
+      },
+      "start": {
+        "target_height": 81,
+        "crown_y": 1,
+        "sole_x": 106,
+        "sole_y": 239
+      },
+      "windup": {
+        "target_height": 78,
+        "crown_y": 1,
+        "sole_x": 104,
+        "sole_y": 242
+      },
+      "impact": {
+        "target_height": 76,
+        "crown_y": 1,
+        "sole_x": 73,
+        "sole_y": 230
+      },
+      "follow-through": {
+        "target_height": 78,
+        "crown_y": 1,
+        "sole_x": 64,
+        "sole_y": 226
+      },
+      "settle": {
+        "target_height": 82,
+        "crown_y": 2,
+        "sole_x": 74,
+        "sole_y": 232
+      }
+    },
+    "back": {
+      "idle": {
+        "target_height": 82,
+        "crown_y": 2,
+        "sole_x": 76,
+        "sole_y": 260
+      },
+      "start": {
+        "target_height": 81,
+        "crown_y": 2,
+        "sole_x": 74,
+        "sole_y": 240
+      },
+      "windup": {
+        "target_height": 78,
+        "crown_y": 1,
+        "sole_x": 92,
+        "sole_y": 241
+      },
+      "impact": {
+        "target_height": 76,
+        "crown_y": 2,
+        "sole_x": 76,
+        "sole_y": 229
+      },
+      "follow-through": {
+        "target_height": 78,
+        "crown_y": 2,
+        "sole_x": 71,
+        "sole_y": 224
+      },
+      "settle": {
+        "target_height": 82,
+        "crown_y": 1,
+        "sole_x": 78,
+        "sole_y": 230
+      }
+    }
+  },
+  "original_atlas": "asset/character/player/icon/source/ember-bulwark/defender-redraw/pose-atlas.png",
+  "sha256": "fb9ca18bd3e26eebb1202a63f5d7bb861611cfe476a494af2ab84f1b60055864",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ]
+}

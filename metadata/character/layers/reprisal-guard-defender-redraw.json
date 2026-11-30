@@ -1,0 +1,73 @@
+{
+  "id": "reprisal-guard",
+  "authoring_tool": "tools/build_defender_redraw.py",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "pose_order": [
+    "idle",
+    "anticipation",
+    "windup",
+    "contact",
+    "follow",
+    "settle"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "sockets": "asset/character/player/icon/source/reprisal-guard/defender-redraw/sockets.json",
+  "views": {
+    "front": {
+      "registered": "asset/character/player/icon/source/reprisal-guard/defender-redraw/registered/front.png",
+      "sha256": "96ca3fbd7fe926c4e890edb2bfbd093bc702a5b807734fa6b3fee061dc57d3f5"
+    },
+    "side": {
+      "registered": "asset/character/player/icon/source/reprisal-guard/defender-redraw/registered/side.png",
+      "sha256": "55b20d6a1a5ef213f5ffa1a71395b6c5311a7e79bdbe7e6df33caa87066806b1"
+    },
+    "back": {
+      "registered": "asset/character/player/icon/source/reprisal-guard/defender-redraw/registered/back.png",
+      "sha256": "b138933d0ff971d1f1c20254707297dbef553ce6f240d0d520b96d3a86c30bc8"
+    }
+  }
+}
