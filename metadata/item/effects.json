@@ -34,59 +34,27 @@
     ],
     "examples": [
       {
-        "description": "기본 20초 스킬에 고대의 마도서",
-        "result": "17초"
+        "description": "초당 MP 1인 동료에 고대의 마도서",
+        "result": "배치 중 초당 1.35 MP 회복"
       },
       {
-        "description": "기본 배치 코스트 3인 근접 동료에 선봉의 군기",
+        "description": "바람의 깃털을 가지고 36골드로 입장",
+        "result": "기본 공격·회복 속도 +24%"
+      },
+      {
+        "description": "배치 코스트 3인 근접 동료에 선봉의 군기",
         "result": "1코스트"
       },
       {
-        "description": "최대 체력 1000인 동료에 재생의 팔찌",
-        "result": "2초마다 10 회복"
-      },
-      {
-        "description": "최대 체력 13인 탐험대에 불사조의 잿불",
-        "result": "1회에 한해 체력 4로 회복"
-      },
-      {
-        "description": "원거리 기본 피해 100에 송곳니 +20%, 강화 후 숫돌 +20%",
-        "result": "같은 피해 단계에서 합산되어 140 피해"
-      },
-      {
-        "description": "직접 회복 100에 생명의 씨앗 +20%, 강화 후 숫돌 +20%",
-        "result": "같은 회복 단계에서 합산되어 140 회복"
-      },
-      {
-        "description": "받는 피해 100에 불굴의 뿔피리와 철벽의 투구",
-        "result": "근접 동료가 받는 피해 74.8"
-      },
-      {
-        "description": "체력 50% 이하 대상의 직접 회복 100에 생명의 씨앗과 구원의 붕대",
-        "result": "직접 회복 150"
-      },
-      {
-        "description": "바람의 깃털과 진군의 북",
-        "result": "전투 처음 15초에는 기본 행동 속도 +32%, 이후 +12%"
-      },
-      {
-        "description": "40% 둔화에 속박의 사슬",
-        "result": "50% 둔화"
-      },
-      {
-        "description": "75% 둔화에 속박의 사슬",
-        "result": "80% 둔화"
+        "description": "탐험대 기본 방어 포인트 3과 여행자의 수통",
+        "result": "충전된 다음 전투에서 방어 포인트 5로 시작"
       },
       {
         "description": "보스 대상 기본 피해 100에 사냥꾼의 송곳니와 거인 사냥의 화살촉",
         "result": "최종 피해 보너스가 합산되어 145 피해"
-      },
-      {
-        "description": "현재 체력 8, 최대 체력 9인 탐험대에 여행자의 수통 발동",
-        "result": "현재 체력 9"
       }
     ],
-    "relic_reward_eligibility": "각 유물의 eligibility 조건을 확인한 후 미보유 목록에서 후보를 뽑는다."
+    "relic_reward_eligibility": "미보유 유물 목록에서 최대 3개를 제시한다."
   },
   "relics": [
     {
@@ -197,18 +165,16 @@
       "id": "restoration-chalice",
       "name": "회복의 성배",
       "category": "탐험대",
-      "effect": "탐험대 최대 체력 +3, 획득 시 현재 체력도 +3",
+      "effect": "매 전투 방어 포인트 +3",
       "effect_lines": [
-        "탐험대 최대 체력 +3",
-        "획득 시 현재 체력 +3"
+        "매 전투 방어 포인트 +3"
       ],
       "mechanic": {
-        "type": "expedition_hp_bonus",
-        "max_hp_flat": 3,
-        "current_hp_on_acquire": 3,
-        "clamp_current_to_max": true
+        "type": "defense_capacity_bonus",
+        "value": 3,
+        "add_on_acquire": true
       },
-      "detail": "획득 시 최대·현재 탐험대 체력을 각각 3 올린다. 동료 개인 체력은 바꾸지 않는다.",
+      "detail": "전투 시작 방어 포인트의 최대치를 3 늘린다. 획득 즉시 현재 방어 포인트도 3 증가한다.",
       "synergy": "불사조의 잿불",
       "priority": "initial"
     },
@@ -216,18 +182,19 @@
       "id": "gale-feather",
       "name": "바람의 깃털",
       "category": "행동 속도",
-      "effect": "아군 기본 공격·회복 속도 +12%",
+      "effect": "기본 공격·회복 속도 +12% · 보유 3골드당 추가 +1%p (최대 +12%p)",
       "effect_lines": [
-        "기본 공격·회복 속도 +12%"
+        "기본 공격·회복 속도 +12%",
+        "보유 3골드당 추가 +1%p (최대 +12%p)"
       ],
       "mechanic": {
-        "type": "stat_modifier",
-        "target": "all_allies",
-        "stat": "basic_action_rate",
-        "operation": "add_percent",
-        "value": 0.12
+        "type": "basic_action_rate_from_gold",
+        "base_bonus": 0.12,
+        "gold_per_step": 3,
+        "step_bonus": 0.01,
+        "cap_extra": 0.12
       },
-      "detail": "초당 기본 공격·기본 회복 횟수에 적용한다. 행동 간격은 기본 간격을 1.12로 나눈 값이다. 스킬 재사용 시간은 바꾸지 않는다.",
+      "detail": "전투 입장 시 보유 골드로 추가 보너스를 정한다. 36골드 이상이면 총 +24%다.",
       "synergy": "전사의 문장·생명의 씨앗",
       "priority": "extension"
     },
@@ -235,20 +202,18 @@
       "id": "ancient-grimoire",
       "name": "고대의 마도서",
       "category": "스킬",
-      "effect": "스킬 재사용 시간 -15% (최소 1초)",
+      "effect": "아군 자연 MP 회복 속도 +35%",
       "effect_lines": [
-        "스킬 재사용 시간 -15%",
-        "최소 1초"
+        "아군 자연 MP 회복 속도 +35%"
       ],
       "mechanic": {
         "type": "stat_modifier",
         "target": "all_allies",
-        "stat": "skill_cooldown",
-        "operation": "reduce_percent",
-        "value": 0.15,
-        "minimum_seconds": 1
+        "stat": "mp_regeneration",
+        "operation": "add_percent",
+        "value": 0.35
       },
-      "detail": "해금된 스킬의 기본 재사용 시간에 적용한다. 예를 들어 20초 스킬은 17초가 된다.",
+      "detail": "배치된 동료가 초당 자동으로 얻는 MP에 적용한다.",
       "synergy": "공명의 방울·혹한의 수정",
       "priority": "extension"
     },
@@ -377,40 +342,37 @@
       "id": "frost-crystal",
       "name": "혹한의 수정",
       "category": "둔화",
-      "effect": "특수 동료가 거는 둔화 지속시간 +30%",
+      "effect": "마법사·특수 스킬의 기절이 끝나면 · 적 이동 속도 -25% (2초)",
       "effect_lines": [
-        "특수 동료가 거는",
-        "둔화 지속시간 +30%"
+        "마법사·특수 스킬의 기절이 끝나면",
+        "적 이동 속도 -25% (2초)"
       ],
       "mechanic": {
-        "type": "status_duration_bonus",
+        "type": "slow_after_skill_stun",
         "source_classes": [
+          "mage",
           "special"
         ],
-        "status": "slow",
-        "operation": "add_percent",
-        "value": 0.3
+        "duration_seconds": 2,
+        "speed_multiplier": 0.75
       },
-      "detail": "특수 직업군이 부여하는 둔화의 지속시간에 적용한다. 둔화 강도와 기절 시간은 바꾸지 않는다.",
+      "detail": "해당 직업군이 스킬로 기절시킨 적에게 기절 이후 둔화를 적용한다.",
       "synergy": "고대의 마도서·정찰의 렌즈",
       "priority": "extension"
     },
     {
       "id": "adventurers-map",
       "name": "모험가의 지도",
-      "category": "모집",
-      "effect": "탐험 중 모집 후보를 3명에서 4명으로 증가",
+      "category": "상점",
+      "effect": "유물 상점 진열 +1칸 (3칸에서 4칸)",
       "effect_lines": [
-        "모집 후보 3명 → 4명"
+        "유물 상점 진열 +1칸 (3칸에서 4칸)"
       ],
       "mechanic": {
-        "type": "recruit_choice_override",
-        "target": "expedition_recruit_reward",
-        "candidate_count": 4,
-        "unique_unowned_only": true,
-        "limit_to_available_characters": true
+        "type": "relic_shop_slot_bonus",
+        "extra_slots": 1
       },
-      "detail": "모집 보상을 선택하면 미보유 동료 중 최대 4명을 보여주고 1명을 고른다. 미보유 동료가 4명보다 적으면 남은 인원만 제시한다.",
+      "detail": "방문 중인 유물 상점과 이후 방문하는 유물 상점의 진열을 최대 4칸으로 늘린다.",
       "synergy": "선봉의 군기·사냥꾼의 송곳니",
       "priority": "extension"
     },
@@ -418,20 +380,18 @@
       "id": "honing-whetstone",
       "name": "연마의 숫돌",
       "category": "강화",
-      "effect": "획득 후 강화한 동료의 피해·직접 회복량 +20% (동료당 1회)",
+      "effect": "획득 후 각성한 동료의 피해·직접 회복량 +20%",
       "effect_lines": [
-        "강화한 동료의",
-        "피해·직접 회복 +20%"
+        "획득 후 각성한 동료의",
+        "피해·직접 회복량 +20%"
       ],
       "mechanic": {
         "type": "on_ally_upgrade_bonus",
-        "trigger": "first_upgrade_after_acquisition_per_ally",
+        "trigger": "first_reaches_two_stars_after_acquisition",
         "damage_bonus": 0.2,
-        "direct_healing_bonus": 0.2,
-        "max_triggers_per_ally": 1,
-        "retroactive": false
+        "direct_healing_bonus": 0.2
       },
-      "detail": "이 유물을 획득한 이후 각 동료가 처음 강화 보상을 받을 때 추가 효과를 얻는다. 기존 강화 효과에 더해 적용하며 같은 동료를 반복 강화해도 중첩되지 않는다.",
+      "detail": "유물 획득 이후 각성한 동료에게 적용한다. 효과는 탐험 동안 유지된다.",
       "synergy": "전사의 문장·생명의 씨앗",
       "priority": "extension"
     },
@@ -439,21 +399,19 @@
       "id": "phoenix-ember",
       "name": "불사조의 잿불",
       "category": "위기 대응",
-      "effect": "탐험대 체력이 0이 될 때 최대 체력의 30%로 회복 (탐험당 1회)",
+      "effect": "일반 적이 방어 포인트를 소진하면 · 기본 한도의 30%로 회복 (탐험당 1회)",
       "effect_lines": [
-        "탐험대 전멸 위기 시",
-        "체력 30% 회복 · 탐험당 1회"
+        "일반 적이 방어 포인트를 소진하면",
+        "기본 한도의 30%로 회복 (탐험당 1회)"
       ],
       "mechanic": {
-        "type": "expedition_lethal_rescue",
-        "trigger": "expedition_hp_reaches_zero_from_damage",
-        "restore_max_hp_fraction": 0.3,
+        "type": "defense_lethal_rescue",
+        "restore_fraction": 0.3,
         "rounding": "ceil",
-        "minimum_restore_hp": 1,
         "max_triggers_per_expedition": 1,
-        "remove_item_on_trigger": false
+        "boss_leak": false
       },
-      "detail": "탐험대 체력으로 패배 처리되기 직전에 1회 발동한다. 최대 체력의 30%를 올림해 회복하고 발동을 사용한 상태로 기록한다. 동료 개인을 부활시키지는 않는다.",
+      "detail": "일반 적이 거점을 돌파해 방어 포인트가 0이 될 때 1회 발동한다. 성배를 포함한 기본 한도의 30%를 올림해 회복한다. 보스 돌파에는 발동하지 않는다.",
       "synergy": "회복의 성배",
       "priority": "extension"
     },
@@ -527,23 +485,20 @@
       "id": "marching-drum",
       "name": "진군의 북",
       "category": "초반 전투",
-      "effect": "매 전투 처음 15초 동안 아군 기본 공격·회복 속도 +20%",
+      "effect": "전투 첫 15초 공격·회복 속도 +20% · 배치 시 인접 지상 적 1.5초 기절",
       "effect_lines": [
-        "전투 처음 15초 동안",
-        "기본 공격·회복 속도 +20%"
+        "전투 첫 15초 공격·회복 속도 +20%",
+        "배치 시 인접 지상 적 1.5초 기절"
       ],
       "mechanic": {
-        "type": "timed_stat_modifier",
-        "trigger": "battle_start",
-        "target": "deployed_allies",
-        "stat": "basic_action_rate",
-        "operation": "add_percent",
-        "value": 0.2,
-        "start_seconds": 0,
-        "duration_seconds": 15,
-        "affects_allies_deployed_during_window": true
+        "type": "opening_haste_and_deploy_stun",
+        "opening_seconds": 15,
+        "speed_bonus": 0.2,
+        "stun_seconds": 1.5,
+        "stun_radius_tiles": 1,
+        "max_stuns_per_ally_per_battle": 1
       },
-      "detail": "전투 시작 시각을 기준으로 15초 동안 적용한다. 그 시간 안에 새로 배치한 동료도 남은 시간만 효과를 받는다. 바람의 깃털과 합산하면 처음 15초에는 기본 행동 속도 +32%, 이후에는 +12%다. 일시정지 동안 전투 타이머는 흐르지 않는다.",
+      "detail": "기본 공격·회복 속도 보너스는 전투 시간 기준으로 적용한다. 배치 때 같은 칸 또는 상하좌우 1칸 안에 있는 지상 적을 기절시킨다. 기절은 전투당 동료마다 1회 발동하고 대상이 없으면 아낀다.",
       "synergy": "개척자의 나침반·선봉의 군기",
       "priority": "extension"
     },
@@ -551,22 +506,21 @@
       "id": "binding-chain",
       "name": "속박의 사슬",
       "category": "둔화 강화",
-      "effect": "특수 동료의 둔화율 +10%p (보정 상한 80%)",
+      "effect": "마법사·특수 기본 공격 적중 시 · 적 이동 속도 -20% (1.5초)",
       "effect_lines": [
-        "특수 동료의 둔화율 +10%p",
-        "추가 보정 상한 80%"
+        "마법사·특수 기본 공격 적중 시",
+        "적 이동 속도 -20% (1.5초)"
       ],
       "mechanic": {
-        "type": "slow_strength_bonus",
+        "type": "slow_on_basic_hit",
         "source_classes": [
+          "mage",
           "special"
         ],
-        "status": "slow",
-        "bonus_fraction_points": 0.1,
-        "bonus_cap_fraction": 0.8,
-        "preserve_stronger_base": true
+        "duration_seconds": 1.5,
+        "speed_multiplier": 0.8
       },
-      "detail": "특수 동료가 거는 둔화율에 10%p를 더하되 추가 보정으로 80%를 넘기지 않는다. 기존 둔화가 이미 80% 이상이면 기존 값을 유지한다. 예를 들어 40% 둔화는 50%, 75% 둔화는 80%가 된다. 둔화 지속시간·기절은 바꾸지 않는다.",
+      "detail": "해당 직업군의 기본 공격으로 맞힌 적에게 둔화를 적용한다. 둔화가 겹치면 가장 강한 둔화만 적용한다.",
       "synergy": "혹한의 수정·고대의 마도서",
       "priority": "extension"
     },
@@ -600,24 +554,18 @@
       "id": "travelers-canteen",
       "name": "여행자의 수통",
       "category": "탐험 유지",
-      "effect": "일반 전투 승리 시 탐험대 체력 +2",
+      "effect": "일반 전투 첫 승리 시 · 다음 전투의 방어 포인트 +2",
       "effect_lines": [
-        "일반 전투 승리 시",
-        "탐험대 체력 +2"
+        "일반 전투 첫 승리 시",
+        "다음 전투의 방어 포인트 +2"
       ],
       "mechanic": {
-        "type": "normal_stage_victory_heal",
-        "target": "expedition",
+        "type": "next_battle_defense_bonus",
         "amount": 2,
-        "once_per_unique_stage_clear": true,
-        "resolve_before_rewards": true,
-        "on_acquire_trigger": false,
-        "clamp_to_max": true,
-        "eligibility": {
-          "requires_future_normal_stage": true
-        }
+        "trigger": "first_clear_normal_stage",
+        "retained_on_retry": true
       },
-      "detail": "이미 보유한 상태로 일반 전투에서 승리하면 보상 선택 전에 탐험대 체력을 2 회복한다. 같은 스테이지의 클리어는 1회만 인정하며 획득한 순간에는 발동하지 않는다. 이후 일반 전투가 남지 않은 경우 신규 유물 후보에서 제외한다. 현재 체력은 최대치를 넘지 않는다.",
+      "detail": "이미 보유한 상태에서 일반 전투에 처음 승리하면 다음 전투의 방어 포인트 한도와 시작 포인트가 2 증가한다. 승리할 때까지 재도전에 유지된다.",
       "synergy": "회복의 성배·불사조의 잿불",
       "priority": "extension"
     }
