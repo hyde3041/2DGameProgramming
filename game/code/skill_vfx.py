@@ -1,21 +1,41 @@
 """Render skill releases and painted overlays on the logical battle canvas."""
 
+import json
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from math import atan2, cos, hypot, pi, radians, sin, sqrt
 from pathlib import Path
 
 import pico2d
+import medic_art
+import painted_effects
+import sniper_art
+import specialist_art
 
-from character_skills import character_skill
+from caster_spell_art import (
+    DREAM_GOLD, DREAM_SOCKETS, DREAM_WHITE, ECHO_LIGHT, ECHO_SOCKETS, caster_pose_sockets,
+    draw_caster_contact, draw_dream_bud, draw_dream_footprint, draw_echo_footprint, draw_echo_socket,
+)
+from character import ATTACK_FRAME_COUNT, ATTACK_HIT_FRAMES
+from character_skills import (CASTER_PULSE_INTERVALS, CASTER_RELEASE, MEDIC_RELEASE, SWORD_RAIN_INTERVAL,
+                             SWORD_RAIN_SECONDS, SWORD_RAIN_WINDUP, character_skill)
+from expedition_spell_art import (
+    COLORS as SPELL_COLORS, FOCUS_SKILL, PROFILE_SKILL, SOCKET_POSES, SOCKETS, draw_spell_contact, draw_spell_ground,
+    draw_pixel_stamp, draw_spell_link, draw_spell_socket, draw_tempest_radius, release_expedition_spell_art,
+)
 from skill_motion import (
     DAWN_CAST_RELEASE,
+    ECHO_CAST_RELEASE,
     SHIELD_BASH_RELEASE,
     SWORD_DANCE_CAST_RELEASES,
     SWORD_DANCE_FOLLOW_THROUGH,
     THUNDER_COMBO_RELEASES,
     THUNDER_FOLLOW_THROUGH,
     THUNDER_SINGLE_RELEASE,
+    caster_cast_phase,
+    echo_cast_phase,
+    sample_skill_pose,
+    skill_cast_duration,
 )
 
 
@@ -50,7 +70,6 @@ _LOOKS = {
     "thunder-reprisal": _Look("cast-b", 6, "bolt", 14, .98),
     "rune-ward": _Look("cast-b", 7, "ward", 4, 1.06),
     "sun-wheel": _Look("cast-c", 0, "sweep", 14, 1.02),
-    "chain-surge": _Look("cast-c", 1, "sweep", 22, 1.12),
     "ash-judgment": _Look("cast-c", 2, "sweep", 16, 1.12),
     "flame-twilight": _Look("cast-c", 3, "sweep", 24, 1.12),
     "dawn-cleave": _Look("dawn-wing", 2, "wing"),
@@ -78,13 +97,12 @@ _FLIGHT = {
     "split-arrows": _Look("impact-a", 8, "shot"),
     "weak-point": _Look("impact-c", 7, "shot"),
 }
-_GROUND_STRIKES = frozenset(("dawn-cleave", "chain-surge", "ash-judgment"))
+_GROUND_STRIKES = frozenset(("dawn-cleave", "ash-judgment"))
 _LOCAL_RELEASES = _GROUND_STRIKES | {"ember-burst", "flame-twilight", "sun-wheel"}
 
 # Source sockets at the release pose, measured from the foot pivot in effect pixels.
 # The side socket mirrors with the complete character sprite.
 _CAST_POINTS = {
-    "sword-dance":      (((29, 10), (35, 24), (28, -2)), (144, 211, 255)),
     "shield-bash":      (((24, 29), (-36, 43), (30, 39)), (248, 204, 124)),
     "split-arrows":     (((28, 34), (-29, 34), (34, 35)), (230, 211, 131)),
     "weak-point":       (((34, 42), (25, 45), (48, 42)), (167, 220, 255)),
@@ -92,7 +110,6 @@ _CAST_POINTS = {
     "regeneration-potion": (((22, 42), (-22, 42), (17, 28)), (200, 239, 132)),
     "frozen-prison":    (((29, 73), (-29, 76), (34, 60)), (127, 213, 255)),
     "paralysis-needle": (((31, 34), (-30, 43), (48, 36)), (186, 133, 247)),
-    "white-storm":      (((36, 33), (-39, 32), (39, 28)), (247, 143, 156)),
     "arcane-focus":     (((36, 46), (27, 39), (41, 43)), (205, 154, 255)),
     "field-aid":        (((14, 40), (-23, 41), (20, 41)), (137, 239, 172)),
     "bastion-stance":   (((25, 38), (-30, 41), (37, 36)), (242, 181, 117)),
@@ -101,12 +118,12 @@ _CAST_POINTS = {
     "stone-shell":      (((0, 38), (2, 39), (3, 38)), (193, 217, 148)),
     "thunder-reprisal": (((43, 33), (-51, 34), (41, 32)), (247, 219, 133)),
     "rune-ward":        (((20, 37), (-26, 51), (24, 35)), (177, 154, 255)),
-    "sun-wheel":        (((0, 13), (13, 25), (42, 11)), (255, 170, 78)),
-    "chain-surge":      (((30, 42), (35, 46), (32, 45)), (103, 220, 211)),
-    "ash-judgment":     (((45, 20), (52, 27), (54, 17)), (183, 156, 244)),
-    "flame-twilight":   (((16, 11), (43, 11), (43, 12)), (255, 125, 76)),
-    "dawn-cleave":      (((22, 33), (-26, 33), (46, 40)), (255, 211, 116)),
-    "thunder-forms":    (((24, 41), (26, 41), (29, 41)), (124, 221, 255)),
+    "resonant-focus":   (ECHO_SOCKETS[0], ECHO_LIGHT),
+    "lull-focus":       (DREAM_SOCKETS[0], DREAM_GOLD),
+    "echo-wave":        (ECHO_SOCKETS[2], ECHO_LIGHT),
+    "dream-seed":       (DREAM_SOCKETS[2], DREAM_GOLD),
+    **{skill: (SOCKETS[skill], colors[-1]) for skill, colors in SPELL_COLORS.items()},
+    **{focus: (SOCKET_POSES[skill][0], SPELL_COLORS[skill][-1]) for focus, skill in FOCUS_SKILL.items()},
 }
 _EMIT_DIRECTION = {"down": (.66, -.65), "up": (-.32, .94), "left": (-1, .13), "right": (1, .13)}
 _IMMEDIATE_CASTS = {"sanctuary", "regeneration-potion", "field-aid", "frozen-prison",
@@ -123,7 +140,52 @@ def _pose_socket(points, direction, pose):
     return x, y
 
 
-def _cast_socket(skill_id, direction, pose):
+_WEAPON_SKILLS = {
+    "sword-dance": ("swordsman", (144, 211, 255)),
+    "white-storm": ("whitehair", (247, 143, 156)),
+    "sun-wheel": ("sun-hammer", (255, 170, 78)),
+    "sword-rain": ("chainbreaker", (255, 194, 85)),
+    "ash-judgment": ("ash-reaper", (183, 156, 244)),
+    "flame-twilight": ("flameblade", (255, 125, 76)),
+    "dawn-cleave": ("dawnblade", (255, 211, 116)),
+    "thunder-forms": ("thunder-fist", (124, 221, 255)),
+    **{skill: (slug, _CAST_POINTS[skill][1]) for skill, slug in (
+        ("shield-bash", "guardian"), ("field-aid", "field-medic"), ("bastion-stance", "bastion"),
+        ("ember-burst", "ember-bulwark"), ("gravity-pull", "gravity-warden"), ("stone-shell", "stone-shell"),
+        ("thunder-reprisal", "reprisal-guard"), ("rune-ward", "rune-bastion"),
+    )},
+}
+_SOURCE_SKILLS = _CAST_POINTS.keys() | _WEAPON_SKILLS.keys()
+
+
+@lru_cache(maxsize=16)
+def _weapon_sockets(slug):
+    path = Path(__file__).resolve().parents[2] / "metadata/character/sprites" / f"{slug}.json"
+    spec = json.loads(path.read_text(encoding="utf-8"))
+    px, py = (n / 2 for n in spec["pivot"])
+    frames = spec.get("weapon_socket_frames", {})
+    return spec["hit_frame"], {
+        view: tuple(tuple((x - px, py - y) for x, y in pair) for pair in pairs) for view, pairs in frames.items()
+    }
+
+
+def _weapon_socket(skill_id, direction, pose, attack_frame, endpoint):
+    hit, frames = _weapon_sockets(_WEAPON_SKILLS[skill_id][0])
+    if not frames:
+        return _pose_socket(_CAST_POINTS[skill_id][0], direction, pose)
+    frame = hit if attack_frame is None else attack_frame
+    if pose is not None and pose.action == "idle":
+        frame = 0
+    prefix = skill_id.replace("-", "_") + "_"
+    if prefix + "front" not in frames:
+        prefix = ""
+    points = [frames[prefix + view][frame][endpoint] for view in ("front", "back", "side")]
+    return _pose_socket(points, direction, pose)
+
+
+def _cast_socket(skill_id, direction, pose, attack_frame=None):
+    if skill_id in _WEAPON_SKILLS:
+        return (*_weapon_socket(skill_id, direction, pose, attack_frame, 1), _WEAPON_SKILLS[skill_id][1])
     points, color = _CAST_POINTS[skill_id]
     return (*_pose_socket(points, direction, pose), color)
 
@@ -137,16 +199,34 @@ def _light_pixel(renderer, x, y, size, color, alpha):
         ))
 
 
-def draw_skill_origin_art(x, y, scale, skill_id, direction, progress, *, pose=None, socket=None):
+def _shot_streak(renderer, x, y, dx, dy, scale, age):
+    """A brief spray of warm grains, rooted at the painted barrel."""
+    fade = 1 - age
+    for spread, reach in ((-.21, 13), (-.08, 21), (.09, 24), (.22, 16)):
+        vx, vy = dx - dy * spread, dy + dx * spread
+        for step in range(5):
+            distance = scale * (step + 1) * reach * (.5 + age) / 5
+            _light_pixel(renderer, x + vx * distance, y + vy * distance, (4 - .5 * step) * scale,
+                         (255, 242, 198) if step < 2 else (245, 174, 95), round(244 * fade))
+
+
+def draw_skill_origin_art(x, y, scale, skill_id, direction, progress, *, pose=None, socket=None, attack_frame=None):
     """A short burst travels out from the actual hand, tool, or armor socket."""
     if not 0 <= progress < 1:
         return
-    dx, dy, color = _cast_socket(skill_id, direction, pose)
+    dx, dy, color = _cast_socket(skill_id, direction, pose, attack_frame)
     if socket is not None:
         dx, dy = socket
     x += dx * scale
     y += dy * scale
+    if skill_id in FOCUS_SKILL:
+        draw_spell_socket(FOCUS_SKILL[skill_id], x, y, scale, progress)
+        return
     vx, vy = _EMIT_DIRECTION[direction]
+    if skill_id in ("resonant-focus", "echo-wave", "lull-focus", "dream-seed"):
+        profile = "24-ripple-mage" if skill_id in ("resonant-focus", "echo-wave") else "25-dream-mage"
+        painted_effects.draw_source(profile, x, y, scale, progress, angle=atan2(vy, vx))
+        return
     if direction == "up":
         vx = -.49 if dx < 0 else .49
     if skill_id in ("sanctuary", "regeneration-potion", "field-aid", "frozen-prison",
@@ -154,6 +234,11 @@ def draw_skill_origin_art(x, y, scale, skill_id, direction, progress, *, pose=No
         vx, vy = vx * .55, .90
     renderer = pico2d.open_canvas.__globals__["renderer"]
     pico2d.SDL_SetRenderDrawBlendMode(renderer, pico2d.SDL_BLENDMODE_BLEND)
+    if skill_id == "ash-judgment":
+        grip_x, grip_y = _weapon_socket(skill_id, direction, pose, attack_frame, 0)
+        length = max(1, hypot(dx - grip_x, dy - grip_y))
+        _shot_streak(renderer, x, y, (dx - grip_x) / length, (dy - grip_y) / length, scale, progress)
+        return
     glow = min(1.0, (1 - progress) * 1.45) ** .84
     light = (255, 250, 229)
     _light_pixel(renderer, x, y, 8 * scale, color, round(237 * glow))
@@ -168,28 +253,162 @@ def draw_skill_origin_art(x, y, scale, skill_id, direction, progress, *, pose=No
 
 def draw_skill_source_events(effects, now, *, position_on_map, monster_position=None, behind_units=False):
     """Show the first-skill release and tie immediate support casts to their resolved recipients."""
+    melee_flashes = set()
     for effect in effects:
+        if effect.profile in sniper_art.PALETTES:
+            age = now - effect.started_at
+            if (effect.kind in ("buff", "cast") and 0 <= age < .22
+                    and behind_units == (effect.direction == "up")):
+                foot = position_on_map(effect.pos, elevated=True)
+                ox, oy = _pose_socket(sniper_art.sockets(effect.profile)[0], effect.direction, None)
+                vx, vy = _EMIT_DIRECTION[effect.direction]
+                painted_effects.draw_source(effect.profile, foot[0]+ox*foot[2], foot[1]+oy*foot[2],
+                                            foot[2], age/.22, angle=atan2(vy,vx))
+            continue
+        age = now - (effect.started_at + effect.visual_delay)
+        if effect.profile == "20-ash-reaper" and effect.kind == "hit" and effect.source_pos is not None:
+            if behind_units == (effect.direction == "up") and 0 <= age < .14:
+                sx, sy, size = position_on_map(effect.source_pos, elevated=True)
+                draw_skill_origin_art(sx, sy, size, "ash-judgment", effect.direction, age / .14)
+            continue
+        if effect.profile in medic_art.PROFILE_SKILL:
+            if behind_units != (effect.direction == "up") or not 0 <= age < .30:
+                continue
+            style = medic_art.PROFILE_SKILL[effect.profile]
+            if effect.source_pos is None:
+                if effect.skill_slot == 1 and effect.kind in ("buff", "cast"):
+                    x, y, size = position_on_map(effect.pos, elevated=True)
+                    ox, oy = _pose_socket(medic_art.sockets(effect.profile)[0], effect.direction, None)
+                    medic_art.stamp(style, x+ox*size, y+oy*size, size, 0, 1-age/.30)
+                continue
+            if effect.kind in ("hit", "cast", "buff", "life-burn"):
+                continue
+            if effect.kind == "life-burst" or (effect.kind == "ember-heal" and effect.skill_slot == 2):
+                sx, sy, size = position_on_map(effect.source_pos)
+                sy += 22*size
+            else:
+                sx, sy, size = position_on_map(effect.source_pos, elevated=True)
+                pose = None
+                if effect.skill_slot == 2:
+                    release = 0 if style == "unstable-plasma" else MEDIC_RELEASE / skill_cast_duration(style)
+                    pose = sample_skill_pose(style, release, direction=effect.direction,
+                                             hit_phase=ATTACK_HIT_FRAMES[effect.profile] / ATTACK_FRAME_COUNT)
+                ox, oy = _pose_socket(medic_art.sockets(effect.profile)[2], effect.direction, pose)
+                sx, sy = sx+ox*size, sy+oy*size
+            if effect.target is not None and monster_position is not None:
+                tx, ty, scale = monster_position(effect.target)
+            else:
+                tx, ty, scale = position_on_map(effect.pos, elevated=effect.on_player)
+            medic_art.link(style, (sx, sy), (tx, ty+29*scale), size, age/.30, restorative=effect.on_player)
+            continue
+        if effect.profile in specialist_art.PROFILE_SKILL:
+            if behind_units != (effect.direction == "up") or not 0 <= age < .28:
+                continue
+            style = specialist_art.PROFILE_SKILL[effect.profile]
+            if effect.source_pos is None:
+                if effect.skill_slot == 1 and effect.kind in ("buff", "cast"):
+                    x, y, size = position_on_map(effect.pos, elevated=True)
+                    ox, oy = _pose_socket(specialist_art.sockets(effect.profile)[0], effect.direction, None)
+                    specialist_art.stamp(style, x+ox*size, y+oy*size, size*.88, age*3, 1-age/.28)
+                continue
+            if effect.kind == "hit" and effect.skill_slot != 2:
+                swing = (effect.profile, effect.source_pos, effect.started_at)
+                if swing not in melee_flashes:
+                    melee_flashes.add(swing)
+                    sx, sy, size = position_on_map(effect.source_pos, elevated=True)
+                    ox, oy = _pose_socket(specialist_art.sockets(effect.profile)[2], effect.direction, None)
+                    vx, vy = _EMIT_DIRECTION[effect.direction]
+                    painted_effects.draw_source(effect.profile, sx+ox*size, sy+oy*size, size, age/.19,
+                                                angle=atan2(vy,vx))
+                continue
+            if effect.skill_slot != 2 or effect.kind in ("cast", "buff"):
+                continue
+            remote = effect.kind in specialist_art.GROUND_SOURCES
+            sx, sy, size = position_on_map(effect.source_pos, elevated=not remote)
+            if remote:
+                sy += 8*size
+            else:
+                placement = effect.kind == "device-placement"
+                frame = 0 if placement else 2
+                pose = None if placement else sample_skill_pose(
+                    style, .25 / skill_cast_duration(style), direction=effect.direction,
+                    hit_phase=ATTACK_HIT_FRAMES[effect.profile] / ATTACK_FRAME_COUNT)
+                ox, oy = _pose_socket(specialist_art.sockets(effect.profile)[frame], effect.direction, pose)
+                sx, sy = sx+ox*size, sy+oy*size
+            if effect.target is not None and monster_position is not None:
+                tx, ty, scale = monster_position(effect.target)
+            else:
+                tx, ty, scale = position_on_map(effect.pos)
+            specialist_art.link(style, (sx, sy), (tx, ty+(27 if effect.target else 6)*scale), size, age/.28,
+                                kind=effect.kind)
+            continue
+        if effect.profile in PROFILE_SKILL and effect.skill_slot == 2:
+            if (not 0 <= age < .26 or effect.source_pos is None or effect.kind == "beacon-hit"
+                    or behind_units != (effect.direction == "up")):
+                continue
+            skill_id = PROFILE_SKILL[effect.profile]
+            bounce = effect.kind == "tempest-bounce"
+            sx, sy, scale = position_on_map(effect.source_pos, elevated=not bounce)
+            if bounce:
+                if effect.source_monster is not None and monster_position is not None:
+                    sx, sy, scale = monster_position(effect.source_monster)
+                sy += 30 * scale
+            else:
+                phase = CASTER_RELEASE / CASTER_PULSE_INTERVALS[skill_id]
+                # The endpoint is recorded when damage resolves. Anchor its filament to that cel.
+                count = character_skill(effect.profile, 2).hit_count
+                pose = sample_skill_pose(skill_id, phase / count, direction=effect.direction,
+                                         hit_phase=ATTACK_HIT_FRAMES[effect.profile] / ATTACK_FRAME_COUNT)
+                ox, oy = _pose_socket(SOCKETS[skill_id], effect.direction, pose)
+                sx, sy = sx + ox*scale, sy + oy*scale
+            target = effect.target
+            if (target is not None and monster_position is not None
+                    and (target.airborne or (target.hp > 0 and not target.reachedGoal))):
+                tx, ty, ts = monster_position(target)
+            else:
+                tx, ty, ts = position_on_map(effect.pos)
+            draw_spell_link(skill_id, (sx,sy), (tx,ty+30*ts), scale, age/.26, bounce=bounce)
+            continue
+        if effect.profile in PROFILE_SKILL and effect.skill_slot is None:
+            continue  # Basics are physical projectiles and already have their own trails.
+        if effect.kind in ("echo-pulse", "echo-hit", "dream-hit"):
+            continue
+        if effect.kind == "dream-mark":
+            target = effect.target
+            if target is None or target.hp <= 0 or target.reachedGoal:
+                continue
+            if not behind_units:
+                foot = monster_position(target) if monster_position else position_on_map(target.pos)
+                draw_dream_bud(*foot, age / effect.duration)
         first_cast = effect.skill_slot == 1 and effect.kind in ("buff", "cast")
         if not (first_cast or effect.source_pos is not None):
             continue
         if behind_units != (effect.direction == "up" and effect.source_pos is not None):
             continue
-        age = now - (effect.started_at + effect.visual_delay)
         if not 0 <= age < .24:
             continue
-        skill = character_skill(effect.profile, 2) or character_skill(effect.profile, 1)
-        if skill is None or skill.id not in _CAST_POINTS:
+        skill = character_skill(effect.profile, effect.skill_slot) if first_cast else None
+        if skill is None or skill.id not in _SOURCE_SKILLS:
+            skill = character_skill(effect.profile, 2) or character_skill(effect.profile, 1)
+        if skill is None or skill.id not in _SOURCE_SKILLS:
             continue
         if effect.source_pos is None:
             x, y, scale = position_on_map(effect.pos, elevated=True)
-            draw_skill_origin_art(x, y, scale, skill.id, effect.direction, age / .24)
+            draw_skill_origin_art(x, y, scale, skill.id, effect.direction, age / .24, attack_frame=0)
             continue
         x, y, scale = position_on_map(effect.source_pos, elevated=True)
         ox, oy, color = _cast_socket(skill.id, effect.direction, None)
+        if effect.kind == "dream-mark":
+            hit_phase = ATTACK_HIT_FRAMES[effect.profile] / ATTACK_FRAME_COUNT
+            pose = sample_skill_pose(skill.id, age / skill_cast_duration(skill.id),
+                                     direction=effect.direction, hit_phase=hit_phase)
+            frame = int(ATTACK_FRAME_COUNT * pose.frame) if pose.action == "attack" else None
+            points = caster_pose_sockets(DREAM_SOCKETS, frame)
+            ox, oy = _pose_socket(points, effect.direction, pose)
         x, y = x + ox * scale, y + oy * scale
         target = effect.target
         pos = target.pos if target is not None and target.hp > 0 and not target.reachedGoal else effect.pos
-        if target is not None and target.airborne and monster_position is not None:
+        if target is not None and (target.airborne or effect.kind == "dream-mark") and monster_position is not None:
             end_x, end_y, end_scale = monster_position(target)
         else:
             end_x, end_y, end_scale = position_on_map(pos, elevated=effect.on_player)
@@ -205,7 +424,8 @@ def draw_skill_source_events(effects, now, *, position_on_map, monster_position=
             if t < 0:
                 break
             px, py = x + (end_x - x) * t, y + (end_y - y) * t + 9 * scale * sin(pi * t)
-            _light_pixel(renderer, px, py, (4 if index == 0 else 2) * scale, color,
+            pearl = DREAM_WHITE if effect.kind == "dream-mark" and index == 0 else color
+            _light_pixel(renderer, px, py, (4 if index == 0 else 2) * scale, pearl,
                          round((238 - index * 32) * (1 - age / .24)))
 
 
@@ -217,6 +437,8 @@ def _sheet(name):
 def release_skill_vfx():
     """Release textures while their Pico2D canvas is still alive."""
     _sheet.cache_clear()
+    painted_effects.release()
+    release_expedition_spell_art()
 
 
 def _sprite(look, x, y, scale, opacity, *, tilt=0.0, flip="", section=(0, _WIDTH), reveal=_HEIGHT):
@@ -239,8 +461,57 @@ def _sprite(look, x, y, scale, opacity, *, tilt=0.0, flip="", section=(0, _WIDTH
         sheet.opacify(1.0)
 
 
+_RAIN_BLADE = ("...33...", "...35...", "...23...", ".1.34.1.", ".233432.", "..2352..",
+               "...45...", "..3452..", "..3452..", "..3452..", "..3452..", "..3452..",
+               "..3452..", "...452..", "...45...", "...45...", "....5...")
+_RAIN_COLORS = ((98, 59, 45), (172, 104, 49), (227, 151, 61), (255, 207, 107), (255, 248, 201))
+
+
+def _draw_sword_rain(cells, progress, tile_polygon):
+    elapsed = progress * SWORD_RAIN_SECONDS
+    canvas_bottom = pico2d.get_canvas_height() - 1
+    for cell in cells:
+        quad = tile_polygon(cell)
+        if not quad:
+            continue
+        cx, cy = (sum(coords) / len(quad) for coords in zip(*quad))
+        width = max(x for x, _ in quad) - min(x for x, _ in quad)
+        size = width * .037
+        for wave, impact in enumerate((SWORD_RAIN_WINDUP, SWORD_RAIN_WINDUP + SWORD_RAIN_INTERVAL)):
+            age = elapsed - impact
+            if -.19 <= age < .16:
+                sign = 1 if (cell[0] + 2 * cell[1] + wave) % 2 else -1
+                height = max(0., -age / .19) * width
+                opacity = min(1., (age + .19) / .06, (.16 - age) / .13)
+                draw_pixel_stamp("sword-rain", _RAIN_BLADE, _RAIN_COLORS,
+                                 cx + sign * (width * .13 + height * .16), canvas_bottom - cy + 8 * size + height,
+                                 size, -sign * .16, opacity)
+
+
 def draw_skill_ground_art(skill_id, cells, direction, progress, *, tile_polygon):
     """Lay the painted strike over the actual hit cells without spilling across an edge."""
+    if skill_id == "sword-rain":
+        _draw_sword_rain(cells, progress, tile_polygon)
+        return
+    if skill_id in medic_art.COLORS:
+        medic_art.ground(skill_id, cells, progress, tile_polygon)
+        return
+    if skill_id in specialist_art.MATERIALS:
+        specialist_art.ground(skill_id, cells, direction, progress, tile_polygon)
+        return
+    if skill_id == "elegy-ward":
+        # The outline persists throughout the ward; each verse writes fresh ink on its damage tick.
+        skill = character_skill("30-elegy-mage", 2)
+        age = progress * skill.duration % CASTER_PULSE_INTERVALS[skill.id]
+        if age < .36:
+            draw_spell_ground(skill.id, cells, direction, age / .36, tile_polygon)
+        return
+    if skill_id in ("oracle-field", "cinder-lane", "elegy-chorus"):
+        draw_spell_ground(skill_id, cells, direction, progress, tile_polygon)
+        return
+    if skill_id == "echo-wave":
+        draw_echo_footprint(cells, direction, progress, tile_polygon=tile_polygon)
+        return
     if skill_id not in _GROUND_STRIKES:
         return
     axes = {"down": (0, -1), "up": (0, 1), "right": (1, 0), "left": (-1, 0)}
@@ -300,6 +571,21 @@ def draw_skill_ground_art(skill_id, cells, direction, progress, *, tile_polygon)
             raise RuntimeError("Cannot draw the painted skill footprint")
 
 
+def draw_skill_radius_art(skill_id, center, radius, progress, *, ground_position):
+    if skill_id == "fixed-barrage":
+        sniper_art.barrage_blast(center, radius, progress, ground_position)
+    elif skill_id == "life-ember":
+        medic_art.burst(center, radius, progress, ground_position)
+    elif skill_id == "shadow-spread":
+        specialist_art.radius_art("shadow-corrosion", center, radius, progress, ground_position)
+    elif skill_id in specialist_art.MATERIALS:
+        specialist_art.radius_art(skill_id, center, radius, progress, ground_position)
+    elif skill_id == "dream-seed":
+        draw_dream_footprint(center, radius, progress, ground_position=ground_position)
+    elif skill_id == "tempest-chain":
+        draw_tempest_radius(center, radius, progress, ground_position)
+
+
 def _draw_directional(look, x, y, scale, direction, age, alpha, socket):
     on_side = direction in ("left", "right")
     ahead = -1 if direction in ("left", "down") else 1
@@ -346,7 +632,7 @@ def _draw_field(look, x, y, scale, direction, age, alpha):
 
 
 def _draw_thunder_strike(look, x, y, scale, direction, progress, phase, release, mastered, pose,
-                         *, source_only=False):
+                         *, source_only=False, attack_frame=None):
     if phase == "attack":
         contacts = (release, release + (1 - release) * THUNDER_FOLLOW_THROUGH)
     else:
@@ -358,10 +644,9 @@ def _draw_thunder_strike(look, x, y, scale, direction, progress, phase, release,
 
     outward = -1 if direction == "left" else 1
     side = direction in ("left", "right")
-    knuckle_x, knuckle_y, _ = _cast_socket("thunder-forms", direction, pose)
+    knuckle_x, knuckle_y, _ = _cast_socket("thunder-forms", direction, pose, attack_frame)
     heading = {"left": 0.0, "right": 0.0, "down": -.54, "up": .56}[direction]
     if uppercut:
-        knuckle_y += 8
         heading += .12
     if source_only:
         draw_skill_origin_art(x, y, scale, "thunder-forms", direction, age / .26,
@@ -387,16 +672,7 @@ def _draw_dawn_wing(look, x, y, scale, direction, progress, release, pose, attac
     half_open = age >= -.11
     tile, size, opacity = (1, .43, .63) if half_open else (0, .34, .43)
 
-    windup_tips = (
-        ((-35, 60), (38, 68), (-27, 65)),
-        ((-12, 85), (8, 89), (14, 89)),
-        ((24, 50), (43, 64), (44, 53)),
-    )
-    if attack_frame is not None and 3 <= attack_frame <= 6:
-        blade_x, blade_y = _pose_socket(windup_tips[0 if attack_frame == 3 else 1 if attack_frame <= 5 else 2],
-                                       direction, pose)
-    else:
-        blade_x, blade_y, _ = _cast_socket("dawn-cleave", direction, pose)
+    blade_x, blade_y, _ = _cast_socket("dawn-cleave", direction, pose, attack_frame)
     aim = {"left": .10, "right": .10, "down": -.42, "up": .38}[direction]
     sign = -1 if blade_x < 0 else 1
     root_x, root_y = (-51, -25) if half_open else (-41, -14)
@@ -405,15 +681,6 @@ def _draw_dawn_wing(look, x, y, scale, direction, progress, release, pose, attac
     travel_y = blade_y + along * sin(aim) + lift * cos(aim)
     _sprite(replace(look, tile=tile), x + travel_x * scale, y + travel_y * scale,
             size * scale, opacity, tilt=sign * aim, flip="h" if sign < 0 else "")
-
-
-# (hilt x/y, blade tip x/y), native pixel offsets from the existing sprite foot pivot.
-# Each row is raised blade, first contact, and the returned blade across atlas frames 9–13.
-_SWORD_BLADE = {
-    "down": ((-17, 46, -33, 76), (4, 24, 29, 10), (-17, 27, -41, 16)),
-    "up": ((18, 45, 31, 76), (11, 34, 35, 24), (16, 28, 39, 15)),
-    "side": ((7, 31, 46, 57), (-10, 27, 28, -2), (-11, 27, 27, -2)),
-}
 
 
 def _draw_sword_dance(look, x, y, scale, direction, progress, phase, contact, pose, attack_frame,
@@ -426,19 +693,9 @@ def _draw_sword_dance(look, x, y, scale, direction, progress, phase, contact, po
     if not -.045 <= age < .19:
         return
 
-    view = "side" if direction in ("left", "right") else direction
     frame = 12 if attack_frame is None and returning else 10 if attack_frame is None else attack_frame
-    stage = 0 if frame < 10 else 1 if frame < 12 else 2
-    hilt_x, hilt_y, blade_x, blade_y = _SWORD_BLADE[view][stage]
-    if direction == "left":
-        hilt_x, blade_x = -hilt_x, -blade_x
-    if pose is not None:
-        c, s = cos(pose.angle), sin(pose.angle)
-        hilt_x, hilt_y = hilt_x * c - hilt_y * s, hilt_x * s + hilt_y * c
-        blade_x, blade_y = (blade_x * c - blade_y * s + pose.offset_x,
-                            blade_x * s + blade_y * c + pose.offset_y)
-        hilt_x += pose.offset_x
-        hilt_y += pose.offset_y
+    hilt_x, hilt_y = _weapon_socket("sword-dance", direction, pose, frame, 0)
+    blade_x, blade_y = _weapon_socket("sword-dance", direction, pose, frame, 1)
     if source_only:
         draw_skill_origin_art(x, y, scale, "sword-dance", direction, age / .18, socket=(blade_x, blade_y))
         return
@@ -465,13 +722,13 @@ def _draw_sword_dance(look, x, y, scale, direction, progress, phase, contact, po
             size * scale, opacity, tilt=angle, flip=flip)
 
 
-def _draw_shield_pressure(look, x, y, scale, direction, progress, pose):
+def _draw_shield_pressure(look, x, y, scale, direction, progress, pose, attack_frame):
     age = (progress - SHIELD_BASH_RELEASE) / .28
     if not 0 <= age < 1:
         return
-    shield_x, shield_y, _ = _cast_socket("shield-bash", direction, pose)
+    shield_x, shield_y, _ = _cast_socket("shield-bash", direction, pose, attack_frame)
     aim = {"left": 0.0, "right": 0.0, "down": -.63, "up": .49}[direction]
-    sign = -1 if shield_x < 0 else 1
+    sign = {"left": -1, "right": 1}.get(direction, -1 if shield_x < 0 else 1)
     shock = age < .37
     distance = 8 + 31 * age
     _sprite(replace(look, tile=4 if shock else 5),
@@ -483,6 +740,26 @@ def _draw_shield_pressure(look, x, y, scale, direction, progress, pose):
 
 def draw_skill_contact_art(skill_id, x, y, scale, direction, progress, *, variant="impact", compact=False):
     """Paint a hit or healing pulse at its actual recipient."""
+    if skill_id == "sword-rain":
+        if 0 <= progress < .46:
+            age = progress / .46
+            for sign in (-1, 1):
+                draw_pixel_stamp("sword-rain", _RAIN_BLADE, _RAIN_COLORS,
+                                 x + sign * (4 + age * 6) * scale, y + (26 + age * 5) * scale,
+                                 .85 * scale, sign * (.25 + .4 * age), 1 - age)
+        return
+    if skill_id in medic_art.COLORS:
+        medic_art.contact(skill_id, x, y, scale, progress, small=compact, cleansed=variant=="medic-cleanse")
+        return
+    if skill_id in specialist_art.MATERIALS:
+        specialist_art.contact(skill_id, x, y, scale, progress, small=compact)
+        return
+    if skill_id in SPELL_COLORS:
+        draw_spell_contact(skill_id, x, y, scale, progress)
+        return
+    if skill_id in ("echo-wave", "dream-seed"):
+        draw_caster_contact(skill_id, x, y, scale, progress, bloom=variant == "bloom")
+        return
     look = _CONTACTS.get(skill_id)
     if look is None:
         return
@@ -516,7 +793,7 @@ def draw_skill_contact_art(skill_id, x, y, scale, direction, progress, *, varian
         return
     size, height = {
         "thunder-reprisal": (.97, 51), "frozen-prison": (1.02, 21), "sun-wheel": (.91, 24),
-        "ember-burst": (.83, 23), "flame-twilight": (.83, 29), "chain-surge": (.84, 33),
+        "ember-burst": (.83, 23), "flame-twilight": (.83, 29),
         "bastion-stance": (.96, 12), "sword-dance": (.77, 27), "shield-bash": (.75, 25),
     }.get(skill_id, (.79, 29))
     if compact:
@@ -566,6 +843,55 @@ def draw_skill_two_motion(x, y, scale, direction, skill_id, progress, *, phase="
                           release=None, alternate=False, behind=False, pose=None, attack_frame=None,
                           source_only=False):
     """Draw the overlay at the foot anchor in the appropriate depth pass."""
+    if skill_id in sniper_art.PROFILES:
+        return  # The physical projectile, orbit or device is drawn once from combat state.
+    if skill_id == "sword-rain":
+        if phase == "cast" and (behind if direction == "up" else source_only):
+            elapsed = progress * SWORD_RAIN_SECONDS
+            beat = SWORD_RAIN_WINDUP if elapsed < SWORD_RAIN_WINDUP + .11 else SWORD_RAIN_WINDUP + SWORD_RAIN_INTERVAL
+            draw_skill_origin_art(x, y, scale, skill_id, direction, (elapsed - beat + .16) / .27,
+                                  pose=pose, attack_frame=attack_frame)
+        return
+    if skill_id in medic_art.COLORS:
+        if phase in ("cast", "attack") and (behind if direction == "up" else source_only):
+            profile = medic_art.SKILL_PROFILE[skill_id]
+            points = caster_pose_sockets(medic_art.sockets(profile), attack_frame)
+            ox, oy = _pose_socket(points, direction, pose)
+            lift = sin(pi*max(0,min(1,progress)))
+            medic_art.stamp(skill_id, x+ox*scale, y+oy*scale, scale*(.67+.52*lift), 0, .33+.62*lift)
+        return
+    if skill_id in specialist_art.MATERIALS:
+        if phase in ("cast", "attack") and (behind if direction == "up" else source_only):
+            profile = specialist_art.SKILL_PROFILE[skill_id]
+            points = caster_pose_sockets(specialist_art.sockets(profile), attack_frame)
+            ox, oy = _pose_socket(points, direction, pose)
+            specialist_art.stamp(skill_id, x+ox*scale, y+oy*scale, scale*.85, progress*.8,
+                                 sin(pi*min(1,max(0,progress))))
+        return
+    if skill_id in SPELL_COLORS:
+        if phase == "cast" and (behind if direction == "up" else source_only):
+            cycle = caster_cast_phase(skill_id, progress)
+            points = caster_pose_sockets(SOCKET_POSES[skill_id], attack_frame)
+            ox, oy = _pose_socket(points, direction, pose)
+            draw_spell_socket(skill_id, x + ox*scale, y + oy*scale, scale, cycle)
+        return
+    if skill_id == "echo-wave":
+        if phase == "cast" and (behind if direction == "up" else source_only):
+            points = caster_pose_sockets(ECHO_SOCKETS, attack_frame)
+            ox, oy = _pose_socket(points, direction, pose)
+            cycle = echo_cast_phase(progress)
+            if cycle >= ECHO_CAST_RELEASE:
+                draw_echo_socket(x + ox * scale, y + oy * scale, scale, direction,
+                                 (cycle - ECHO_CAST_RELEASE) / (1 - ECHO_CAST_RELEASE))
+            elif cycle >= .24:
+                draw_skill_origin_art(x, y, scale, skill_id, direction, .80, socket=(ox, oy))
+        return
+    if skill_id == "dream-seed":
+        if source_only and phase == "cast":
+            points = caster_pose_sockets(DREAM_SOCKETS, attack_frame)
+            socket = _pose_socket(points, direction, pose)
+            draw_skill_origin_art(x, y, scale, skill_id, direction, progress / .55, socket=socket)
+        return
     look = _LOOKS.get(skill_id)
     if look is None or phase == "stance" or not 0 <= progress < 1:
         return
@@ -580,9 +906,9 @@ def draw_skill_two_motion(x, y, scale, direction, skill_id, progress, *, phase="
     if look.motion == "shield":
         if source_only:
             draw_skill_origin_art(x, y, scale, skill_id, direction,
-                                  (progress - SHIELD_BASH_RELEASE) / .28, pose=pose)
+                                  (progress - SHIELD_BASH_RELEASE) / .28, pose=pose, attack_frame=attack_frame)
         elif behind == (direction == "up"):
-            _draw_shield_pressure(look, x, y, scale, direction, progress, pose)
+            _draw_shield_pressure(look, x, y, scale, direction, progress, pose, attack_frame)
         return
     if look.motion in ("wing", "punch"):
         if not source_only and behind != (direction == "up"):
@@ -591,12 +917,13 @@ def draw_skill_two_motion(x, y, scale, direction, skill_id, progress, *, phase="
         if look.motion == "wing":
             trigger = contact if phase == "attack" else DAWN_CAST_RELEASE
             if source_only:
-                draw_skill_origin_art(x, y, scale, skill_id, direction, (progress - trigger) / .28, pose=pose)
+                draw_skill_origin_art(x, y, scale, skill_id, direction, (progress - trigger) / .28,
+                                      pose=pose, attack_frame=attack_frame)
             else:
                 _draw_dawn_wing(look, x, y, scale, direction, progress, trigger, pose, attack_frame)
         else:
             _draw_thunder_strike(look, x, y, scale, direction, progress, phase, contact, alternate, pose,
-                                 source_only=source_only)
+                                 source_only=source_only, attack_frame=attack_frame)
         return
 
     trigger = (release if release is not None else .45) if phase == "attack" else (
@@ -604,12 +931,15 @@ def draw_skill_two_motion(x, y, scale, direction, skill_id, progress, *, phase="
     )
     if source_only:
         interval = .62 if skill_id == "white-storm" else .38
-        draw_skill_origin_art(x, y, scale, skill_id, direction, (progress - trigger) / interval, pose=pose)
+        draw_skill_origin_art(x, y, scale, skill_id, direction, (progress - trigger) / interval,
+                              pose=pose, attack_frame=attack_frame)
         return
+    if skill_id == "ash-judgment":
+        return  # The source pass paints the discharge on the barrel.
     field = look.motion not in ("sweep", "shot", "bash")
     if behind != (field or direction == "up"):
         return
-    ox, oy, _ = _cast_socket(skill_id, direction, pose)
+    ox, oy, _ = _cast_socket(skill_id, direction, pose, attack_frame)
     if progress < trigger:
         charge = max(0.0, 1 - (trigger - progress) / .12)
         if charge:

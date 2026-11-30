@@ -3,19 +3,33 @@
 from math import atan2, ceil, cos, dist, floor, pi, sin, tau
 
 import pico2d
+import medic_art
+import painted_effects
+import sniper_art
+import specialist_art
 
-from character_skills import character_skill
-from skill_motion import THUNDER_IMPACT_SECONDS, sample_skill_pose
+from caster_spell_art import DREAM_GOLD, DREAM_SOCKETS, ECHO_LIGHT, ECHO_SOCKETS
+from character_skills import CASTER_RELEASE, character_skill
+from expedition_spell_art import (
+    COLORS as SPELL_COLORS, PROFILE_SKILL, SOCKETS, draw_spell_contact, draw_spell_focus,
+)
+from skill_motion import THUNDER_IMPACT_SECONDS, sample_skill_pose, skill_cast_duration
 from skill_vfx import draw_skill_aura_art, draw_skill_contact_art, draw_skill_projectile_art
 
 
 PROJECTILE_COLORS = {
+    **{profile: palette[3] for profile, palette in sniper_art.PALETTES.items()},
+    "44-reed-flame": medic_art.COLORS["life-ember"][3],
+    **{profile: specialist_art.MATERIALS[skill][1] for profile, skill in specialist_art.PROFILE_SKILL.items()},
     "2-archer": (247, 213, 135),
     "3-crossbowman": (165, 211, 255),
     "4-cleric": (105, 237, 204),
     "5-herbalist": (180, 235, 116),
     "6-frost-mage": (117, 212, 255),
     "10-arcane-mage": (197, 148, 255),
+    "24-ripple-mage": ECHO_LIGHT,
+    "25-dream-mage": DREAM_GOLD,
+    **{profile: SPELL_COLORS[skill][3] for profile, skill in PROFILE_SKILL.items()},
 }
 DEFENDER_COLORS = {
     "11-field-medic": (142, 216, 172),
@@ -28,7 +42,7 @@ DEFENDER_COLORS = {
 }
 GUARD_SKILL_COLORS = {
     "sun-wheel": (255, 183, 91),
-    "chain-surge": (103, 220, 211),
+    "sword-rain": (246, 195, 103),
     "ash-judgment": (183, 156, 244),
     "flame-twilight": (255, 126, 75),
     "white-storm": (245, 111, 154),
@@ -42,7 +56,7 @@ MELEE_COLORS = {
     "7-shadow-thief": (191, 149, 255),
     "9-whitehair": (239, 105, 129),
     "18-sun-hammer": GUARD_SKILL_COLORS["sun-wheel"],
-    "19-chainbreaker": GUARD_SKILL_COLORS["chain-surge"],
+    "19-chainbreaker": (195, 216, 231),
     "20-ash-reaper": GUARD_SKILL_COLORS["ash-judgment"],
     "21-flameblade": GUARD_SKILL_COLORS["flame-twilight"],
     "22-dawnblade": GUARD_SKILL_COLORS["dawn-cleave"],
@@ -59,13 +73,13 @@ PROJECTILE_RELEASE_POINTS = {
     "5-herbalist": ((22, 42), (-22, 42), (26, 57)),
     "6-frost-mage": ((29, 73), (-29, 76), (34, 60)),
     "10-arcane-mage": ((36, 46), (27, 39), (41, 43)),
+    "24-ripple-mage": ECHO_SOCKETS[2],
+    "25-dream-mage": DREAM_SOCKETS[2],
+    **{profile: SOCKETS[skill] for profile, skill in PROFILE_SKILL.items()},
 }
 PROJECTILE_RELEASE_SECONDS = .09
 # Gold edge on the releasing saber, measured from the foot pivot in screen pixels.
 DAWN_EDGE_ORIGINS = {"down": (22, 33), "up": (-26, 33), "left": (-46, 40), "right": (46, 40)}
-# Lead and returning claw tips, measured from the sprite's boot pivot, screen Y up.
-CLAW_ORIGINS = {"down": ((30, 42), (-31, 42)), "up": ((35, 46), (-33, 42)),
-                "right": ((32, 45), (28, 31)), "left": ((-32, 45), (-28, 31))}
 OUTLINE = (26, 33, 44)
 HIGHLIGHT = (255, 250, 230)
 DAWN_GOLD = GUARD_SKILL_COLORS["dawn-cleave"]
@@ -203,10 +217,18 @@ def _projectile_wake(draw, profile, progress, color, strong):
 
 def projectile_release_offset(profile, direction, *, skill_id=None):
     """Return the launch point on the visible bow, weapon tip or throwing hand."""
-    down, up, right = PROJECTILE_RELEASE_POINTS[profile]
+    if profile in sniper_art.PALETTES:
+        down, up, right = sniper_art.sockets(profile)[2]
+    elif profile in medic_art.PROFILE_SKILL:
+        down, up, right = medic_art.sockets(profile)[2]
+    elif profile in specialist_art.PROFILE_SKILL:
+        down, up, right = specialist_art.sockets(profile)[2]
+    else:
+        down, up, right = PROJECTILE_RELEASE_POINTS[profile]
     x, y = {"down": down, "up": up, "right": right, "left": (-right[0], right[1])}[direction]
     if skill_id is not None:
-        pose = sample_skill_pose(skill_id, 0, direction=direction)
+        phase = CASTER_RELEASE / skill_cast_duration(skill_id) if skill_id == "beacon-swarm" else 0
+        pose = sample_skill_pose(skill_id, phase, direction=direction)
         if pose is not None:
             c, s = cos(pose.angle), sin(pose.angle)
             return x * c - y * s + pose.offset_x, x * s + y * c + pose.offset_y
@@ -238,8 +260,14 @@ def _draw_projectile(renderer, shot, now, position_on_map, monster_position, *, 
     travelled = dist(shot.source_pos, shot.pos)
     remaining = dist(shot.pos, shot.target.pos)
     progress = travelled / (travelled + remaining) if travelled + remaining else 0.0
-    skill = character_skill(shot.profile, 2) if shot.kind == "skill" else None
-    hand_x, hand_y = projectile_release_offset(shot.profile, shot.direction, skill_id=skill.id if skill else None)
+    skill = character_skill(shot.profile, 2) if shot.skill_slot == 2 else None
+    remote = (shot.profile == "47-pozemka" and shot.source is not None
+              and tuple(shot.source_pos) != tuple(shot.source.pos))
+    if remote:
+        # The miniature crossbow sits lower than its owner's weapon.
+        hand_x, hand_y = (11 if target_x >= source_x else -11), 17
+    else:
+        hand_x, hand_y = projectile_release_offset(shot.profile, shot.direction, skill_id=skill.id if skill else None)
     launch_x, launch_y = source_x + hand_x * source_scale, source_y + hand_y * source_scale
     x += (launch_x - ground_x) * (1 - progress) + (target_x - target_ground_x) * progress
     y += (launch_y - ground_y) * (1 - progress) + (target_y - target_ground_y + 36 * target_scale) * progress
@@ -247,6 +275,20 @@ def _draw_projectile(renderer, shot, now, position_on_map, monster_position, *, 
     aim_y = target_y + 36 * target_scale - y
     angle = atan2(aim_y, aim_x) if aim_x or aim_y else atan2(shot.heading[1], shot.heading[0])
     size = max(0.6, scale)
+    if shot.profile in painted_effects.PROFILES:
+        if release:
+            age = (now-shot.launched_at if shot.launched_at is not None else
+                   travelled/max(.01, shot.speed))
+            painted_effects.draw_source(shot.profile, launch_x, launch_y, source_scale,
+                                        age/PROJECTILE_RELEASE_SECONDS, angle=angle)
+        if shot.profile in sniper_art.PALETTES:
+            sniper_art.projectile(shot.profile, x, y, size, angle, heavy=shot.skill_slot == 2)
+        elif shot.profile == "36-dorothy":
+            # The mine itself flies only on placement. Normal shots carry a resonance pulse.
+            painted_effects.draw_cel(shot.profile, 0, x, y, 29*size, angle=angle)
+        else:
+            painted_effects.draw_flight(shot.profile, x, y, size, angle, awakened=shot.skill_slot == 2)
+        return
     color = PROJECTILE_COLORS[shot.profile]
     if shot.kind == "skill" and shot.profile == "3-crossbowman":
         color = (255, 189, 105)
@@ -508,45 +550,6 @@ def _rune_sword_contact(draw, progress, color, alpha):
         _diamond(draw, 6 + 12 * progress, y * (1 + .6 * progress), 5, 2.8, color, round(alpha * .77))
 
 
-def _claw_rake(draw, progress, reach, across, color, alpha):
-    """Three hooked, tapering ribbons separated by a gap even at battle size."""
-    start = max(0, (progress - .30) * 1.4)
-    end = min(1, .27 + 2.8 * progress)
-    for talon in (-1, 0, 1):
-        length = reach * (1 - .12 * abs(talon))
-        edges = []
-        for index in range(6):
-            t = start + (end - start) * index / 5
-            x = t * length
-            y = across * t ** 2 + talon * (3 + 2 * t)
-            width = .55 + 1.3 * sin(pi * t)
-            edges.append(((x, y - width), (x, y + width), (x, y + width * .38)))
-        for a, b in zip(edges, edges[1:]):
-            draw((a[0], b[0], b[2], a[2]), color, alpha)
-            draw((a[2], b[2], b[1], a[1]), HIGHLIGHT, alpha)
-
-
-def _draw_claw_sweep(renderer, effect, progress, position_on_map):
-    x, y, scale = position_on_map(effect.pos, elevated=True)
-    gx, gy, _ = position_on_map(effect.pos)
-    dx, dy = DIRECTION_VECTORS[effect.direction]
-    fx, fy, _ = position_on_map((effect.pos[0] + dx, effect.pos[1] + dy))
-    angle = atan2(fy - gy, fx - gx)
-    boosted = effect.kind == "surge-rake"
-    reach = 41 if boosted else 29
-    color = GUARD_SKILL_COLORS["chain-surge"]
-    origins = CLAW_ORIGINS[effect.direction]
-    # Each wrist cuts inward across the facing axis, including mirrored side views.
-    separation = (origins[0][0] - origins[1][0]) * sin(angle) + (origins[1][1] - origins[0][1]) * cos(angle)
-    cross = separation * (.94 if boosted else .76)
-    # The lead hand releases on F7, then the off hand crosses it on F9.
-    for hand, (ox, oy) in enumerate(origins):
-        t = (progress - .41 * hand) / .59
-        if 0 <= t < 1:
-            draw = _shape_drawer(renderer, x + ox * scale, y + oy * scale, scale, angle)
-            _claw_rake(draw, t, reach, -cross if hand else cross, color, round(244 * (1 - t ** 2)))
-
-
 def _draw_impact(renderer, effect, progress, position_on_map, monster_position, *, strong):
     profile = effect.profile
     color = MELEE_COLORS.get(profile, PROJECTILE_COLORS.get(profile, HIGHLIGHT))
@@ -617,10 +620,15 @@ def _draw_impact(renderer, effect, progress, position_on_map, monster_position, 
     elif profile == "18-sun-hammer":
         _ember_club_contact(chest, progress, color, alpha)
         _ring(ground, 30, 10, 2.8, color, round(alpha * .65))
+    elif profile == "20-ash-reaper":
+        _particles(chest, ((-8, -3, 3, 2), (-2, 6, 4, 2), (4, -5, 3, 2), (9, 3, 5, 2)),
+                   progress, (255, 201, 141), alpha, rise=5)
     elif profile == "19-chainbreaker":
-        for offset in (-5, 0, 5):
-            chest(((-8, offset + 3), (-2, offset), (6, offset - 2),
-                   (1, offset + 1)), color, alpha)
+        extension = 8 + 14 * progress
+        for sign in (-1, 1):
+            chest(((-extension, -sign * 8), (-3, -sign * 3), (extension, sign * 9),
+                   (2, sign * 4)), color, alpha)
+        _stroke(chest, ((-6, 3), (1, 0), (10, -4)), 1.7, HIGHLIGHT, alpha)
     elif profile == "22-dawnblade":
         # A short nick at the contact point leaves the sword's own silhouette legible.
         _stroke(chest, ((-10, 8), (0, 1), (10, -6)), 2.4, color, alpha)
@@ -686,6 +694,8 @@ def _draw_skill_status(renderer, effect, kind, progress, position_on_map):
     profile = effect.profile
     color = MELEE_COLORS.get(profile, PROJECTILE_COLORS.get(profile, HIGHLIGHT))
     x, y, scale = position_on_map(effect.pos, elevated=kind in ("heal", "buff"))
+    if (profile in PROFILE_SKILL or profile in specialist_art.PROFILE_SKILL) and kind == "buff":
+        return  # The registered hand opens its focus, then its own orbit takes over.
     size = max(.6, scale)
     alpha = round(255 * min(1, (1 - progress) * 1.65))
     ground = _shape_drawer(renderer, x, y + 5 * scale, size * (1 + .33 * progress))
@@ -797,6 +807,8 @@ def _draw_first_skill_auras(draw, ground, body, kinds, profile, phase, breath):
         colors["power"] = (255, 140, 163)
     elif "power" in colors and profile == "10-arcane-mage":
         colors["power"] = PROJECTILE_COLORS[profile]
+    elif profile in ("24-ripple-mage", "25-dream-mage"):
+        colors = dict.fromkeys(colors, PROJECTILE_COLORS[profile])
     primary = kinds[0]
     band = 3.8 if primary == "guard" else 3.0
     color = colors[primary]
@@ -838,7 +850,18 @@ def _draw_active_auras(renderer, aura, now, position_on_map):
     x, y, scale = position_on_map(aura.pos, elevated=True)
     size = max(.6, scale)
     enhanced = tuple(kind for kind in FIRST_SKILL_COLORS if kind in aura.first_skill_kinds and kind in aura.kinds)
-    if enhanced:
+    if enhanced and aura.profile in sniper_art.PALETTES:
+        sniper_art.stamp(aura.profile, x+18*size, y+(38+2*sin(now*3))*size, .78*size, .55,
+                         .62+.16*sin(now*3))
+    elif enhanced and aura.profile in medic_art.PROFILE_SKILL:
+        medic_art.stamp(medic_art.PROFILE_SKILL[aura.profile], x+17*size, y+(32+3*sin(now*3))*size,
+                        size*.77, -.18, .66)
+    elif enhanced and aura.profile in specialist_art.PROFILE_SKILL:
+        specialist_art.stamp(specialist_art.PROFILE_SKILL[aura.profile], x+18*size,
+                             y+(32+3*sin(now*4))*size, .65*size, .4, .63)
+    elif enhanced and aura.profile in PROFILE_SKILL:
+        draw_spell_focus(PROFILE_SKILL[aura.profile], x, y, size, now)
+    elif enhanced:
         phase = now + .13 * (aura.pos[0] - aura.pos[1])
         breath = (1 + sin(phase * tau * .7)) / 2
         draw = _shape_drawer(renderer, x, y, size)
@@ -889,7 +912,8 @@ def draw_attack_effects(projectiles, effects, now, *, position_on_map, monster_p
         cast_away = projectile.direction == "up"
         if cast_away == behind_units:
             cast = (projectile.profile, projectile.source_pos, projectile.launched_at)
-            release = projectile.kind == "skill" and cast not in releases
+            has_flash = projectile.kind == "skill" or projectile.profile in painted_effects.PROFILES
+            release = has_flash and cast not in releases
             if release:
                 releases.add(cast)
             _draw_projectile(renderer, projectile, now, position_on_map, monster_position, release=release)
@@ -897,25 +921,98 @@ def draw_attack_effects(projectiles, effects, now, *, position_on_map, monster_p
         progress = (now - effect.started_at) / effect.duration
         if 0 <= progress < 1:
             kind = effect.kind
-            if behind_units != (kind == "claw-rake" and effect.direction == "up"):
+            if behind_units:
                 continue
             if effect.armor_hits_left is not None:
                 impact = (now - effect.started_at - effect.visual_delay) / ARMOR_IMPACT_SECONDS
                 if 0 <= impact < 1:
                     _draw_hit_armor(renderer, effect, impact, position_on_map, monster_position)
-                continue
-            if kind in ("dawn-sweep", "surge-rake"):
+                if effect.profile not in painted_effects.PROFILES:
+                    continue
+            if kind in ("dawn-sweep", "sword-rain-wave"):
                 continue  # The painted trail is projected onto the resolved cells.
+            if effect.profile in sniper_art.PALETTES:
+                sniper_art.impact(effect, now-effect.started_at-effect.visual_delay, position_on_map, monster_position)
+                continue
+            if effect.profile in medic_art.PROFILE_SKILL:
+                if (kind == "cast" and effect.skill_slot == 2
+                        and medic_art.PROFILE_SKILL[effect.profile] in ("creed-field", "sanctuary-lantern")):
+                    x, y, size = position_on_map(effect.pos, elevated=True)
+                    painted_effects.draw_contact(effect.profile, x, y+32*size, size, progress, awakened=True)
+                    continue
+                if kind in ("cast", "buff"):
+                    continue
+                if effect.target is not None:
+                    x, y, size = monster_position(effect.target)
+                else:
+                    x, y, size = position_on_map(effect.pos, elevated=effect.on_player)
+                impact = (now-effect.started_at-effect.visual_delay)/max(.01,effect.duration-effect.visual_delay)
+                if kind == "life-burst":
+                    # The full dragon is painted at the death site. Only embers reach bystanders.
+                    if 0 <= impact < 1:
+                        painted_effects.draw_cel(effect.profile, 5, x, y+(26+6*impact)*size,
+                                                32*size, opacity=1-impact)
+                    continue
+                if kind in ("life-flame", "life-burn"):
+                    size_multiplier = .72 if kind == "life-flame" else .48
+                    painted_effects.draw_contact(effect.profile, x, y+29*size, size*size_multiplier, impact,
+                                                 awakened=kind == "life-flame")
+                    continue
+                medic_art.contact(medic_art.PROFILE_SKILL[effect.profile], x, y, size, impact,
+                                  small=effect.skill_slot != 2, cleansed=kind=="medic-cleanse",
+                                  restorative=effect.on_player)
+                continue
+            if effect.profile in painted_effects.PROFILES:
+                if kind in ("cast", "buff", "echo-pulse", "dream-mark", "dream-burst",
+                            "shadow-mark", "tidal-anchor", "device-placement"):
+                    continue
+                if kind == "elegy-dispel":
+                    x, y, size = position_on_map(effect.pos)
+                    draw_spell_contact(PROFILE_SKILL[effect.profile], x, y, size, progress, dispel=True)
+                    continue
+                if effect.target is not None and (effect.target.airborne or effect.target.hp > 0):
+                    x, y, size = monster_position(effect.target)
+                else:
+                    x, y, size = position_on_map(effect.pos, elevated=effect.on_player)
+                age = now - effect.started_at - effect.visual_delay
+                duration = min(.38, max(.01, effect.duration - effect.visual_delay))
+                # Reserve the full silhouette for the shared field. Each victim gets a compact hit.
+                hit_scale = size*.53 if kind in ("tidal-vortex", "resonance-hit", "dream-hit") else size
+                painted_effects.draw_contact(effect.profile, x, y+29*size, hit_scale, age/duration,
+                                             awakened=effect.skill_slot == 2,
+                                             flip="h" if effect.direction == "left" else "")
+                continue
             if effect.skill_slot == 2 or kind in DEFENDER_EFFECTS or kind in GUARD_SKILL_COLORS or kind == "skill":
                 _draw_second_skill_contact(effect, progress, position_on_map, monster_position)
-            elif kind == "claw-rake":
-                _draw_claw_sweep(renderer, effect, progress, position_on_map)
             elif kind == "cast":
                 _draw_cast(renderer, effect, progress, position_on_map)
             elif kind in ("heal", "buff", "slow", "stun"):
                 _draw_skill_status(renderer, effect, kind, progress, position_on_map)
             else:
                 _draw_impact(renderer, effect, progress, position_on_map, monster_position, strong=False)
+
+
+def draw_hostile_projectiles(projectiles, *, position_on_map, monster_position):
+    """Place hostile darts on their live paths, including the height of flying enemies."""
+    if not projectiles:
+        return
+    renderer = pico2d.open_canvas.__globals__["renderer"]
+    pico2d.SDL_SetRenderDrawBlendMode(renderer, pico2d.SDL_BLENDMODE_BLEND)
+    for shot in projectiles:
+        x, y, scale = position_on_map(shot.pos)
+        _, ground_y, _ = position_on_map(shot.source.pos)
+        _, monster_y, _ = monster_position(shot.source)
+        tx, ty, target_scale = position_on_map(shot.target.pos, elevated=True)
+        _, target_ground_y, _ = position_on_map(shot.target.pos)
+        travelled = dist(shot.pos, shot.source_pos)
+        left = dist(shot.pos, shot.target.pos)
+        t = travelled / (travelled + left) if travelled + left else 1
+        y += (monster_y - ground_y + 35*scale)*(1-t) + (ty - target_ground_y + 33*target_scale)*t
+        angle = atan2(ty + 33*target_scale - y, tx-x)
+        dart = _shape_drawer(renderer, x, y, scale, angle)
+        dart(((-16, 1), (-6, -2), (-1, -4), (8, 0), (0, 4), (-6, 2)), (64, 42, 46))
+        dart(((-12, 0), (-3, -1), (-1, -3), (6, 0), (-1, 3), (-4, 1)), (249, 142, 81))
+        dart(((-3, 0), (0, -1), (5, 0), (0, 1)), (255, 228, 161))
 
 
 def _draw_hit_armor(renderer, effect, progress, position_on_map, monster_position):
@@ -968,7 +1065,7 @@ def _draw_hit_armor(renderer, effect, progress, position_on_map, monster_positio
 
 def _draw_second_skill_contact(effect, progress, position_on_map, monster_position):
     kind = effect.kind
-    if kind in ("cast", "buff", "stone-shell", "rune-ward") or (
+    if kind in ("cast", "buff", "stone-shell", "rune-ward", "echo-pulse", "dream-mark", "device-placement") or (
             effect.on_player and kind in ("ember-burst", "flame-twilight")):
         return  # Their painted cast or ongoing aura is attached to the unit.
     skill = character_skill(effect.profile, 2)

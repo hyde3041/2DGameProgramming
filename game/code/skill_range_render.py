@@ -3,10 +3,29 @@
 from math import ceil, cos, hypot, sin, tau
 
 import pico2d
+from medic_art import COLORS as MEDIC_COLORS
+from specialist_art import MATERIALS
+from sniper_art import PALETTES as SNIPER_PALETTES, SIGNATURES as SNIPER_SIGNATURES
+from caster_spell_art import ECHO_BODY, ECHO_LIGHT
+from expedition_spell_art import COLORS as SPELL_COLORS
 
 
 DAMAGE_COLORS = ((236, 140, 76), (255, 206, 131))
 SUPPORT_COLORS = ((77, 169, 168), (158, 229, 215))
+_STYLE_COLORS = {
+    **{skill: (SNIPER_PALETTES[profile][2], SNIPER_PALETTES[profile][3])
+       for profile, skill in SNIPER_SIGNATURES.items()},
+    "nail-burst": (SNIPER_PALETTES["45-pinecone"][2], SNIPER_PALETTES["45-pinecone"][3]),
+    **{skill: (colors[2], colors[3]) for skill, colors in MEDIC_COLORS.items()},
+    **{skill: (ink, light) for skill, (ink, light, _) in MATERIALS.items()},
+    "shadow-spread": MATERIALS["shadow-corrosion"][:2],
+    "support": SUPPORT_COLORS,
+    "sword-rain": ((193, 131, 55), (255, 215, 132)),
+    "echo-wave": (ECHO_BODY, ECHO_LIGHT),
+    "dream-seed": ((142, 85, 152), (253, 207, 160)),
+    "elegy-ward": ((97, 66, 91), (205, 157, 164)),
+    **{skill: (colors[2], colors[3]) for skill, colors in SPELL_COLORS.items()},
+}
 RADIUS_SEGMENTS = 96
 
 
@@ -50,6 +69,9 @@ def _edge_strip(a, b, center, width):
 def draw_skill_cells(cells, *, tile_polygon, progress=None, added=None, style="damage"):
     """Outline actual tiles, with a slightly stronger fill on newly covered tiles."""
     opacity = _opacity(progress)
+    if style == "elegy-ward" and progress is not None:
+        # The slow remains active between the five ink strikes, all the way to the purge.
+        opacity = .60 * min(1.0, max(0.0, (1 - progress) / .035))
     if not opacity:
         return
     polygons = {}
@@ -70,7 +92,7 @@ def draw_skill_cells(cells, *, tile_polygon, progress=None, added=None, style="d
             boundary.setdefault(key, []).append((a, b, center))
 
     renderer = _renderer()
-    fill, edge = SUPPORT_COLORS if style == "support" else DAMAGE_COLORS
+    fill, edge = _STYLE_COLORS.get(style, DAMAGE_COLORS)
     added_cells = set(added or ())
     base_alpha = 26 if progress is None else 48
     _paint(renderer, (polygon for cell, polygon in polygons.items() if cell not in added_cells),
@@ -123,7 +145,7 @@ def draw_skill_radius(center, radius, *, screen_position, progress=None, style="
         inner_left, inner_right = inner.get(y, (right, right))
         border.extend(((y, left, min(right, inner_left)), (y, max(left, inner_right), right)))
     renderer = _renderer()
-    fill, edge = SUPPORT_COLORS if style == "support" else DAMAGE_COLORS
+    fill, edge = _STYLE_COLORS.get(style, DAMAGE_COLORS)
     _paint_spans(renderer, ((y, left, right) for y, (left, right) in outer.items()), fill,
                  round((23 if progress is None else 52) * opacity))
     _paint_spans(renderer, border, edge, round((145 if progress is None else 211) * opacity))
