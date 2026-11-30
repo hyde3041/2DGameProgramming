@@ -33,7 +33,9 @@ class SynergyTests(unittest.TestCase):
         self.assertEqual((PASSIVE_THRESHOLD, SKILL_THRESHOLD), (3, 5))
         self.assertEqual(tuple(SYNERGIES), ("attack", "ranged", "support", "tactics"))
         counts = synergy_counts(champion(profile) for profile in DEPLOYMENT_COSTS)
-        self.assertEqual(counts, dict(attack=12, ranged=6, support=5, tactics=5))
+        self.assertEqual(counts, dict(attack=16, ranged=31, support=16, tactics=14))
+        new_run = synergy_counts(champion(profile) for profile in DEPLOYMENT_COSTS if profile != "6-frost-mage")
+        self.assertTrue(all(count >= SKILL_THRESHOLD for count in new_run.values()))
 
     def test_counts_exclude_undeployed_defeated_and_duplicate_profiles(self):
         roster = [

@@ -2,12 +2,13 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "game/code"))
 
 from character import Player
-from character_skills import CHARACTER_SKILLS, character_skill
+from character_skills import CHARACTER_SKILLS, SWORD_RAIN_INTERVAL, SWORD_RAIN_SECONDS, SWORD_RAIN_WINDUP, character_skill
 from monster import Monster
 from player_combat import PlayerCombat
 from skill_motion import skill_cast_duration, skill_motion_style
@@ -32,28 +33,59 @@ class CharacterSkillsTests(unittest.TestCase):
     def cast(self, caster, slot, enemies=(), *, allies=(), now=0):
         return self.combat.use_character_skill(caster, slot, [caster, *allies], enemies, now)
 
-    def test_claw_sweeps_once_from_the_wielder_per_hit_even_with_two_targets(self):
-        for boosted in (False, True):
-            with self.subTest(boosted=boosted):
-                combat = PlayerCombat()
-                claw = player("19-chainbreaker", attackSpeed=1, direction="left")
-                targets = [enemy(-1, 0), enemy(-1, 1)]
-                targets[0].assign_route((-2, 0), (1, 0), [(-2, 0), (-1, 0), (0, 0), (1, 0)], 0)
-                targets[0].pos = [-1, 0]
-                targets[0].routeIndex = 2
-                if boosted:
-                    self.assertTrue(combat.use_character_skill(claw, 2, [claw], targets, 0))
-                combat.update([claw], targets, 0)
-                strike = 7 / 16
-                combat.update([claw], targets, strike - .001)
-                self.assertEqual([t.hp for t in targets], [100, 100])
-                combat.update([claw], targets, strike)
-                combat.update([claw], targets, strike + 2 / 16)
-                trail, = [effect for effect in combat.effects if effect.kind in ("claw-rake", "surge-rake")]
-                self.assertEqual((trail.kind, trail.started_at, trail.direction, trail.pos),
-                                 ("surge-rake" if boosted else "claw-rake", strike, "left", (0, 0)))
-                self.assertEqual([t.hp for t in targets], [70, 70] if boosted else [80, 80])
-                self.assertAlmostEqual(targets[0].pos[0], -.25 if boosted else -1)
+    def test_sword_rain_hits_ground_and_air_on_two_timed_waves(self):
+        texas = player("19-chainbreaker")
+        front, rear, diagonal, outside = enemy(0, -2), enemy(0, 2, airborne=True), enemy(1, 1), enemy(2, 1)
+        targets = [front, rear, diagonal, outside]
+        self.assertTrue(self.cast(texas, 2, targets))
+        area, = self.combat.impact_areas
+        self.assertEqual(len(area.cells), 13)
+        self.assertTrue({(0, -2), (0, 2), (1, 1)} <= area.cells)
+        self.assertNotIn((2, 1), area.cells)
+        self.combat.update([texas], targets, SWORD_RAIN_WINDUP - .001)
+        self.assertEqual([t.hp for t in targets], [100] * 4)
+        self.combat.update([texas], targets, SWORD_RAIN_WINDUP)
+        self.assertEqual([t.hp for t in targets], [79, 79, 79, 100])
+        self.assertTrue(rear.is_stunned(.3))
+        self.assertFalse(outside.is_stunned(.3))
+        outside.pos = [0, 1]
+        second = SWORD_RAIN_WINDUP + SWORD_RAIN_INTERVAL
+        self.combat.update([texas], targets, second)
+        self.assertEqual([t.hp for t in targets], [58, 58, 58, 79])
+        self.assertTrue(outside.is_stunned(second + 1.99))
+        self.assertFalse(outside.is_stunned(second + 2.01))
+        self.assertEqual([e.started_at for e in self.combat.effects if e.kind == "sword-rain-wave"],
+                         [SWORD_RAIN_WINDUP, second])
+
+    def test_sword_rain_refunds_cost_once_even_on_an_empty_field(self):
+        from user import User
+        user = User()
+        user.cost = 94
+        combat = PlayerCombat(gain_deployment_cost=user.gain_deployment_cost)
+        texas = player("19-chainbreaker")
+        self.assertTrue(combat.use_character_skill(texas, 2, [texas], [], 0))
+        self.assertEqual((user.cost, texas.mp), (99, 72))
+        user.cost = 0
+        self.assertFalse(combat.use_character_skill(texas, 2, [texas], [], .1))
+        self.assertEqual((user.cost, texas.mp), (0, 72))
+        combat.update([texas], [], 1)
+        self.assertTrue(combat.use_character_skill(texas, 2, [texas], [], 2))
+        self.assertEqual(user.cost, 9)
+
+    def test_sword_rain_lands_on_its_tile_in_both_halves_of_the_screen(self):
+        import skill_vfx
+        cells = [(0, 0), (0, 1)]
+        def tile_polygon(cell):
+            top = 100 + cell[1] * 300
+            return ((20, top), (60, top), (60, top + 30), (20, top + 30))
+
+        with patch.object(skill_vfx.pico2d, "get_canvas_height", return_value=600), \
+                patch.object(skill_vfx, "draw_pixel_stamp") as stamp:
+            skill_vfx._draw_sword_rain(cells, SWORD_RAIN_WINDUP / SWORD_RAIN_SECONDS, tile_polygon)
+        self.assertEqual(stamp.call_count, 2)
+        for call, target_y in zip(stamp.call_args_list, (115, 415)):
+            _, _, _, _, y, size, _, _ = call.args
+            self.assertAlmostEqual(599 - (y - 8 * size), target_y)
 
     def test_dawn_cleave_sweeps_once_per_strike_and_marks_each_enemy(self):
         sword = player("22-dawnblade", attackSpeed=1, direction="right")
@@ -92,8 +124,8 @@ class CharacterSkillsTests(unittest.TestCase):
     def test_all_authored_skill_slots_match_the_runtime_specs(self):
         metadata = json.loads((ROOT / "metadata/character/skills.json").read_text(encoding="utf-8"))
         definitions = {entry["id"]: entry["skills"] for entry in metadata["characters"]}
-        self.assertEqual(sum(map(len, CHARACTER_SKILLS.values())), 45)
-        self.assertEqual(metadata["skill_count"], 45)
+        self.assertEqual(sum(map(len, CHARACTER_SKILLS.values())), 101)
+        self.assertEqual(metadata["skill_count"], sum(map(len, CHARACTER_SKILLS.values())))
         self.assertEqual(set(definitions), {profile.split("-", 1)[1] for profile in CHARACTER_SKILLS})
         for profile, specs in CHARACTER_SKILLS.items():
             entries = definitions[profile.split("-", 1)[1]]

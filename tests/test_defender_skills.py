@@ -85,11 +85,12 @@ class DefenderSkillTests(unittest.TestCase):
         self.combat.update([bastion], [target], 8.25)
         self.assertEqual((bastion.hp, bastion.maxHp, bastion.canStop), (95, 145, 2))
         self.assertEqual(self.combat.skill_auras([bastion], 8.25), [])
-        self.combat.update([bastion], [target], 8.25 + 7 / 16)
-        self.assertEqual((bastion.state, target.hp), ("attack", 92))
+        self.combat.update([bastion], [target], 8.25 + bastion.attack_hit_phase / bastion.attackSpeed)
+        self.assertEqual((bastion.state, target.hp), ("attack", 100 - bastion.damage))
 
     def test_bastion_temporary_extra_blocks_and_retreat_cleanup(self):
         bastion = player("12-bastion")
+        base_hp = bastion.maxHp
         user = User()
         user.character = [bastion]
         user.begin_battle(3, 0)
@@ -104,7 +105,7 @@ class DefenderSkillTests(unittest.TestCase):
         self.assertTrue(user.withdraw_character(bastion, 0.1))
         update_monsters(monsters, [bastion], 0.1)
         self.assertTrue(all(monster.blockedBy is None for monster in monsters))
-        self.assertEqual((bastion.hp, bastion.maxHp, bastion.canStop), (145, 145, 2))
+        self.assertEqual((bastion.hp, bastion.maxHp, bastion.canStop), (base_hp, base_hp, 2))
 
     def test_ember_burst_pays_health_only_for_living_nearby_targets(self):
         ember = player("13-ember-bulwark", hp=21)
@@ -171,6 +172,7 @@ class DefenderSkillTests(unittest.TestCase):
 
     def test_reprisal_counts_connected_strikes_and_only_hits_fourth_attacker_once(self):
         guard = player("16-reprisal-guard", attackSpeed=0)
+        starting_hp = guard.hp
         first, fourth = enemy(damage=1), enemy(damage=1)
         self.assertTrue(self.cast(guard, slot=1))
         self.assertTrue(self.cast(guard))
@@ -182,7 +184,7 @@ class DefenderSkillTests(unittest.TestCase):
         strike(fourth, guard, 4)
         self.combat.update([guard], [first, fourth], 4)
         self.combat.update([guard], [first, fourth], 4)
-        self.assertEqual((first.hp, fourth.hp, guard.hp), (100, 25, 168))
+        self.assertEqual((first.hp, fourth.hp, guard.hp), (100, 25, starting_hp))
         self.assertTrue(all("thunder-reprisal" not in aura.kinds for aura in self.combat.skill_auras([guard], 4)))
 
     def test_rune_ward_aura_follows_source_and_mitigates_real_incoming_hits_only_inside(self):

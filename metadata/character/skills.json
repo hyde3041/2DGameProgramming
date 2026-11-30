@@ -4,12 +4,12 @@
   "source_plan": "docs/기획서.md",
   "activation": "manual",
   "skills_per_character": 2,
-  "skill_count": 45,
+  "skill_count": 101,
   "note": "전투에서 스킬 아이콘을 눌러 MP를 소모한다. 벽력 연환은 다섯 번째 발동 뒤 MP가 차면 자동으로 발동한다. 실제 효과와 수치는 game/code/character_skills.py에 정의한다.",
   "characters": [
     {
       "id": "swordsman",
-      "name": "검사",
+      "name": "로웬",
       "class": "가드",
       "skills": [
         {
@@ -59,7 +59,7 @@
     },
     {
       "id": "guardian",
-      "name": "수호기사",
+      "name": "에델린",
       "class": "디펜더",
       "skills": [
         {
@@ -110,7 +110,7 @@
     },
     {
       "id": "archer",
-      "name": "궁수",
+      "name": "솔새",
       "class": "원거리",
       "skills": [
         {
@@ -161,7 +161,7 @@
     },
     {
       "id": "crossbowman",
-      "name": "석궁병",
+      "name": "브란트",
       "class": "원거리",
       "skills": [
         {
@@ -211,7 +211,7 @@
     },
     {
       "id": "cleric",
-      "name": "성직자",
+      "name": "루세아",
       "class": "힐러",
       "skills": [
         {
@@ -262,7 +262,7 @@
     },
     {
       "id": "herbalist",
-      "name": "약초사",
+      "name": "마르멜",
       "class": "힐러",
       "skills": [
         {
@@ -313,7 +313,7 @@
     },
     {
       "id": "frost-mage",
-      "name": "냉기술사",
+      "name": "설린",
       "class": "마법사",
       "skills": [
         {
@@ -363,7 +363,7 @@
     },
     {
       "id": "shadow-thief",
-      "name": "그림자 도적",
+      "name": "그믐",
       "class": "특수",
       "skills": [
         {
@@ -413,7 +413,7 @@
     },
     {
       "id": "whitehair",
-      "name": "백발 검사",
+      "name": "월백",
       "class": "가드",
       "skills": [
         {
@@ -438,7 +438,7 @@
     },
     {
       "id": "arcane-mage",
-      "name": "마력술사",
+      "name": "타린",
       "class": "마법사",
       "skills": [
         {
@@ -454,7 +454,7 @@
     },
     {
       "id": "field-medic",
-      "name": "야전 방패병",
+      "name": "헤스터",
       "class": "디펜더",
       "skills": [
         {
@@ -479,7 +479,7 @@
     },
     {
       "id": "bastion",
-      "name": "철벽 수문장",
+      "name": "오르둔",
       "class": "디펜더",
       "skills": [
         {
@@ -504,7 +504,7 @@
     },
     {
       "id": "ember-bulwark",
-      "name": "잿불 파수꾼",
+      "name": "부싯돌",
       "class": "디펜더",
       "skills": [
         {
@@ -529,7 +529,7 @@
     },
     {
       "id": "gravity-warden",
-      "name": "중력 수호자",
+      "name": "나디르",
       "class": "디펜더",
       "skills": [
         {
@@ -554,7 +554,7 @@
     },
     {
       "id": "stone-shell",
-      "name": "현무 방벽",
+      "name": "묵산",
       "class": "디펜더",
       "skills": [
         {
@@ -579,7 +579,7 @@
     },
     {
       "id": "reprisal-guard",
-      "name": "천둥 방패기사",
+      "name": "레브카",
       "class": "디펜더",
       "skills": [
         {
@@ -604,7 +604,7 @@
     },
     {
       "id": "rune-bastion",
-      "name": "결계 대장",
+      "name": "테셀",
       "class": "디펜더",
       "skills": [
         {
@@ -629,7 +629,7 @@
     },
     {
       "id": "sun-hammer",
-      "name": "해무리 망치병",
+      "name": "해울",
       "class": "가드",
       "skills": [
         {
@@ -654,12 +654,12 @@
     },
     {
       "id": "chainbreaker",
-      "name": "쇄도 전사",
+      "name": "베스카",
       "class": "가드",
       "skills": [
         {
           "id": "rush-readiness",
-          "name": "쇄도 준비",
+          "name": "쌍검 준비",
           "type": "강화",
           "effect": [
             "6초간 공격력 +30%"
@@ -667,19 +667,19 @@
           "icon_file": "asset/character/player/main/19-chainbreaker/skill/icon/rush-readiness.png"
         },
         {
-          "id": "chain-surge",
-          "name": "쇄도 절단",
-          "type": "강화",
+          "id": "sword-rain",
+          "name": "검의 비",
+          "type": "마법 · 제어",
           "effect": [
-            "8초간 사거리 증가·공격력 +50%·받는 피해 30% 감소. 저지되지 않은 피격 적을 0.75칸 끌어당김."
+            "배치 코스트 9 회복. 주변 2칸의 지상·공중 적에게 공격력 105%의 마법 피해를 두 번 주고 2초간 기절시킨다."
           ],
-          "icon_file": "asset/character/player/main/19-chainbreaker/skill/icon/chain-surge.png"
+          "icon_file": "asset/character/player/main/19-chainbreaker/skill/icon/sword-rain.png"
         }
       ]
     },
     {
       "id": "ash-reaper",
-      "name": "회색 집행자",
+      "name": "카르덴",
       "class": "가드",
       "skills": [
         {
@@ -704,7 +704,7 @@
     },
     {
       "id": "flameblade",
-      "name": "홍염 검사",
+      "name": "비연",
       "class": "가드",
       "skills": [
         {
@@ -729,7 +729,7 @@
     },
     {
       "id": "dawnblade",
-      "name": "새벽 검객",
+      "name": "오렐",
       "class": "가드",
       "skills": [
         {
@@ -754,7 +754,7 @@
     },
     {
       "id": "thunder-fist",
-      "name": "벽력 권사",
+      "name": "진무",
       "class": "가드",
       "skills": [
         {
@@ -776,8 +776,708 @@
           "icon_file": "asset/character/player/main/23-thunder-fist/skill/icon/thunder-forms.png"
         }
       ]
+    },
+    {
+      "id": "ripple-mage",
+      "name": "여운",
+      "class": "마법사",
+      "skills": [
+        {
+          "id": "resonant-focus",
+          "name": "공명 집중",
+          "type": "강화",
+          "effect": [
+            "6초간 자신의 공격 속도 +30%"
+          ],
+          "icon_file": "asset/character/player/main/24-ripple-mage/skill/icon/resonant-focus.png"
+        },
+        {
+          "id": "echo-wave",
+          "name": "잔향 파동",
+          "type": "피해",
+          "effect": [
+            "한 줄 넓어진 전방 범위에 3회 타격. 일반 적 감속, 지상 일반 적 후퇴. 보스는 피해만 받음."
+          ],
+          "icon_file": "asset/character/player/main/24-ripple-mage/skill/icon/echo-wave.png"
+        }
+      ]
+    },
+    {
+      "id": "dream-mage",
+      "name": "라비엔",
+      "class": "마법사",
+      "skills": [
+        {
+          "id": "lull-focus",
+          "name": "몽광 집중",
+          "type": "강화",
+          "effect": [
+            "6초간 자신의 공격력 +30%"
+          ],
+          "icon_file": "asset/character/player/main/25-dream-mage/skill/icon/lull-focus.png"
+        },
+        {
+          "id": "dream-seed",
+          "name": "꿈씨앗",
+          "type": "방해",
+          "effect": [
+            "일반 적 최대 2명을 2.4초간 재움. 깨어난 적 주변에 폭발하며 보스도 폭발 피해를 받음."
+          ],
+          "icon_file": "asset/character/player/main/25-dream-mage/skill/icon/dream-seed.png"
+        }
+      ]
+    },
+    {
+      "id": "oracle-mage",
+      "name": "자오",
+      "class": "마법사",
+      "skills": [
+        {
+          "id": "oracle-focus",
+          "name": "별자리 해독",
+          "type": "강화",
+          "effect": [
+            "6초간 공격력 +25%"
+          ],
+          "icon_file": "asset/character/player/main/26-oracle-mage/skill/icon/oracle-focus.png"
+        },
+        {
+          "id": "oracle-field",
+          "name": "성도 개방",
+          "type": "피해",
+          "effect": [
+            "전방 사거리가 한 줄 늘어나며, 범위 내 모든 적을 공격력 80%로 4회 동시 타격."
+          ],
+          "icon_file": "asset/character/player/main/26-oracle-mage/skill/icon/oracle-field.png"
+        }
+      ]
+    },
+    {
+      "id": "cinder-mage",
+      "name": "카민",
+      "class": "마법사",
+      "skills": [
+        {
+          "id": "cinder-focus",
+          "name": "노심 점화",
+          "type": "강화",
+          "effect": [
+            "6초간 공격력 +35%"
+          ],
+          "icon_file": "asset/character/player/main/27-cinder-mage/skill/icon/cinder-focus.png"
+        },
+        {
+          "id": "cinder-lane",
+          "name": "작열 회랑",
+          "type": "피해",
+          "effect": [
+            "전방 직선의 지상 적 전체에 공격력 80%로 6회 화상 피해."
+          ],
+          "icon_file": "asset/character/player/main/27-cinder-mage/skill/icon/cinder-lane.png"
+        }
+      ]
+    },
+    {
+      "id": "tempest-mage",
+      "name": "토렌",
+      "class": "마법사",
+      "skills": [
+        {
+          "id": "tempest-focus",
+          "name": "축전",
+          "type": "강화",
+          "effect": [
+            "6초간 공격 속도 +35%"
+          ],
+          "icon_file": "asset/character/player/main/28-tempest-mage/skill/icon/tempest-focus.png"
+        },
+        {
+          "id": "tempest-chain",
+          "name": "뇌운 연쇄",
+          "type": "피해",
+          "effect": [
+            "범위 내 체력이 가장 높은 적의 위치에 4회 낙뢰. 폭풍 안의 적을 시작으로 1.5칸 안의 다음 적까지 최대 3명을 연쇄 타격."
+          ],
+          "icon_file": "asset/character/player/main/28-tempest-mage/skill/icon/tempest-chain.png"
+        }
+      ]
+    },
+    {
+      "id": "beacon-mage",
+      "name": "채운",
+      "class": "마법사",
+      "skills": [
+        {
+          "id": "beacon-focus",
+          "name": "극광 조율",
+          "type": "강화",
+          "effect": [
+            "6초간 공격 속도 +40%"
+          ],
+          "icon_file": "asset/character/player/main/29-beacon-mage/skill/icon/beacon-focus.png"
+        },
+        {
+          "id": "beacon-swarm",
+          "name": "극광 편대",
+          "type": "피해",
+          "effect": [
+            "전장 전체에 드론을 6회 출격. 매번 출구에 가까운 적 최대 3명을 추적해 공격력 80% 피해."
+          ],
+          "icon_file": "asset/character/player/main/29-beacon-mage/skill/icon/beacon-swarm.png"
+        }
+      ]
+    },
+    {
+      "id": "elegy-mage",
+      "name": "저문",
+      "class": "마법사",
+      "skills": [
+        {
+          "id": "elegy-focus",
+          "name": "만가 서문",
+          "type": "강화",
+          "effect": [
+            "6초간 공격력 +35%"
+          ],
+          "icon_file": "asset/character/player/main/30-elegy-mage/skill/icon/elegy-focus.png"
+        },
+        {
+          "id": "elegy-chorus",
+          "name": "종막의 합창",
+          "type": "피해",
+          "effect": [
+            "4초간 확장 범위 내 적 최대 4명을 5회 타격. 범위 안의 적 투사체를 92% 감속하고 종료 시 남아 있는 투사체를 소멸."
+          ],
+          "icon_file": "asset/character/player/main/30-elegy-mage/skill/icon/elegy-chorus.png"
+        }
+      ]
+    },
+    {
+      "id": "shamare",
+      "name": "타래",
+      "class": "특수",
+      "skills": [
+        {
+          "id": "shamare-focus",
+          "name": "실타래 조율",
+          "type": "강화",
+          "effect": [
+            "6초간 공격 속도 +25%"
+          ],
+          "icon_file": "asset/character/player/main/31-shamare/skill/icon/shamare-focus.png"
+        },
+        {
+          "id": "curse-doll",
+          "name": "저주의 인형",
+          "type": "약화",
+          "effect": [
+            "선택한 칸에 12초간 인형 설치. 1.5칸 내 적의 공격 피해 35% 감소, 받는 피해 30% 증가."
+          ],
+          "icon_file": "asset/character/player/main/31-shamare/skill/icon/curse-doll.png"
+        }
+      ]
+    },
+    {
+      "id": "ascalon",
+      "name": "베일",
+      "class": "특수",
+      "skills": [
+        {
+          "id": "ascalon-focus",
+          "name": "어둠 벼리기",
+          "type": "강화",
+          "effect": [
+            "6초간 공격력 +30%"
+          ],
+          "icon_file": "asset/character/player/main/32-ascalon/skill/icon/ascalon-focus.png"
+        },
+        {
+          "id": "shadow-corrosion",
+          "name": "그림자 침식",
+          "type": "지속 피해",
+          "effect": [
+            "주변 지상 적을 1초마다 4회 침식. 4초간 최대 3중첩 지속 피해, 일반 적은 중첩당 15% 감속. 처치 시 주변에 1중첩 전파."
+          ],
+          "icon_file": "asset/character/player/main/32-ascalon/skill/icon/shadow-corrosion.png"
+        }
+      ]
+    },
+    {
+      "id": "gladiia",
+      "name": "네리사",
+      "class": "특수",
+      "skills": [
+        {
+          "id": "gladiia-focus",
+          "name": "작살 연마",
+          "type": "강화",
+          "effect": [
+            "6초간 공격력 +35%"
+          ],
+          "icon_file": "asset/character/player/main/33-gladiia/skill/icon/gladiia-focus.png"
+        },
+        {
+          "id": "tidal-vortex",
+          "name": "조류의 소용돌이",
+          "type": "견인",
+          "effect": [
+            "가장 먼 적의 발을 3초간 묶고 소용돌이로 주변을 6회 타격. 지상 적을 중심에 모은 뒤 자신에게 당김. 보스는 피해만 받음."
+          ],
+          "icon_file": "asset/character/player/main/33-gladiia/skill/icon/tidal-vortex.png"
+        }
+      ]
+    },
+    {
+      "id": "weedy",
+      "name": "리벳",
+      "class": "특수",
+      "skills": [
+        {
+          "id": "weedy-focus",
+          "name": "압력 축적",
+          "type": "강화",
+          "effect": [
+            "6초간 공격력 +35%"
+          ],
+          "icon_file": "asset/character/player/main/34-weedy/skill/icon/weedy-focus.png"
+        },
+        {
+          "id": "nitrogen-cannon",
+          "name": "질소 수압포",
+          "type": "밀치기",
+          "effect": [
+            "전방 4칸에 수압포를 발사해 지상 적을 밀어냄. 4초간 실제 이동 거리 1칸마다 공격력 55%의 추가 피해. 보스는 밀리지 않음."
+          ],
+          "icon_file": "asset/character/player/main/34-weedy/skill/icon/nitrogen-cannon.png"
+        }
+      ]
+    },
+    {
+      "id": "angelina",
+      "name": "종달",
+      "class": "특수",
+      "skills": [
+        {
+          "id": "angelina-focus",
+          "name": "부유 조율",
+          "type": "강화",
+          "effect": [
+            "6초간 공격 속도 +35%"
+          ],
+          "icon_file": "asset/character/player/main/35-angelina/skill/icon/angelina-focus.png"
+        },
+        {
+          "id": "antigravity-field",
+          "name": "반중력장",
+          "type": "지원",
+          "effect": [
+            "6초간 넓어진 범위에서 적 최대 4명을 동시에 공격. 전장의 일반 적이 밀치기와 끌어당기기에 1.5배 멀리 이동."
+          ],
+          "icon_file": "asset/character/player/main/35-angelina/skill/icon/antigravity-field.png"
+        }
+      ]
+    },
+    {
+      "id": "dorothy",
+      "name": "태엽",
+      "class": "특수",
+      "skills": [
+        {
+          "id": "dorothy-focus",
+          "name": "공명 보정",
+          "type": "강화",
+          "effect": [
+            "6초간 공격 속도 +35%"
+          ],
+          "icon_file": "asset/character/player/main/36-dorothy/skill/icon/dorothy-focus.png"
+        },
+        {
+          "id": "resonance-trap",
+          "name": "공명 지뢰",
+          "type": "설치",
+          "effect": [
+            "선택한 칸에 공명 지뢰 설치. 지상 적이 밟으면 십자 2칸에 공격력 240% 피해와 3초 감속을 주고 범위 내 지뢰가 연쇄 폭발."
+          ],
+          "icon_file": "asset/character/player/main/36-dorothy/skill/icon/resonance-trap.png"
+        }
+      ]
+    },
+    {
+      "id": "ling",
+      "name": "담묵",
+      "class": "특수",
+      "skills": [
+        {
+          "id": "ling-focus",
+          "name": "묵향 집중",
+          "type": "강화",
+          "effect": [
+            "6초간 공격력 +35%"
+          ],
+          "icon_file": "asset/character/player/main/37-ling/skill/icon/ling-focus.png"
+        },
+        {
+          "id": "dragon-confluence",
+          "name": "용의 합류",
+          "type": "소환",
+          "effect": [
+            "선택한 칸에 적을 저지하는 용을 소환. 인접한 용을 합체시키고 소환·합체 시 8초간 주변에 주기적으로 피해."
+          ],
+          "icon_file": "asset/character/player/main/37-ling/skill/icon/dragon-confluence.png"
+        }
+      ]
+    },
+    {
+      "id": "perfumer",
+      "name": "로젤",
+      "class": "힐러",
+      "skills": [
+        {
+          "id": "perfumer-focus",
+          "name": "향료 배합",
+          "type": "강화",
+          "effect": [
+            "6초간 기본 행동 속도 +30%"
+          ],
+          "icon_file": "asset/character/player/main/38-perfumer/skill/icon/perfumer-focus.png"
+        },
+        {
+          "id": "lavender-fragrance",
+          "name": "라벤더 향기",
+          "type": "회복",
+          "effect": [
+            "1초마다 6회 전장의 아군 전체 HP 3 회복. 범위 내 부상자 최대 3명은 HP 12 추가 회복."
+          ],
+          "icon_file": "asset/character/player/main/38-perfumer/skill/icon/lavender-fragrance.png"
+        }
+      ]
+    },
+    {
+      "id": "ptilopsis",
+      "name": "이오나",
+      "class": "힐러",
+      "skills": [
+        {
+          "id": "ptilopsis-focus",
+          "name": "생체 리듬",
+          "type": "강화",
+          "effect": [
+            "6초간 기본 행동 속도 +30%"
+          ],
+          "icon_file": "asset/character/player/main/39-ptilopsis/skill/icon/ptilopsis-focus.png"
+        },
+        {
+          "id": "enkephalin",
+          "name": "엔케팔린",
+          "type": "회복",
+          "effect": [
+            "전방 사거리 +1칸. 0.6초마다 범위 내 아군 최대 3명의 HP를 14씩 8회 회복."
+          ],
+          "icon_file": "asset/character/player/main/39-ptilopsis/skill/icon/enkephalin.png"
+        }
+      ]
+    },
+    {
+      "id": "warfarin",
+      "name": "루브라",
+      "class": "힐러",
+      "skills": [
+        {
+          "id": "warfarin-focus",
+          "name": "채혈 준비",
+          "type": "강화",
+          "effect": [
+            "6초간 기본 행동 속도 +30%"
+          ],
+          "icon_file": "asset/character/player/main/40-warfarin/skill/icon/warfarin-focus.png"
+        },
+        {
+          "id": "unstable-plasma",
+          "name": "불안정 혈장",
+          "type": "지원",
+          "effect": [
+            "6초간 범위 내 공격력이 가장 높은 동료 1명의 공격력 +60%. 자신과 대상은 매초 최대 HP 3%를 소모하며 HP 1에서 멈춤."
+          ],
+          "icon_file": "asset/character/player/main/40-warfarin/skill/icon/unstable-plasma.png"
+        }
+      ]
+    },
+    {
+      "id": "shining",
+      "name": "엘로아",
+      "class": "힐러",
+      "skills": [
+        {
+          "id": "shining-focus",
+          "name": "칼집의 기도",
+          "type": "강화",
+          "effect": [
+            "6초간 기본 행동 속도 +30%"
+          ],
+          "icon_file": "asset/character/player/main/41-shining/skill/icon/shining-focus.png"
+        },
+        {
+          "id": "creed-field",
+          "name": "신앙의 장",
+          "type": "방어",
+          "effect": [
+            "6초간 범위 내 아군의 물리 피해 40% 감소. 매초 부상자 1명의 HP 24 회복."
+          ],
+          "icon_file": "asset/character/player/main/41-shining/skill/icon/creed-field.png"
+        }
+      ]
+    },
+    {
+      "id": "lumen",
+      "name": "심지",
+      "class": "힐러",
+      "skills": [
+        {
+          "id": "lumen-focus",
+          "name": "응급 등화",
+          "type": "강화",
+          "effect": [
+            "6초간 기본 행동 속도 +30%"
+          ],
+          "icon_file": "asset/character/player/main/42-lumen/skill/icon/lumen-focus.png"
+        },
+        {
+          "id": "undying-beacon",
+          "name": "꺼지지 않는 등불",
+          "type": "정화",
+          "effect": [
+            "1초마다 5회 아군 1명의 HP 25 회복. 공격 감속 중인 아군을 우선해 정화하고 1.25초간 재적용 방지."
+          ],
+          "icon_file": "asset/character/player/main/42-lumen/skill/icon/undying-beacon.png"
+        }
+      ]
+    },
+    {
+      "id": "nightingale",
+      "name": "유리새",
+      "class": "힐러",
+      "skills": [
+        {
+          "id": "nightingale-focus",
+          "name": "깃털의 기도",
+          "type": "강화",
+          "effect": [
+            "6초간 기본 행동 속도 +30%"
+          ],
+          "icon_file": "asset/character/player/main/43-nightingale/skill/icon/nightingale-focus.png"
+        },
+        {
+          "id": "sanctuary-lantern",
+          "name": "성역의 등불",
+          "type": "방어",
+          "effect": [
+            "6초간 전방 사거리 +1칸. 범위 내 아군의 마법 피해 50% 감소. 매초 최대 3명의 HP 18 회복."
+          ],
+          "icon_file": "asset/character/player/main/43-nightingale/skill/icon/sanctuary-lantern.png"
+        }
+      ]
+    },
+    {
+      "id": "reed-flame",
+      "name": "온재",
+      "class": "힐러",
+      "skills": [
+        {
+          "id": "reed-flame-focus",
+          "name": "불씨 호흡",
+          "type": "강화",
+          "effect": [
+            "6초간 기본 행동 속도 +30%"
+          ],
+          "icon_file": "asset/character/player/main/44-reed-flame/skill/icon/reed-flame-focus.png"
+        },
+        {
+          "id": "life-ember",
+          "name": "생명의 불씨",
+          "type": "공격·회복",
+          "effect": [
+            "5회(1초 간격) 적 2명에 불씨. 명중·1초 뒤 각각 공격력 65% 피해. 2초 내 사망 시 1.25칸 연쇄 폭발(100%)·아군 HP 12 회복."
+          ],
+          "icon_file": "asset/character/player/main/44-reed-flame/skill/icon/life-ember.png"
+        }
+      ]
+    },
+    {
+      "id": "pinecone",
+      "name": "은못",
+      "class": "원거리",
+      "skills": [
+        {
+          "id": "nail-burst",
+          "name": "축압 산탄",
+          "type": "산탄",
+          "effect": [
+            "산탄 한 발을 소모해 전방 범위 전체에 165% 피해. MP 12마다 한 발, 최대 3발."
+          ],
+          "icon_file": "asset/character/player/main/45-pinecone/skill/icon/nail-burst.png"
+        },
+        {
+          "id": "overpressure-burst",
+          "name": "과압 산탄",
+          "type": "산탄",
+          "effect": [
+            "산탄 두 발을 소모해 전방 범위 전체에 270% 피해. 인접 칸은 350%."
+          ],
+          "icon_file": "asset/character/player/main/45-pinecone/skill/icon/overpressure-burst.png"
+        }
+      ]
+    },
+    {
+      "id": "april",
+      "name": "산들",
+      "class": "원거리",
+      "skills": [
+        {
+          "id": "april-focus",
+          "name": "신속 조준",
+          "type": "강화",
+          "effect": [
+            "6초간 공격 속도 +30%. 배치 시 자동으로 5초간 위장하고 공격력 +40%."
+          ],
+          "icon_file": "asset/character/player/main/46-april/skill/icon/april-focus.png"
+        },
+        {
+          "id": "flexible-camouflage",
+          "name": "위장 매복",
+          "type": "위장",
+          "effect": [
+            "다시 위장해 8초간 적의 일반 공격 대상으로 선택되지 않고 공격력 +40%."
+          ],
+          "icon_file": "asset/character/player/main/46-april/skill/icon/flexible-camouflage.png"
+        }
+      ]
+    },
+    {
+      "id": "pozemka",
+      "name": "세필",
+      "class": "원거리",
+      "skills": [
+        {
+          "id": "typewriter",
+          "name": "타자기 설치",
+          "type": "설치",
+          "effect": [
+            "선택한 고지대에 20초간 타자기 설치. 본체와 같은 방향을 향해 독립 사격. 재설치 시 이전 기계 회수."
+          ],
+          "icon_file": "asset/character/player/main/47-pozemka/skill/icon/typewriter.png"
+        },
+        {
+          "id": "crossfire-burst",
+          "name": "교차 사격",
+          "type": "연사",
+          "effect": [
+            "본체와 설치한 타자기가 각각 자신의 사거리 안에 있는 적에게 3연사."
+          ],
+          "icon_file": "asset/character/player/main/47-pozemka/skill/icon/crossfire-burst.png"
+        }
+      ]
+    },
+    {
+      "id": "fiammetta",
+      "name": "적우",
+      "class": "원거리",
+      "skills": [
+        {
+          "id": "fiammetta-focus",
+          "name": "포술 집중",
+          "type": "강화",
+          "effect": [
+            "6초간 공격력 +35%."
+          ],
+          "icon_file": "asset/character/player/main/48-fiammetta/skill/icon/fiammetta-focus.png"
+        },
+        {
+          "id": "fixed-barrage",
+          "name": "고정 포격",
+          "type": "포격",
+          "effect": [
+            "전방 3칸 지점을 계속 포격. 반경 1.35칸에 125%, 중심 0.55칸은 205% 피해. 다시 눌러 종료."
+          ],
+          "icon_file": "asset/character/player/main/48-fiammetta/skill/icon/fixed-barrage.png"
+        }
+      ]
+    },
+    {
+      "id": "precis",
+      "name": "티크",
+      "class": "원거리",
+      "skills": [
+        {
+          "id": "precis-focus",
+          "name": "칼날 연마",
+          "type": "강화",
+          "effect": [
+            "6초간 회전 칼날의 공격력 +40%."
+          ],
+          "icon_file": "asset/character/player/main/49-precis/skill/icon/precis-focus.png"
+        },
+        {
+          "id": "crescent-orbit",
+          "name": "초승달 궤도",
+          "type": "궤도 공격",
+          "effect": [
+            "칼날 3개가 2.4초 동안 반경 2.45칸까지 퍼졌다 돌아옴. 각 칼날에 닿으면 130% 피해."
+          ],
+          "icon_file": "asset/character/player/main/49-precis/skill/icon/crescent-orbit.png"
+        }
+      ]
+    },
+    {
+      "id": "rosmontis",
+      "name": "닻별",
+      "class": "원거리",
+      "skills": [
+        {
+          "id": "rosmontis-focus",
+          "name": "염동 집중",
+          "type": "강화",
+          "effect": [
+            "7초간 공격력 +35%."
+          ],
+          "icon_file": "asset/character/player/main/50-rosmontis/skill/icon/rosmontis-focus.png"
+        },
+        {
+          "id": "tactical-walls",
+          "name": "전술 장벽",
+          "type": "저지",
+          "effect": [
+            "범위 내 지상에 전술 장벽 최대 2개를 투하. 장벽은 10초간 적 2명씩 저지. 그동안 저지된 적 최대 2명에게 집중 사격."
+          ],
+          "icon_file": "asset/character/player/main/50-rosmontis/skill/icon/tactical-walls.png"
+        }
+      ]
+    },
+    {
+      "id": "typhon",
+      "name": "이르카",
+      "class": "원거리",
+      "skills": [
+        {
+          "id": "typhon-focus",
+          "name": "사냥 준비",
+          "type": "강화",
+          "effect": [
+            "7초간 공격력 +40%."
+          ],
+          "icon_file": "asset/character/player/main/51-typhon/skill/icon/typhon-focus.png"
+        },
+        {
+          "id": "hunting-mark",
+          "name": "추적 화살비",
+          "type": "추적",
+          "effect": [
+            "범위 안 최대 HP가 가장 높은 적을 표식. 사거리 밖까지 추적하며 4차례에 걸쳐 화살 3발씩 발사. 인접 적에게 분산되고 착탄 시 피해."
+          ],
+          "icon_file": "asset/character/player/main/51-typhon/skill/icon/hunting-mark.png"
+        }
+      ]
     }
   ],
   "initial_skill": "S1",
-  "unlock_skill": "두 번째 스킬이 있는 동료는 2성 달성 시 S2 해금"
+  "unlock_skill": "두 번째 스킬이 있는 동료는 각성 시 S2 해금"
 }

@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 
+from character import HEALER_PROFILES, MAGE_PROFILES, RANGED_PROFILES, RANGED_SPECIALISTS, SPECIAL_PROFILES
+
 
 PASSIVE_THRESHOLD = 3
 SKILL_THRESHOLD = 5
@@ -30,25 +32,27 @@ SYNERGIES = {
         frozenset({
             "0-swordsman", "1-guardian", "2-archer", "3-crossbowman", "7-shadow-thief", "9-whitehair",
             "18-sun-hammer", "19-chainbreaker", "20-ash-reaper", "21-flameblade", "22-dawnblade",
-            "23-thunder-fist",
+            "23-thunder-fist", "32-ascalon", "33-gladiia", "34-weedy", "44-reed-flame",
         }),
         damage_bonus=20, skill_damage=30,
     ),
     "ranged": Synergy(
         "원거리", "소속 기본 공격 피해 +20%", "집중 사격",
         "소속 동료의 공격 범위 내 적 최대 3명에게 피해 25",
-        frozenset({"2-archer", "3-crossbowman", "4-cleric", "5-herbalist", "6-frost-mage", "10-arcane-mage"}),
+        RANGED_PROFILES | HEALER_PROFILES | MAGE_PROFILES | RANGED_SPECIALISTS,
         damage_bonus=20, skill_damage=25, skill_target_limit=3,
     ),
     "support": Synergy(
         "지원", "배치 동료 초당 HP 3 회복", "응급 치유",
         "살아 있는 배치 동료의 HP 35·MP 25 회복",
-        frozenset({"1-guardian", "4-cleric", "5-herbalist", "6-frost-mage", "7-shadow-thief"}),
+        HEALER_PROFILES | {"1-guardian", "6-frost-mage", "7-shadow-thief",
+                           "30-elegy-mage", "31-shamare", "35-angelina", "37-ling"},
     ),
     "tactics": Synergy(
         "특수", "소속 기본 공격 피해 +15%", "전술 폭발",
         "전장에 남은 적 모두에게 피해 20",
-        frozenset({"3-crossbowman", "5-herbalist", "6-frost-mage", "7-shadow-thief", "9-whitehair"}),
+        SPECIAL_PROFILES | {"3-crossbowman", "5-herbalist", "6-frost-mage", "9-whitehair",
+                            "24-ripple-mage", "25-dream-mage"},
         damage_bonus=15, skill_damage=20,
     ),
 }
