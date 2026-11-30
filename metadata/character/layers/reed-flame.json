@@ -1,0 +1,137 @@
+{
+  "id": "reed-flame",
+  "name": "불꽃의 리드",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_medic_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/reed-flame/pose-atlas.png",
+  "original_sha256": "60eaf26b40f1782a8c8b6292620c41dccf328e25db30c499db839f1f58764cdb",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.24624624624624625,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      132,
+      114,
+      120
+    ],
+    [
+      152,
+      152,
+      124
+    ],
+    [
+      152,
+      151,
+      136
+    ],
+    [
+      114,
+      126,
+      126
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/reed-flame/registered/front.png",
+      "sha256": "d339d10004690228c37b41540ac2b4a4654c48ef5d43b4817d5cc2983047ce6a",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/reed-flame/front/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/reed-flame/front/visible/equipment.png",
+        "free-arm": "asset/character/player/icon/layers/reed-flame/front/visible/free-arm.png",
+        "hair-left": "asset/character/player/icon/layers/reed-flame/front/visible/hair-left.png",
+        "hair-right": "asset/character/player/icon/layers/reed-flame/front/visible/hair-right.png",
+        "head": "asset/character/player/icon/layers/reed-flame/front/visible/head.png",
+        "dragon-tail": "asset/character/player/icon/layers/reed-flame/front/visible/dragon-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/reed-flame/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/reed-flame/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/reed-flame/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/reed-flame/registered/side.png",
+      "sha256": "b6ea6177e54857a43e5c06dd8bc5e99d75ee0f9407c367b88091a45d719c63df",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/reed-flame/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/reed-flame/side/visible/equipment.png",
+        "free-arm": "asset/character/player/icon/layers/reed-flame/side/visible/free-arm.png",
+        "hair-tail": "asset/character/player/icon/layers/reed-flame/side/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/reed-flame/side/visible/head.png",
+        "dragon-tail": "asset/character/player/icon/layers/reed-flame/side/visible/dragon-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/reed-flame/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/reed-flame/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/reed-flame/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/reed-flame/registered/back.png",
+      "sha256": "ea3ded961982777f7e6e964485786ca221e50e64556df3319ce1c77b2c85f4dc",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/reed-flame/back/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/reed-flame/back/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/reed-flame/back/visible/head.png",
+        "hood-tail": "asset/character/player/icon/layers/reed-flame/back/visible/hood-tail.png",
+        "hair-tail": "asset/character/player/icon/layers/reed-flame/back/visible/hair-tail.png",
+        "dragon-tail": "asset/character/player/icon/layers/reed-flame/back/visible/dragon-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/reed-flame/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/reed-flame/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/reed-flame/back/visible/body.png"
+      }
+    }
+  }
+}

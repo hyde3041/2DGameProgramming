@@ -1,0 +1,133 @@
+{
+  "id": "shining",
+  "name": "샤이닝",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_medic_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/shining/pose-atlas.png",
+  "original_sha256": "f2f09e5c7ea993d116c9dd5813df10c51d42b4e3f1477aef77a5fd0c4ac24430",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.25308641975308643,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      124,
+      122,
+      117
+    ],
+    [
+      129,
+      149,
+      131
+    ],
+    [
+      145,
+      158,
+      146
+    ],
+    [
+      116,
+      133,
+      120
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/shining/registered/front.png",
+      "sha256": "cb36b6c9b032adfd92a931bb559764ecb4f5ef5dc5cfda4837461052c645e240",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/shining/front/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/shining/front/visible/equipment.png",
+        "free-arm": "asset/character/player/icon/layers/shining/front/visible/free-arm.png",
+        "hair-left": "asset/character/player/icon/layers/shining/front/visible/hair-left.png",
+        "hair-right": "asset/character/player/icon/layers/shining/front/visible/hair-right.png",
+        "head": "asset/character/player/icon/layers/shining/front/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/shining/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/shining/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/shining/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/shining/registered/side.png",
+      "sha256": "223a18659a8098cec01f4be644b873a23fef406dac66704453c8941460560548",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/shining/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/shining/side/visible/equipment.png",
+        "hair-tail": "asset/character/player/icon/layers/shining/side/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/shining/side/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/shining/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/shining/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/shining/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/shining/registered/back.png",
+      "sha256": "c00e901340355a34532c21a0532e0cba4a340c4acdca40471d7d54c9601e0efa",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/shining/back/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/shining/back/visible/equipment.png",
+        "hood-tail": "asset/character/player/icon/layers/shining/back/visible/hood-tail.png",
+        "hair-tail": "asset/character/player/icon/layers/shining/back/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/shining/back/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/shining/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/shining/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/shining/back/visible/body.png"
+      }
+    }
+  }
+}

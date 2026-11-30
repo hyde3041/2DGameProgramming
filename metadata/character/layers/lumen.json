@@ -1,0 +1,132 @@
+{
+  "id": "lumen",
+  "name": "루멘",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_medic_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/lumen/pose-atlas.png",
+  "original_sha256": "52473147d79b2123bc618cb60a347e9b307a8e3fca9375b2d14468e44079c76f",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.24924012158054712,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      115,
+      108,
+      110
+    ],
+    [
+      115,
+      108,
+      102
+    ],
+    [
+      120,
+      122,
+      112
+    ],
+    [
+      114,
+      108,
+      100
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/lumen/registered/front.png",
+      "sha256": "83c1444e94a17881b4a3854228be1bdfe90966e23381cc6aae5e5c4098a34850",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/lumen/front/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/lumen/front/visible/equipment.png",
+        "free-arm": "asset/character/player/icon/layers/lumen/front/visible/free-arm.png",
+        "hair-tail": "asset/character/player/icon/layers/lumen/front/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/lumen/front/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/lumen/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/lumen/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/lumen/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/lumen/registered/side.png",
+      "sha256": "dc10a6651b9c7c3647974247d944ce8b1c3e1e72e31a7a4f38dea4c8de768b7f",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/lumen/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/lumen/side/visible/equipment.png",
+        "hair-tail": "asset/character/player/icon/layers/lumen/side/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/lumen/side/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/lumen/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/lumen/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/lumen/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/lumen/registered/back.png",
+      "sha256": "5fd3e83f3c127a60af0fe018a13b1da21ed796013722a6ad2b390f8c1c5bd8fc",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/lumen/back/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/lumen/back/visible/equipment.png",
+        "free-arm": "asset/character/player/icon/layers/lumen/back/visible/free-arm.png",
+        "hair-tail": "asset/character/player/icon/layers/lumen/back/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/lumen/back/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/lumen/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/lumen/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/lumen/back/visible/body.png"
+      }
+    }
+  }
+}

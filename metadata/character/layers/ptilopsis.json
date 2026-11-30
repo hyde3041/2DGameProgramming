@@ -1,0 +1,132 @@
+{
+  "id": "ptilopsis",
+  "name": "프틸롭시스",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_medic_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/ptilopsis/pose-atlas.png",
+  "original_sha256": "526fef35158e24c279030b57c6552bd9d0fb21af2738ccfc09db12cded6d7318",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.2469879518072289,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      118,
+      106,
+      108
+    ],
+    [
+      133,
+      112,
+      109
+    ],
+    [
+      113,
+      114,
+      112
+    ],
+    [
+      120,
+      108,
+      108
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/ptilopsis/registered/front.png",
+      "sha256": "ad694b8d8bf3a46b81fef966b647ac2d1238f32e60743751ce56dd516805452a",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/ptilopsis/front/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/ptilopsis/front/visible/equipment.png",
+        "free-arm": "asset/character/player/icon/layers/ptilopsis/front/visible/free-arm.png",
+        "head": "asset/character/player/icon/layers/ptilopsis/front/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/ptilopsis/front/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/ptilopsis/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/ptilopsis/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/ptilopsis/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/ptilopsis/registered/side.png",
+      "sha256": "3f20d549c92618465faca4848ec45ac548804491989294f691c2189fe6523993",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/ptilopsis/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/ptilopsis/side/visible/equipment.png",
+        "hair-tail": "asset/character/player/icon/layers/ptilopsis/side/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/ptilopsis/side/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/ptilopsis/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/ptilopsis/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/ptilopsis/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/ptilopsis/registered/back.png",
+      "sha256": "b5554efc2bf1c0bac3deb35f04ea8a18d29e5b126a512afba557fe3d8018fbda",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/ptilopsis/back/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/ptilopsis/back/visible/equipment.png",
+        "free-arm": "asset/character/player/icon/layers/ptilopsis/back/visible/free-arm.png",
+        "head": "asset/character/player/icon/layers/ptilopsis/back/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/ptilopsis/back/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/ptilopsis/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/ptilopsis/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/ptilopsis/back/visible/body.png"
+      }
+    }
+  }
+}

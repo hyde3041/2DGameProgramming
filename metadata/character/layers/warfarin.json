@@ -1,0 +1,132 @@
+{
+  "id": "warfarin",
+  "name": "와파린",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_medic_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/warfarin/pose-atlas.png",
+  "original_sha256": "17242fa2c95758f9a93b2323687a3117ffcd580a08564bdecfe1a7311f1bc227",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.25153374233128833,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      118,
+      128,
+      116
+    ],
+    [
+      118,
+      140,
+      122
+    ],
+    [
+      135,
+      134,
+      142
+    ],
+    [
+      121,
+      132,
+      116
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/warfarin/registered/front.png",
+      "sha256": "1d8a2c58bbd47caeea7b4f369af05684ca0382058e1d4ffe28cba2f96811b5f1",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/warfarin/front/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/warfarin/front/visible/equipment.png",
+        "free-arm": "asset/character/player/icon/layers/warfarin/front/visible/free-arm.png",
+        "hair-left": "asset/character/player/icon/layers/warfarin/front/visible/hair-left.png",
+        "hair-right": "asset/character/player/icon/layers/warfarin/front/visible/hair-right.png",
+        "head": "asset/character/player/icon/layers/warfarin/front/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/warfarin/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/warfarin/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/warfarin/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/warfarin/registered/side.png",
+      "sha256": "fb2e2d77d77dc10820b79558bb759e76042bf8004d55889dac28372e5855ab4b",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/warfarin/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/warfarin/side/visible/equipment.png",
+        "hair-tail": "asset/character/player/icon/layers/warfarin/side/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/warfarin/side/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/warfarin/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/warfarin/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/warfarin/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/warfarin/registered/back.png",
+      "sha256": "ac32a1537a8c284efd9b7877f2237b0b0b51660dbcc1c4f9f4e7331db70fa9ac",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/warfarin/back/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/warfarin/back/visible/equipment.png",
+        "hair-tail": "asset/character/player/icon/layers/warfarin/back/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/warfarin/back/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/warfarin/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/warfarin/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/warfarin/back/visible/body.png"
+      }
+    }
+  }
+}

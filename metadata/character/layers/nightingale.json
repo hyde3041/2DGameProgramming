@@ -1,0 +1,132 @@
+{
+  "id": "nightingale",
+  "name": "나이팅게일",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_medic_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/nightingale/pose-atlas.png",
+  "original_sha256": "feefc88129a5b79d86c77e7795c414ca99edbd756ca3c7e2b1cf640706e1e4f9",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.26198083067092653,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      139,
+      121,
+      108
+    ],
+    [
+      148,
+      148,
+      108
+    ],
+    [
+      118,
+      130,
+      114
+    ],
+    [
+      135,
+      122,
+      108
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/nightingale/registered/front.png",
+      "sha256": "49df768a3d96fa79b7a4c941729b4552b92a6a3763729af0b3dcebfb91e99def",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/nightingale/front/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/nightingale/front/visible/equipment.png",
+        "free-arm": "asset/character/player/icon/layers/nightingale/front/visible/free-arm.png",
+        "hair-left": "asset/character/player/icon/layers/nightingale/front/visible/hair-left.png",
+        "hair-right": "asset/character/player/icon/layers/nightingale/front/visible/hair-right.png",
+        "head": "asset/character/player/icon/layers/nightingale/front/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/nightingale/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/nightingale/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/nightingale/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/nightingale/registered/side.png",
+      "sha256": "38aec42f9dd28e82305c38fecb7b000b3f1a4bee0ec0803b74af1984c40456c1",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/nightingale/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/nightingale/side/visible/equipment.png",
+        "hair-tail": "asset/character/player/icon/layers/nightingale/side/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/nightingale/side/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/nightingale/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/nightingale/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/nightingale/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/nightingale/registered/back.png",
+      "sha256": "f6ae6d604b6ed1c1613e36700ca15f0d0cb3064035833a64690a1e9672ab95a5",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/nightingale/back/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/nightingale/back/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/nightingale/back/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/nightingale/back/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/nightingale/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/nightingale/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/nightingale/back/visible/body.png"
+      }
+    }
+  }
+}

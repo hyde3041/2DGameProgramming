@@ -1,0 +1,131 @@
+{
+  "id": "perfumer",
+  "name": "퍼퓨머",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_medic_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/perfumer/pose-atlas.png",
+  "original_sha256": "fc718554de110af56d70198cb9a1ee7cb3341709dfda75918eb6065f8fea30e7",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.24260355029585798,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      122,
+      136,
+      110
+    ],
+    [
+      124,
+      134,
+      110
+    ],
+    [
+      122,
+      142,
+      110
+    ],
+    [
+      122,
+      134,
+      110
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/perfumer/registered/front.png",
+      "sha256": "1b9a1e6781ae79f714d093733a51be45154bbfe51a9b85099d554b247d379e6e",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/perfumer/front/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/perfumer/front/visible/equipment.png",
+        "free-arm": "asset/character/player/icon/layers/perfumer/front/visible/free-arm.png",
+        "hair-tail": "asset/character/player/icon/layers/perfumer/front/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/perfumer/front/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/perfumer/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/perfumer/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/perfumer/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/perfumer/registered/side.png",
+      "sha256": "60123ec1e8c420b91dab723447263f30daa443c4ac3773109b96ff7fc759386e",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/perfumer/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/perfumer/side/visible/equipment.png",
+        "hair-tail": "asset/character/player/icon/layers/perfumer/side/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/perfumer/side/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/perfumer/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/perfumer/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/perfumer/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/perfumer/registered/back.png",
+      "sha256": "dc5e421d23f53f9920ddcdcd4b943a1e975bfa637fee764f5dc5117f073885d6",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/perfumer/back/visible/casting-arm.png",
+        "free-arm": "asset/character/player/icon/layers/perfumer/back/visible/free-arm.png",
+        "hair-tail": "asset/character/player/icon/layers/perfumer/back/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/perfumer/back/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/perfumer/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/perfumer/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/perfumer/back/visible/body.png"
+      }
+    }
+  }
+}
