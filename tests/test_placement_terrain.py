@@ -27,7 +27,9 @@ class PlacementTerrainTests(unittest.TestCase):
         self.addCleanup(self.cells_patch.stop)
 
     def test_all_highland_roles_reject_ground_and_allow_highland(self):
-        for profile in ("2-archer", "3-crossbowman", "4-cleric", "5-herbalist", "6-frost-mage", "10-arcane-mage"):
+        for profile in ("2-archer", "3-crossbowman", "4-cleric", "5-herbalist", "6-frost-mage", "10-arcane-mage",
+                        "24-ripple-mage", "25-dream-mage", "26-oracle-mage", "27-cinder-mage",
+                        "28-tempest-mage", "29-beacon-mage", "30-elegy-mage"):
             with self.subTest(profile=profile):
                 character = player(profile)
                 self.assertFalse(dungeon.can_place((0, 0), [character], character))
