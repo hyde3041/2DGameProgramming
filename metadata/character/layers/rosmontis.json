@@ -1,0 +1,127 @@
+{
+  "id": "rosmontis",
+  "name": "로즈몬티스",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_ranged_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/rosmontis/pose-atlas.png",
+  "original_sha256": "78a5d7b4889d997cb3378e513bda91c17fa2a7f28402124f78beb13d05935506",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.2554517133956386,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      134,
+      142,
+      90
+    ],
+    [
+      123,
+      134,
+      95
+    ],
+    [
+      108,
+      126,
+      114
+    ],
+    [
+      136,
+      144,
+      92
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/rosmontis/registered/front.png",
+      "sha256": "667c6f12c94e9e3b3f48341b3a1590da8922d6d6cf56c5e6111fd27e6f2e1285",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/rosmontis/front/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/rosmontis/front/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/rosmontis/front/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/rosmontis/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/rosmontis/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/rosmontis/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/rosmontis/registered/side.png",
+      "sha256": "63a12c02b5aacb061202ca2ea519c351e0377aba4d087d62fd8341dd67d06224",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/rosmontis/side/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/rosmontis/side/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/rosmontis/side/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/rosmontis/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/rosmontis/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/rosmontis/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/rosmontis/registered/back.png",
+      "sha256": "8e04fbd271e560bae0cd3826f5576cb1bd0fdbf7cc3858ccce8c654094f8f098",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/rosmontis/back/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/rosmontis/back/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/rosmontis/back/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/rosmontis/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/rosmontis/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/rosmontis/back/visible/body.png"
+      }
+    }
+  }
+}

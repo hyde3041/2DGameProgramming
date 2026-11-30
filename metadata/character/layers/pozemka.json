@@ -1,0 +1,130 @@
+{
+  "id": "pozemka",
+  "name": "파죰카",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_ranged_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/pozemka/pose-atlas.png",
+  "original_sha256": "e58651f4a8d38a911fba868717ca99f231721fff50c8cfe2a608c9827a171c37",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.2523076923076923,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      115,
+      132,
+      107
+    ],
+    [
+      116,
+      132,
+      107
+    ],
+    [
+      116,
+      138,
+      106
+    ],
+    [
+      115,
+      137,
+      107
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/pozemka/registered/front.png",
+      "sha256": "c07ec00ecf677626fefaba39bd5b01855a4563142ca36c487f251193aad71baa",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/pozemka/front/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/pozemka/front/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/pozemka/front/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/pozemka/front/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/pozemka/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/pozemka/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/pozemka/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/pozemka/registered/side.png",
+      "sha256": "b4dece47c29a970aee57151a76600387b8233e69077d7dc3f9106ac4df2d4f93",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/pozemka/side/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/pozemka/side/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/pozemka/side/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/pozemka/side/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/pozemka/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/pozemka/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/pozemka/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/pozemka/registered/back.png",
+      "sha256": "d521413ecfb0ce01d7a8220325c35b43877ffac2294e6ace3727f08ef6842da1",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/pozemka/back/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/pozemka/back/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/pozemka/back/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/pozemka/back/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/pozemka/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/pozemka/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/pozemka/back/visible/body.png"
+      }
+    }
+  }
+}

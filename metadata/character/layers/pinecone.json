@@ -1,0 +1,127 @@
+{
+  "id": "pinecone",
+  "name": "파인콘",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_ranged_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/pinecone/pose-atlas.png",
+  "original_sha256": "e9afa48121e1ae8037e23b3ec421e531be1fe0be828f69af51905484b23acce6",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.25076452599388377,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      110,
+      112,
+      85
+    ],
+    [
+      110,
+      113,
+      88
+    ],
+    [
+      112,
+      114,
+      91
+    ],
+    [
+      108,
+      113,
+      96
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/pinecone/registered/front.png",
+      "sha256": "bc28c91d8d7d32a1ad9231194a47f6a93ffdb9657ee6aa7a0844b490257cbe59",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/pinecone/front/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/pinecone/front/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/pinecone/front/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/pinecone/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/pinecone/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/pinecone/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/pinecone/registered/side.png",
+      "sha256": "0d9f05a54e8db41bcedc8af9de15de20e3eec39535b8390ca694d4f63c467f66",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/pinecone/side/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/pinecone/side/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/pinecone/side/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/pinecone/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/pinecone/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/pinecone/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/pinecone/registered/back.png",
+      "sha256": "c3db8a35069e7638d153b35d1287ac850731a54ff0abcc3429243e79fbf1724c",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/pinecone/back/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/pinecone/back/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/pinecone/back/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/pinecone/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/pinecone/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/pinecone/back/visible/body.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "id": "typhon",
+  "name": "티폰",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_ranged_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/typhon/pose-atlas.png",
+  "original_sha256": "42f234238996d7677a4d9a50efceab695fdd526dda14590864b6bc7ee044e0e8",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.2706270627062706,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      101,
+      120,
+      130
+    ],
+    [
+      114,
+      129,
+      134
+    ],
+    [
+      138,
+      152,
+      130
+    ],
+    [
+      106,
+      118,
+      128
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/typhon/registered/front.png",
+      "sha256": "f64d25eb999e6fbad806fbd926cb9300ba7068d64208278ac76f54d502b7378c",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/typhon/front/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/typhon/front/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/typhon/front/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/typhon/front/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/typhon/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/typhon/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/typhon/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/typhon/registered/side.png",
+      "sha256": "709c85a52af0011628c201bbcfa28f231c68d4918e034bb9b084bb669648775e",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/typhon/side/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/typhon/side/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/typhon/side/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/typhon/side/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/typhon/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/typhon/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/typhon/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/typhon/registered/back.png",
+      "sha256": "e34c6d9c11368d4a2dbab7e9f94ea1b675f2c72217df734fb9cd582fcc093918",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/typhon/back/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/typhon/back/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/typhon/back/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/typhon/back/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/typhon/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/typhon/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/typhon/back/visible/body.png"
+      }
+    }
+  }
+}

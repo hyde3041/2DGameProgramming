@@ -1,0 +1,127 @@
+{
+  "id": "precis",
+  "name": "프리시스",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_ranged_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/precis/pose-atlas.png",
+  "original_sha256": "338d816458909ce39b7e9d1781d4b03d890b126a975d855f7ba83ec8e72168fa",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.2837370242214533,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      103,
+      109,
+      106
+    ],
+    [
+      106,
+      102,
+      111
+    ],
+    [
+      117,
+      108,
+      96
+    ],
+    [
+      98,
+      103,
+      102
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/precis/registered/front.png",
+      "sha256": "a6eecc1fdbb15f7f0da6b67da08cdec16296f7f00b022a2ff4314231e6e92c37",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/precis/front/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/precis/front/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/precis/front/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/precis/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/precis/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/precis/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/precis/registered/side.png",
+      "sha256": "9e560263857ef3d7c78d43b18f29c36a5243897d8af92209c2a002058ca9c8c4",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/precis/side/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/precis/side/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/precis/side/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/precis/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/precis/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/precis/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/precis/registered/back.png",
+      "sha256": "495fa8b4aea2c4864f7a3ea4b0fca7747878e74e7bc3803fc55a4817bc62f8a8",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/precis/back/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/precis/back/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/precis/back/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/precis/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/precis/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/precis/back/visible/body.png"
+      }
+    }
+  }
+}

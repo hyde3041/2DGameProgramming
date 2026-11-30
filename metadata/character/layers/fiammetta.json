@@ -1,0 +1,129 @@
+{
+  "id": "fiammetta",
+  "name": "피아메타",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_ranged_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/fiammetta/pose-atlas.png",
+  "original_sha256": "26a15cf19c63ff0a8026e2f0fd64d7609776aaa16d6cbf4027ba117336b274fc",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.2949640287769784,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      110,
+      122,
+      89
+    ],
+    [
+      111,
+      129,
+      95
+    ],
+    [
+      118,
+      138,
+      86
+    ],
+    [
+      110,
+      122,
+      88
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/fiammetta/registered/front.png",
+      "sha256": "be5f788f72abf7206535cde465f3e68835059225c19c4860e573f9883862f4ea",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/fiammetta/front/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/fiammetta/front/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/fiammetta/front/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/fiammetta/front/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/fiammetta/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/fiammetta/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/fiammetta/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/fiammetta/registered/side.png",
+      "sha256": "3917b93b8912b669738deae7d006192adfcd711374fb0d3353d7a4a039b7b66a",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/fiammetta/side/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/fiammetta/side/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/fiammetta/side/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/fiammetta/side/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/fiammetta/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/fiammetta/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/fiammetta/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/fiammetta/registered/back.png",
+      "sha256": "35e1acda6364e4b05334959157d69f9b047aac50cd3e6bd3d0b7ee6d145e0696",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/fiammetta/back/visible/equipment.png",
+        "weapon-arm": "asset/character/player/icon/layers/fiammetta/back/visible/weapon-arm.png",
+        "head": "asset/character/player/icon/layers/fiammetta/back/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/fiammetta/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/fiammetta/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/fiammetta/back/visible/body.png"
+      }
+    }
+  }
+}
