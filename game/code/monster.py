@@ -12,7 +12,15 @@ BLOOM_SPROUT = "bloom-sprout"
 SPLIT_CHILD_COUNT = 2
 
 
-def update_monsters(monsters, characters, now: float, *, blockers=None):
+@dataclass
+class TravelMeter:
+    """Tile distance physically traveled during one cannon mark, excluding teleport jumps."""
+    starts_at: float
+    ends_at: float
+    distance: float = 0.0
+
+
+def update_monsters(monsters, characters, now: float, *, blockers=None, launch_projectile=None):
     """Update blocking, movement and attacks using the same battle clock."""
     characters = tuple(characters)
     for character in characters:
@@ -36,7 +44,7 @@ def update_monsters(monsters, characters, now: float, *, blockers=None):
     for monster in monsters:
         was_blocked = monster.blockedBy is not None
         available = [character for character in blockers if character.hp > 0 and slots[id(character)] > 0]
-        monster.update(now, blockers=available, allies=characters)
+        monster.update(now, blockers=available, allies=characters, launch_projectile=launch_projectile)
         if not was_blocked and monster.blockedBy is not None:
             slots[id(monster.blockedBy)] -= 1
         monster.try_attack(characters, now=now)
@@ -65,9 +73,13 @@ class Monster:
     attackRange: list[list[int]] = field(default_factory=lambda: [[0, 0], [0, -1]])
     state: str = "walk"
     airborne: bool = False
+    projectile_speed: float = 0.0
+    damage_type: str = "physical"
     split_side: int = field(default=0, compare=False)  # Separates twin sprites without moving their hit positions.
     hit_armor: int = 0
     max_hit_armor: int = field(default=0, init=False)
+    half_health_started_at: float | None = field(default=None, init=False, compare=False)
+    half_health_invulnerable_until: float = field(default=0.0, init=False, compare=False)
     spawnPos: list[float] = field(default_factory=list, init=False)
     goalPos: list[float] = field(default_factory=list, init=False)
     route: list[list[float]] = field(default_factory=list, init=False)
@@ -87,6 +99,9 @@ class Monster:
     _stuns: list[tuple[float, float]] = field(default_factory=list, init=False, repr=False, compare=False)
     _slows: list[tuple[float, float, float]] = field(default_factory=list, init=False, repr=False, compare=False)
     _stun_recovery_at: float | None = field(default=None, init=False, repr=False, compare=False)
+    curse_doll: object | None = field(default=None, init=False, repr=False, compare=False)
+    gravity_fields: dict = field(default_factory=dict, init=False, repr=False, compare=False)
+    travel_meters: list[TravelMeter] = field(default_factory=list, init=False, repr=False, compare=False)
 
     def __post_init__(self):
         if self.maxHp is None:
@@ -118,6 +133,10 @@ class Monster:
 
     def is_stunned(self, now: float) -> bool:
         return any(start <= now < end for start, end in self._stuns)
+
+    def is_half_health_invulnerable(self, now: float) -> bool:
+        # A queued strike may carry an earlier timestamp even when resolved after the phase begins.
+        return self.half_health_started_at is not None and now < self.half_health_invulnerable_until
 
     def apply_stun(self, now: float, duration: float) -> bool:
         """Interrupt the swing and retain an existing blocker until recovery."""
@@ -189,7 +208,7 @@ class Monster:
         cells = self.attack_cells()
         target = min(
             (unit for unit in units if unit.race == "people" and unit.deployed and unit.hp > 0
-             and tuple(unit.pos) in cells),
+             and not unit.camouflaged(now) and tuple(unit.pos) in cells),
             key=lambda unit: dist(unit.pos, self.pos),
             default=None,
         )
@@ -206,7 +225,7 @@ class Monster:
         self._attack_target = target
         self._last_hit_cycle = -1
 
-    def _resolve_attack(self, now: float, allies=()):
+    def _resolve_attack(self, now: float, allies=(), launch_projectile=None):
         target = self._attack_target
         if (target is None or self.hp <= 0 or self.reachedGoal or self.attackSpeed <= 0
                 or now < self._animation_time or self.is_stunned(now)):
@@ -219,25 +238,45 @@ class Monster:
             return
         self._last_hit_cycle = hit_cycle
         if (target.race == "people" and target.deployed and target.hp > 0
-                and (target is self.blockedBy or tuple(target.pos) in self.attack_cells())):
-            minimum_hp = 0 if self.lethal_attacks else 1
+                and (target is self.blockedBy or not target.camouflaged(now) and tuple(target.pos) in self.attack_cells())):
             impact_at = self._state_started_at + (hit_cycle + self.attack_hit_phase) / self.attackSpeed
-            ward = max((ally.ward_reduction_for(target, impact_at) for ally in allies), default=0.0)
-            target.receive_attack(self.damage, impact_at, attacker=self, minimum_hp=minimum_hp,
-                                  heavy=self.profile in ("ancient-guardian", "castle-overlord"), ward_reduction=ward)
-            if target.hp == 0:
-                target.deployed = False
-                target.reset_animation(now)
+            if self.projectile_speed > 0 and launch_projectile is not None:
+                launch_projectile(self, target, impact_at)
+            else:
+                self.hit_player(target, allies, impact_at)
+
+    def hit_player(self, target, allies, now):
+        ward = max((ally.ward_reduction_for(target, now, damage_type=self.damage_type)
+                    for ally in allies if ally.deployed and ally.hp > 0),
+                   default=0.0)
+        target.receive_attack(self.damage, now, attacker=self, minimum_hp=0 if self.lethal_attacks else 1,
+                              heavy=self.profile in ("ancient-guardian", "castle-overlord"), ward_reduction=ward,
+                              damage_type=self.damage_type)
+        if target.hp == 0:
+            target.deployed = False
+            target.reset_animation(now)
 
     def release_block(self, now: float):
         self.blockedBy = None
         self.set_state("walk", now=now)
         self._next_attack_at = now + max(0.0, self.attackDelay)
 
-    def pull_toward(self, center, now: float, *, distance: float, ground_cells=None) -> bool:
-        """Move toward a caster along nearby walking segments of the current route."""
+    def _shift_distance(self, distance, now):
+        if any(owner.deployed and owner.hp > 0 and start <= now < end
+               for owner, start, end in self.gravity_fields.values()):
+            return distance * 1.5
+        return distance
+
+    def _record_shift(self, distance, now):
+        for meter in self.travel_meters:
+            if meter.starts_at <= now < meter.ends_at:
+                meter.distance += distance
+
+    def pull_toward(self, center, now: float, *, distance: float, ground_cells=None, along=None) -> bool:
+        """Shift on walkable route segments; a directional impulse stops at the first turn."""
         if (self.airborne or self.moveSpeed <= 0 or self.hp <= 0 or self.reachedGoal or distance <= 0 or not isfinite(distance)
-                or not isfinite(now) or not 1 <= self.routeIndex < len(self.route)):
+                or not isfinite(now) or not 1 <= self.routeIndex < len(self.route)
+                or self.is_half_health_invulnerable(now)):
             return False
 
         def ground(point):
@@ -245,6 +284,7 @@ class Monster:
 
         if not ground(self.pos):
             return False
+        distance = self._shift_distance(distance, now)
         best = None
         best_distance = dist(self.pos, center)
         for sign, first in ((1, self.routeIndex), (-1, self.routeIndex - 1)):
@@ -264,12 +304,14 @@ class Monster:
                     # Pulling cannot cause a goal escape on its own.
                     step = min(step, max(0.0, length - 0.001))
                 ux, uy = ((end - start) / length for start, end in zip(point, waypoint))
+                if along is not None and ux * along[0] + uy * along[1] < 1 - 1e-9:
+                    break
                 projection = (center[0] - point[0]) * ux + (center[1] - point[1]) * uy
                 travel = min(step, max(0.0, projection))
                 option = [point[0] + travel * ux, point[1] + travel * uy]
                 target_distance = dist(option, center)
                 if target_distance + 1e-9 < best_distance and ground(option):
-                    best = option, max(1, next_index)
+                    best = option, max(1, next_index), distance - remaining + travel
                     best_distance = target_distance
                 if step < length or not ground(waypoint):
                     break
@@ -280,7 +322,41 @@ class Monster:
 
         if best is None:
             return False
-        self.pos, self.routeIndex = best
+        self.pos, self.routeIndex, traveled = best
+        self._record_shift(traveled, now)
+        self.release_block(now)
+        self._movement_time = now
+        return True
+
+    def retreat_along_route(self, now: float, *, distance: float, ground_cells=None) -> bool:
+        """Nudge a walking enemy backward without crossing a teleport."""
+        if (self.airborne or self.moveSpeed <= 0 or self.hp <= 0 or self.reachedGoal
+                or distance <= 0 or not isfinite(distance) or not isfinite(now)
+                or not 1 <= self.routeIndex < len(self.route) or self.is_half_health_invulnerable(now)):
+            return False
+        point = self.pos
+        distance = self._shift_distance(distance, now)
+        remaining = distance
+        route_index = self.routeIndex
+        for index in range(self.routeIndex, 0, -1):
+            if index in self.teleports:
+                break
+            waypoint = self.route[index - 1]
+            length = dist(point, waypoint)
+            if length <= 1e-9:
+                continue
+            step = min(remaining, length)
+            destination = [start + (end - start) * step / length for start, end in zip(point, waypoint)]
+            if ground_cells is not None and tuple(floor(value + .5) for value in destination) not in ground_cells:
+                break
+            point, route_index = destination, index
+            remaining -= step
+            if remaining <= 1e-9:
+                break
+        if point is self.pos:
+            return False
+        self.pos, self.routeIndex = point, route_index
+        self._record_shift(distance - remaining, now)
         self.release_block(now)
         self._movement_time = now
         return True
@@ -318,7 +394,7 @@ class Monster:
             self._begin_attack(blocker, now)
         return True
 
-    def update(self, now: float, *, blockers=(), allies=()):
+    def update(self, now: float, *, blockers=(), allies=(), launch_projectile=None):
         """Follow the assigned route once; never choose or recalculate a path here."""
         if not isfinite(now):
             raise ValueError("Battle time must be finite")
@@ -327,7 +403,7 @@ class Monster:
                 self._begin_attack(self.blockedBy, max(self._stun_recovery_at, self._animation_time))
             self._stun_recovery_at = None
         # A late update can cross both the hit frame and the end of the swing.
-        self._resolve_attack(now, allies)
+        self._resolve_attack(now, allies, launch_projectile)
         if self._attack_ends_at is not None:
             if now < self._animation_time:
                 self.set_state("walk", now=now)
@@ -337,6 +413,13 @@ class Monster:
                 self.set_state("walk", now=finished_at)
                 self._next_attack_at = finished_at + max(0.0, self.attackDelay)
         elapsed = self._movement_seconds(self._movement_time, now)
+        # Cap each meter to the walking budget inside its lifetime even on a late frame.
+        travel_budgets = []
+        for meter in self.travel_meters:
+            if self._movement_time is not None and self._movement_time < meter.ends_at:
+                limit = self._movement_seconds(self._movement_time, min(now, meter.ends_at))
+                preceding = self._movement_seconds(self._movement_time, min(now, meter.starts_at))
+                travel_budgets.append((meter, limit * self.moveSpeed, preceding * self.moveSpeed))
         stunned = self.is_stunned(now)
         self._stuns[:] = [(start, end) for start, end in self._stuns if end > now]
         self._slows[:] = [(start, end, scale) for start, end, scale in self._slows if end > now]
@@ -349,13 +432,14 @@ class Monster:
             return
 
         remaining = elapsed * self.moveSpeed
+        traveled = 0.0
         while self.routeIndex < len(self.route):
             target = self.route[self.routeIndex]
             if self.routeIndex in self.teleports:
                 self.pos = target.copy()
                 self.routeIndex += 1
                 if self._try_block(self.pos, blockers, now):
-                    return
+                    break
                 continue
             dx, dy = target[0] - self.pos[0], target[1] - self.pos[1]
             distance = hypot(dx, dy)
@@ -369,8 +453,11 @@ class Monster:
                 self.direction = "right" if dx > 0 else "left"
             step = min(remaining, distance)
             destination = [self.pos[0] + dx * step / distance, self.pos[1] + dy * step / distance]
+            start = self.pos
             if self._try_block(destination, blockers, now):
-                return
+                traveled += dist(start, self.pos)
+                break
+            traveled += step
             if remaining + 1e-9 >= distance:
                 self.pos = target.copy()
                 self.routeIndex += 1
@@ -379,6 +466,8 @@ class Monster:
                 self.pos[0] += dx * remaining / distance
                 self.pos[1] += dy * remaining / distance
                 break
+        for meter, limit, preceding in travel_budgets:
+            meter.distance += max(0.0, min(traveled, limit) - preceding)
         if self.routeIndex >= len(self.route):
             self.pos = self.goalPos.copy()
             self.reachedGoal = True
@@ -387,6 +476,9 @@ class Monster:
         self.blockedBy = None
         self._stuns.clear()
         self._slows.clear()
+        self.gravity_fields.clear()
+        self.travel_meters.clear()
+        self.curse_doll = None
         self._stun_recovery_at = None
         self._attack_ends_at = None
         self._attack_target = None

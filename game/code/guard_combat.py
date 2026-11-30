@@ -7,7 +7,7 @@ from math import dist, floor
 from random import choice
 from typing import TYPE_CHECKING
 
-from character_skills import character_skill
+from character_skills import SWORD_RAIN_INTERVAL, SWORD_RAIN_SECONDS, SWORD_RAIN_WINDUP, character_skill
 from skill_motion import (
     THUNDER_CAST_SECONDS,
     THUNDER_COMBO_RELEASES,
@@ -25,13 +25,13 @@ FRONT_AREA = ((0, 0),) + tuple((x, y) for y in (-1, -2) for x in (-1, 0, 1))
 WIDE_AREA = FRONT_AREA + ((-1, 0), (1, 0), (-1, -3), (0, -3), (1, -3))
 GUARD_RANGES = {
     "sun-wheel": FRONT_AREA,
-    "chain-surge": WIDE_AREA,
     "ash-judgment": FRONT_AREA,
     "flame-twilight": WIDE_AREA,
     "dawn-cleave": WIDE_AREA,
     "thunder-forms": ((0, 0), (0, -1), (0, -2)),
 }
-GUARD_EFFECTS = frozenset((*GUARD_RANGES, "white-storm"))
+GUARD_EFFECTS = frozenset((*GUARD_RANGES, "white-storm", "sword-rain"))
+SWORD_RAIN_TILES = tuple((x, y) for x in range(-2, 3) for y in range(-2, 3) if abs(x) + abs(y) <= 2)
 SLASH_INTERVAL = .1
 FORM_COUNT = 5
 MAX_CHARGE = 6
@@ -104,6 +104,8 @@ class GuardCombat:
         if state is None:
             return None
         if stance := state.stance:
+            if stance.skill.effect == "sword-rain":
+                return None
             if stance.ends_at is None or now < stance.ends_at:
                 return stance.skill.effect, stance.skill.radius, stance.charge or stance.hits
         if caster.profile == "22-dawnblade" and (charge := state.dawn_charge(now)):
@@ -136,8 +138,13 @@ class GuardCombat:
         if effect == "sun-wheel":
             speed = skill.speed_multiplier + .1 * min(3, state.casts)
             caster.apply_skill_buff(now, skill.duration, attack_speed_multiplier=speed)
-        elif effect == "chain-surge":
-            caster.apply_skill_buff(now, skill.duration, damage_reduction=skill.damage_reduction)
+        elif effect == "sword-rain":
+            cx, cy = caster.pos
+            stance.ground_cells = frozenset((cx + x, cy + y) for x, y in SWORD_RAIN_TILES)
+            stance.ends_at = None
+            stance.next_tick = now + SWORD_RAIN_WINDUP
+            self._show_impact_area(caster, skill.id, now, cells=stance.ground_cells,
+                                   duration=SWORD_RAIN_SECONDS, sustained=True)
         elif effect == "flame-twilight":
             caster.maxHp += skill.health_bonus
             caster.restore_hp(caster.maxHp, source=caster)
@@ -165,6 +172,8 @@ class GuardCombat:
                     self._finish(state, monsters, now)
                 elif stance.skill.effect == "white-storm":
                     self._slashes(state, stance, monsters, now)
+                elif stance.skill.effect == "sword-rain":
+                    self._rain(state, stance, monsters, now)
                 elif stance.skill.effect == "flame-twilight":
                     self._drain_flame(state, stance, now)
             if state.mastered_forms:
@@ -178,7 +187,7 @@ class GuardCombat:
         if not targets:
             return False
         primary = min(targets, key=lambda target: dist(caster.pos, target.pos))
-        damage = _damage(caster.damage * (100 + caster.skill_damage_bonus(now)) / 100, skill.damage_scale)
+        damage = _damage(caster.attack_power * (100 + caster.skill_damage_bonus(now)) / 100, skill.damage_scale)
         if not damage:
             return False
         releases = THUNDER_COMBO_RELEASES if state.mastered_forms else (THUNDER_SINGLE_RELEASE,)
@@ -200,7 +209,7 @@ class GuardCombat:
                 return
             if not any(target is stance.target for target in targets):
                 stance.target = min(targets, key=lambda target: dist(caster.pos, target.pos))
-            damage = _damage(caster.damage * (100 + caster.skill_damage_bonus(stance.next_tick)) / 100,
+            damage = _damage(caster.attack_power * (100 + caster.skill_damage_bonus(stance.next_tick)) / 100,
                              skill.damage_scale)
             self._strike(caster, stance.target, damage, stance.next_tick, skill.effect)
             self._show_combo_slash(caster, stance.next_tick, stance.hits)
@@ -209,6 +218,26 @@ class GuardCombat:
                 stance.target.apply_stun(stance.next_tick, skill.duration)
                 self._finish(state, monsters, now)
             stance.next_tick += SLASH_INTERVAL
+
+    def _rain(self, state, stance, monsters, now):
+        caster, skill = state.caster, stance.skill
+        while stance.hits < skill.hit_count and stance.next_tick <= now + 1e-9:
+            stamp = stance.next_tick
+            power = caster.attack_power * (100 + caster.skill_damage_bonus(stamp)) / 100
+            damage = _damage(power, skill.damage_scale)
+            self._show_effect(caster, caster, "sword-rain-wave", stamp, skill_slot=2)
+            for target in monsters:
+                cell = tuple(floor(v + .5) for v in target.pos)
+                if (target.hp > 0 and not target.reachedGoal and cell in stance.ground_cells
+                        and not target.is_half_health_invulnerable(stamp)):
+                    self._hit(target, damage, caster.profile, caster.direction, stamp, kind=skill.effect,
+                              skill_slot=2, source_pos=caster.pos, source=caster, skill_damage=True)
+                    if not target.is_half_health_invulnerable(stamp):
+                        target.apply_stun(stamp, skill.duration)
+            stance.hits += 1
+            stance.next_tick += SWORD_RAIN_INTERVAL
+        if stance.hits == skill.hit_count:
+            self._reset_stance(state)
 
     def _drain_flame(self, state, stance, now):
         caster = state.caster
@@ -227,7 +256,7 @@ class GuardCombat:
         caster = state.caster
         if stance.skill.effect == "ash-judgment":
             bonus = stance.skill.damage_bonus + stance.hits * 8
-            current_power = caster.damage * (100 + caster.skill_damage_bonus(now)) / 100
+            current_power = caster.attack_power * (100 + caster.skill_damage_bonus(now)) / 100
             final_damage = _damage(current_power * (100 + bonus) / 100, stance.skill.damage_scale)
             for target in monsters:
                 if id(target) in stance.marks and target.hp > 0 and not target.reachedGoal:
@@ -236,11 +265,12 @@ class GuardCombat:
             state.charging_since = now
         self._reset_stance(state)
 
-    def _strike(self, caster, target, damage, now, kind, *, visual_delay=0.0, follow_up=False):
+    def _strike(self, caster, target, damage, now, kind, *, visual_delay=0.0, follow_up=False, skill_damage=True):
         if damage <= 0 or target.hp <= 0 or target.reachedGoal or not caster.can_target_altitude(target):
             return False
         self._hit(target, damage, caster.profile, caster.direction, now, kind=kind, skill_slot=2,
-                  visual_delay=visual_delay, follow_up=follow_up, source_pos=caster.pos)
+                  visual_delay=visual_delay, follow_up=follow_up, source_pos=caster.pos, source=caster,
+                  skill_damage=skill_damage)
         return True
 
     def _splash(self, caster, primary, monsters, damage, splash, skill, now, *,
@@ -264,15 +294,18 @@ class GuardCombat:
             if not state.mastered_forms:
                 return False
             target = min(targets, key=lambda enemy: dist(caster.pos, enemy.pos))
-            self._strike(caster, target, power, now, "hit")
+            self._strike(caster, target, power, now, "hit", skill_damage=False)
             sample = .01
             cycles_per_second = (caster.attack_cycles(now + sample) - caster.attack_cycles(now)) / sample
             delay = (1 - caster.attack_hit_phase) * THUNDER_FOLLOW_THROUGH / max(.01, cycles_per_second)
-            self._strike(caster, target, power, now, "thunder-forms", visual_delay=delay, follow_up=True)
+            self._strike(caster, target, power, now, "thunder-forms", visual_delay=delay, follow_up=True,
+                         skill_damage=False)
             return True
 
         skill = stance.skill
         effect = skill.effect
+        if effect == "sword-rain":
+            return False
         if effect == "white-storm":
             return True
         bonus = skill.damage_bonus + (8 * stance.hits if effect == "ash-judgment" else 0)
@@ -285,19 +318,17 @@ class GuardCombat:
         if effect == "flame-twilight":
             targets = targets[:skill.target_limit]
         elif effect == "dawn-cleave":
-            power = _damage(power, 1 + .12 * stance.charge) + _damage(caster.damage, skill.damage_scale)
+            power = _damage(power, 1 + .12 * stance.charge) + _damage(caster.attack_power, skill.damage_scale)
             self._show_effect(caster, caster, "dawn-sweep", now, duration=.36, skill_slot=2)
 
         hit = False
         for target in targets:
             hit = self._strike(caster, target, power, now, effect) or hit
-            if effect == "chain-surge" and target.blockedBy is None:
-                target.pull_toward(caster.pos, now, distance=skill.displacement, ground_cells=stance.ground_cells)
-        if hit and effect in ("ash-judgment", "chain-surge", "dawn-cleave"):
+        if hit and effect in ("ash-judgment", "dawn-cleave"):
             self._show_impact_area(caster, skill.id, now, cells=frozenset(caster.attack_cells()))
         if effect == "ash-judgment":
             stance.marks.update((id(target), target) for target in targets)
-            restored = caster.restore_hp(min(len(targets), caster.canStop) * skill.heal, source=caster)
+            restored = caster.restore_hp(min(len(targets), caster.canStop) * skill.heal, source=caster, direct=True)
             if restored:
                 self._show_effect(caster, caster, "heal", now, skill_slot=2)
             stance.hits += 1

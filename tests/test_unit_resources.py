@@ -132,7 +132,7 @@ class UnitResourceTests(unittest.TestCase):
         unit.update_mp(100.5)
         self.assertEqual(unit.mp, 8.0)
 
-    def test_battle_start_and_finish_clear_mp_without_changing_hp_capacity(self):
+    def test_battle_start_and_finish_clear_mp_and_restore_hp(self):
         unit = player(mp=55.0)
         user = User()
         user.character = [unit]
@@ -144,13 +144,13 @@ class UnitResourceTests(unittest.TestCase):
         unit.hp = 37
         user.finish_battle(cleared=False)
         self.assertEqual(unit.mp, 0.0)
-        self.assertEqual((unit.hp, unit.maxHp), (37, 100))
+        self.assertEqual((unit.hp, unit.maxHp), (100, 100))
         user.update_battle(100.0)
         self.assertEqual(unit.mp, 0.0)
         unit.mp = 30.0
         user.begin_battle(2, 200.0)
         self.assertEqual(unit.mp, 0.0)
-        self.assertEqual((unit.hp, unit.maxHp), (37, 100))
+        self.assertEqual((unit.hp, unit.maxHp), (100, 100))
         user.update_battle(205.0)
         self.assertEqual(unit.mp, 0.0)
         user.deploy_character(unit, [0, 0], 205.0)

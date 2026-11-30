@@ -3,6 +3,11 @@
 from dataclasses import dataclass
 from math import radians, sin, tau
 
+from character_skills import (
+    CASTER_PULSE_INTERVALS, CASTER_RELEASE, CHARACTER_SKILLS, ECHO_INTERVAL, ECHO_PULSE_COUNT, ECHO_WINDUP, MEDIC_RELEASE,
+    SWORD_RAIN_SECONDS, SWORD_RAIN_WINDUP, SWORD_RAIN_INTERVAL,
+)
+
 
 @dataclass(frozen=True, slots=True)
 class SkillPose:
@@ -36,6 +41,7 @@ DAWN_CAST_RELEASE = .58
 SWORD_DANCE_CAST_RELEASES = (.34, .64)
 SWORD_DANCE_FOLLOW_THROUGH = .78
 SHIELD_BASH_RELEASE = .37
+ECHO_CAST_RELEASE = ECHO_WINDUP / ECHO_INTERVAL
 
 _MOTIONS = {
     "sword-dance": _Motion(.58, (_READY, (.20, .25, -2, 0, -5), (SWORD_DANCE_CAST_RELEASES[0], .69, 4, 1, 7),
@@ -93,11 +99,10 @@ _MOTIONS = {
                                  (.50, .50, 7, -2, 11), (.72, .76, 8, -2, 12),
                                  (.85, .91, 4, -1, 6), _RETURN),
                          stance=((0.0, .24, 0, 0, -3),)),
-    "chain-surge": _Motion(.54, (_READY, (.23, .30, -4, 0, -8), (.41, .53, 11, 1, 13),
-                                  (.60, .74, 5, 0, 7), (.75, .88, -2, 0, -4), _RETURN),
-                            attack=(_READY, (.29, .26, -5, 0, -9), (.50, .50, 11, 1, 13),
-                                    (.63, .72, 9, 0, 10), (.81, .91, -2, 0, -4), _RETURN),
-                            stance=((0.0, .19, 0, 0, 2),)),
+    "sword-rain": _Motion(SWORD_RAIN_SECONDS, (
+        _READY, (.20, .33, -2, 3, -8), (SWORD_RAIN_WINDUP / SWORD_RAIN_SECONDS, .5, 3, 2, 4),
+        (.57, .35, 0, 4, -4), ((SWORD_RAIN_WINDUP + SWORD_RAIN_INTERVAL) / SWORD_RAIN_SECONDS, .70, 4, 1, 7),
+        _RETURN)),
     "ash-judgment": _Motion(.65, (_READY, (.22, .30, -3, 0, -8), (.40, .41, -3, 3, -6),
                                    (.55, .62, 6, 2, 9), (.78, .83, 1, 0, 4), _RETURN),
                             attack=(_READY, (.26, .19, -3, 0, -6), (.39, .40, -4, 2, -6),
@@ -123,7 +128,84 @@ _MOTIONS = {
                              attack=(_READY, (.26, .27, -3, 0, -8), (.50, .50, 7, 1, 11),
                                      (.61, .31, -3, 1, -7), (.50 + THUNDER_FOLLOW_THROUGH / 2, .50, 10, 5, 11),
                                      (.86, .89, 3, 0, 4), _RETURN)),
+    "echo-wave": _Motion(ECHO_INTERVAL * ECHO_PULSE_COUNT, (
+        _READY, (.25, .36, -4, 3, -7), (ECHO_CAST_RELEASE, .50, 6, 4, 8),
+        (.69, .65, 5, 1, 5), (.86, .85, 2, 0, 2), _RETURN,
+    )),
+    "dream-seed": _Motion(.53, ((0.0, .37, 0, 0, -3), (.18, .50, 3, 4, 6),
+                                (.42, .64, 2, 5, 4), (.71, .84, 1, 1, 1), _RETURN)),
 }
+
+# Reach, lift and tilt of the specialist's release, measured at the foot pivot.
+_PULSED_SPECIALISTS = {"shadow-corrosion", "tidal-vortex", "antigravity-field"}
+for _id, _seconds, _reach, _lift, _lean in (
+    ("curse-doll", .55, 4, 2, 5), ("shadow-corrosion", .58, 8, -1, 10),
+    ("tidal-vortex", .69, 6, 3, 8), ("nitrogen-cannon", .63, -5, 1, -7),
+    ("antigravity-field", .69, 1, 5, 5), ("resonance-trap", .52, 5, -1, 7),
+    ("dragon-confluence", .76, 6, 4, 8),
+):
+    _release = .25 / _seconds
+    _attack = ()
+    if _id in _PULSED_SPECIALISTS:
+        # Each repeated pulse begins on its damage event and flows into recovery.
+        _attack = ((0, .5, _reach, _lift, _lean), (.50, .58, _reach, _lift, _lean),
+                   (.75, .78, 2, 0, 2), _RETURN)
+    _MOTIONS[_id] = _Motion(_seconds, (
+        _READY, (.19, .29, -2, 1, -4), (_release, .50, _reach, _lift, _lean),
+        (.64, .68, _reach*.65, _lift*.65, _lean*.65), (.84, .84, 1, 0, 1), _RETURN,
+    ), attack=_attack)
+
+# Each medic releases its tool on the first treatment tick, then repeats a shorter recovery.
+for _id, _seconds, _gather, _send in (
+    ("lavender-fragrance", .79, (-2,1,-4), (3,4,5)),
+    ("enkephalin", .65, (-3,2,-6), (5,3,7)),
+    ("unstable-plasma", .62, (-1,0,-2), (5,1,8)),
+    ("creed-field", .84, (-2,-1,-3), (2,3,4)),
+    ("undying-beacon", .76, (-2,1,-3), (2,5,4)),
+    ("sanctuary-lantern", .87, (-2,2,-4), (3,5,5)),
+    ("life-ember", .72, (-4,1,-8), (6,2,9)),
+):
+    _release = MEDIC_RELEASE / _seconds
+    _raise = (_READY, (_release*.54,.24,*_gather), (_release,.50,*_send))
+    if _id == "unstable-plasma":
+        _raise = ((0,.50,*_send),)
+    _follow = ((.64,.67,*_send), (.84,.83,1,0,1), _RETURN)
+    _MOTIONS[_id] = _Motion(_seconds, _raise + _follow,
+                            attack=((0,.50,*_send), (.5,.55,*_send), (.74,.78,2,0,2), _RETURN))
+
+# Each cycle reaches the registered attack cel on the damage (or drone launch) tick.
+# Snipers release their signature equipment on activation. Shape the follow-through
+# around the weight of each weapon, keeping the first cel on its registered muzzle.
+for _id, _seconds, _reach, _lift, _lean in (
+    ("overpressure-burst", .48, -5, 4, -10), ("flexible-camouflage", .42, -2, -3, -4),
+    ("crossfire-burst", .54, -4, 2, -7), ("fixed-barrage", .68, -8, 5, -12),
+    ("crescent-orbit", .70, 4, 4, 8), ("tactical-walls", .72, 2, 6, 9),
+    ("hunting-mark", .59, -5, 3, -6),
+):
+    _release = ((0, .50, 0, 0, 0), (.17, .57, _reach, _lift, _lean),
+                (.48, .72, _reach*.66, _lift*.70, _lean*.75), (.78, .89, 0, 0, 0), _RETURN)
+    _MOTIONS[_id] = _Motion(_seconds, _release, attack=_release)
+
+_CASTER_SWINGS = {
+    # windup reach, lift and lean; release reach, lift and lean
+    "oracle-field":  ((-2, 4, -6), (4, 3, 7)),   # open a fan of cards
+    "cinder-lane":   ((-3, 0, -4), (6, -2, 8)),  # brace the furnace
+    "tempest-chain": ((-3, 5, -8), (5, 1, 9)),   # snap the conductor forward
+    "beacon-swarm":  ((-1, 1, -3), (2, 4, 4)),   # lift and open the release hand
+    "elegy-chorus":  ((-2, 3, -7), (4, 1, 6)),   # draw the stroke of a quill
+}
+for _skills in CHARACTER_SKILLS.values():
+    _skill = _skills[-1]
+    _skill_id = _skill.id
+    if _skill_id not in _CASTER_SWINGS:
+        continue
+    _interval = CASTER_PULSE_INTERVALS[_skill_id]
+    _release = CASTER_RELEASE / _interval
+    _windup, _contact = _CASTER_SWINGS[_skill_id]
+    _MOTIONS[_skill_id] = _Motion(_skill.hit_count * _interval, (
+        _READY, (_release*.62, .34, *_windup), (_release, .50, *_contact),
+        (_release + (1-_release)*.34, .67, *_contact), (.94, .88, 1, 0, 1), _RETURN,
+    ))
 
 
 def skill_motion_style(skill_id: str) -> str | None:
@@ -133,6 +215,16 @@ def skill_motion_style(skill_id: str) -> str | None:
 
 def skill_cast_duration(style: str) -> float:
     return _MOTIONS[style].seconds
+
+
+def echo_cast_phase(phase: float) -> float:
+    """Read the current pulse's preparation and follow-through from the cast clock."""
+    return (phase * ECHO_PULSE_COUNT) % 1
+
+
+def caster_cast_phase(skill_id, phase):
+    """Get the current hand gesture in a sequence of counted casts."""
+    return phase * _MOTIONS[skill_id].seconds / CASTER_PULSE_INTERVALS[skill_id] % 1
 
 
 def _lerp(first, last, weight):
@@ -173,6 +265,10 @@ def sample_skill_pose(style: str, phase: float, *, mode: str = "cast", direction
         phase = _align_contact(phase, release, .50)
     elif mode == "stance":
         keys = motion.stance
+    elif style == "echo-wave":
+        phase = echo_cast_phase(phase)
+    elif style in _CASTER_SWINGS:
+        phase = caster_cast_phase(style, phase)
     elif style == "thunder-forms":
         if not alternate:
             keys = (_READY, (.20, .32, -4, 0, -9), (THUNDER_SINGLE_RELEASE, .53, 10, 3, 12),
