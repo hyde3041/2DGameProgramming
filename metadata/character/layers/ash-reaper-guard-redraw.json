@@ -1,0 +1,99 @@
+{
+  "original_atlas": "asset/character/player/icon/source/ash-reaper/guard-redraw/pose-atlas.png",
+  "sha256": "a1864f15f52c0eb0286049ef81e14c19e5fed9e9c9d8909510c866af38d64344",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "scale": 0.38317757009345793,
+  "alpha_cutoff": 150,
+  "id": "ash-reaper",
+  "authoring_tool": "tools/build_guard_redraw.py",
+  "pose_order": [
+    "idle",
+    "start",
+    "windup",
+    "impact",
+    "follow-through",
+    "settle"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/ash-reaper/guard-redraw/registered/front.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/ash-reaper/front/guard-redraw/weapon-arm.png",
+        "free-arm": "asset/character/player/icon/layers/ash-reaper/front/guard-redraw/free-arm.png",
+        "weapon": "asset/character/player/icon/layers/ash-reaper/front/guard-redraw/weapon.png",
+        "head": "asset/character/player/icon/layers/ash-reaper/front/guard-redraw/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/ash-reaper/front/guard-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/ash-reaper/front/guard-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/ash-reaper/front/guard-redraw/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/ash-reaper/guard-redraw/registered/side.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/ash-reaper/side/guard-redraw/weapon-arm.png",
+        "weapon": "asset/character/player/icon/layers/ash-reaper/side/guard-redraw/weapon.png",
+        "head": "asset/character/player/icon/layers/ash-reaper/side/guard-redraw/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/ash-reaper/side/guard-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/ash-reaper/side/guard-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/ash-reaper/side/guard-redraw/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/ash-reaper/guard-redraw/registered/back.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/ash-reaper/back/guard-redraw/weapon-arm.png",
+        "free-arm": "asset/character/player/icon/layers/ash-reaper/back/guard-redraw/free-arm.png",
+        "weapon": "asset/character/player/icon/layers/ash-reaper/back/guard-redraw/weapon.png",
+        "head": "asset/character/player/icon/layers/ash-reaper/back/guard-redraw/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/ash-reaper/back/guard-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/ash-reaper/back/guard-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/ash-reaper/back/guard-redraw/body.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "original_atlas": "asset/character/player/icon/source/flameblade/guard-text-redraw/pose-atlas.png",
+  "sha256": "b8b8c4bed719486e8c4f7c30236ce68b279be768c1666987b4e070890e98a34a",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "scale": 0.354978354978355,
+  "alpha_cutoff": 150,
+  "boot_fit": "asset/character/player/icon/source/flameblade/guard-text-redraw/boots.json",
+  "id": "flameblade",
+  "authoring_tool": "tools/build_guard_redraw.py",
+  "pose_order": [
+    "idle",
+    "start",
+    "windup",
+    "impact",
+    "follow-through",
+    "settle"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/flameblade/guard-text-redraw/registered/front.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/flameblade/front/guard-text-redraw/weapon-arm.png",
+        "free-arm": "asset/character/player/icon/layers/flameblade/front/guard-text-redraw/free-arm.png",
+        "weapon": "asset/character/player/icon/layers/flameblade/front/guard-text-redraw/weapon.png",
+        "hair-left": "asset/character/player/icon/layers/flameblade/front/guard-text-redraw/hair-left.png",
+        "hair-right": "asset/character/player/icon/layers/flameblade/front/guard-text-redraw/hair-right.png",
+        "head": "asset/character/player/icon/layers/flameblade/front/guard-text-redraw/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/flameblade/front/guard-text-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/flameblade/front/guard-text-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/flameblade/front/guard-text-redraw/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/flameblade/guard-text-redraw/registered/side.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/flameblade/side/guard-text-redraw/weapon-arm.png",
+        "weapon": "asset/character/player/icon/layers/flameblade/side/guard-text-redraw/weapon.png",
+        "hair-tail": "asset/character/player/icon/layers/flameblade/side/guard-text-redraw/hair-tail.png",
+        "head": "asset/character/player/icon/layers/flameblade/side/guard-text-redraw/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/flameblade/side/guard-text-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/flameblade/side/guard-text-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/flameblade/side/guard-text-redraw/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/flameblade/guard-text-redraw/registered/back.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/flameblade/back/guard-text-redraw/weapon-arm.png",
+        "weapon": "asset/character/player/icon/layers/flameblade/back/guard-text-redraw/weapon.png",
+        "hair-left": "asset/character/player/icon/layers/flameblade/back/guard-text-redraw/hair-left.png",
+        "hair-right": "asset/character/player/icon/layers/flameblade/back/guard-text-redraw/hair-right.png",
+        "hair-tail": "asset/character/player/icon/layers/flameblade/back/guard-text-redraw/hair-tail.png",
+        "head": "asset/character/player/icon/layers/flameblade/back/guard-text-redraw/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/flameblade/back/guard-text-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/flameblade/back/guard-text-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/flameblade/back/guard-text-redraw/body.png"
+      }
+    }
+  }
+}

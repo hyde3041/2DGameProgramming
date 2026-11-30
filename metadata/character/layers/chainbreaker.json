@@ -1,6 +1,6 @@
 {
   "id": "chainbreaker",
-  "name": "쇄도 전사",
+  "name": "텍사스",
   "authoring_tool": "tools/build_guard_sprites.py",
   "method": "whole_cels",
   "native_cell": [

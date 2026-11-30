@@ -1,0 +1,103 @@
+{
+  "original_atlas": "asset/character/player/icon/source/flameblade/guard-redraw/pose-atlas.png",
+  "sha256": "989842aa4d63a8a9719702d80d0b0bdf46f9931ea9b4a8515ce5c3c474dd0d7f",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "scale": 0.41836734693877553,
+  "alpha_cutoff": 150,
+  "id": "flameblade",
+  "authoring_tool": "tools/build_guard_redraw.py",
+  "pose_order": [
+    "idle",
+    "start",
+    "windup",
+    "impact",
+    "follow-through",
+    "settle"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/flameblade/guard-redraw/registered/front.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/flameblade/front/guard-redraw/weapon-arm.png",
+        "free-arm": "asset/character/player/icon/layers/flameblade/front/guard-redraw/free-arm.png",
+        "weapon": "asset/character/player/icon/layers/flameblade/front/guard-redraw/weapon.png",
+        "hair-left": "asset/character/player/icon/layers/flameblade/front/guard-redraw/hair-left.png",
+        "hair-right": "asset/character/player/icon/layers/flameblade/front/guard-redraw/hair-right.png",
+        "head": "asset/character/player/icon/layers/flameblade/front/guard-redraw/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/flameblade/front/guard-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/flameblade/front/guard-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/flameblade/front/guard-redraw/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/flameblade/guard-redraw/registered/side.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/flameblade/side/guard-redraw/weapon-arm.png",
+        "weapon": "asset/character/player/icon/layers/flameblade/side/guard-redraw/weapon.png",
+        "hair-tail": "asset/character/player/icon/layers/flameblade/side/guard-redraw/hair-tail.png",
+        "head": "asset/character/player/icon/layers/flameblade/side/guard-redraw/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/flameblade/side/guard-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/flameblade/side/guard-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/flameblade/side/guard-redraw/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/flameblade/guard-redraw/registered/back.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/flameblade/back/guard-redraw/weapon-arm.png",
+        "weapon": "asset/character/player/icon/layers/flameblade/back/guard-redraw/weapon.png",
+        "hair-left": "asset/character/player/icon/layers/flameblade/back/guard-redraw/hair-left.png",
+        "hair-right": "asset/character/player/icon/layers/flameblade/back/guard-redraw/hair-right.png",
+        "head": "asset/character/player/icon/layers/flameblade/back/guard-redraw/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/flameblade/back/guard-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/flameblade/back/guard-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/flameblade/back/guard-redraw/body.png"
+      }
+    }
+  }
+}

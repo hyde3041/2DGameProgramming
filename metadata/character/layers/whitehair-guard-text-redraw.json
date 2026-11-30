@@ -1,0 +1,109 @@
+{
+  "original_atlas": "asset/character/player/icon/source/whitehair/guard-text-redraw/pose-atlas.png",
+  "sha256": "e4b6ec43b28e61538d98ca92f95f6bc820dd70446f4dccddd5849115a0989818",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "scale": 0.47126436781609193,
+  "alpha_cutoff": 150,
+  "boot_fit": "asset/character/player/icon/source/whitehair/guard-text-redraw/boots.json",
+  "id": "whitehair",
+  "authoring_tool": "tools/build_guard_redraw.py",
+  "pose_order": [
+    "idle",
+    "start",
+    "windup",
+    "impact",
+    "follow-through",
+    "settle",
+    "passing",
+    "return-strike"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      6,
+      3,
+      3,
+      7,
+      7,
+      4,
+      4,
+      5,
+      5,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/whitehair/guard-text-redraw/registered/front.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/whitehair/front/guard-text-redraw/weapon-arm.png",
+        "free-arm": "asset/character/player/icon/layers/whitehair/front/guard-text-redraw/free-arm.png",
+        "weapon": "asset/character/player/icon/layers/whitehair/front/guard-text-redraw/weapon.png",
+        "dragon-tail": "asset/character/player/icon/layers/whitehair/front/guard-text-redraw/dragon-tail.png",
+        "hair-tail": "asset/character/player/icon/layers/whitehair/front/guard-text-redraw/hair-tail.png",
+        "head": "asset/character/player/icon/layers/whitehair/front/guard-text-redraw/head.png",
+        "coat-tail": "asset/character/player/icon/layers/whitehair/front/guard-text-redraw/coat-tail.png",
+        "legs": "asset/character/player/icon/layers/whitehair/front/guard-text-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/whitehair/front/guard-text-redraw/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/whitehair/guard-text-redraw/registered/side.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/whitehair/side/guard-text-redraw/weapon-arm.png",
+        "free-arm": "asset/character/player/icon/layers/whitehair/side/guard-text-redraw/free-arm.png",
+        "weapon": "asset/character/player/icon/layers/whitehair/side/guard-text-redraw/weapon.png",
+        "dragon-tail": "asset/character/player/icon/layers/whitehair/side/guard-text-redraw/dragon-tail.png",
+        "hair-tail": "asset/character/player/icon/layers/whitehair/side/guard-text-redraw/hair-tail.png",
+        "head": "asset/character/player/icon/layers/whitehair/side/guard-text-redraw/head.png",
+        "coat-tail": "asset/character/player/icon/layers/whitehair/side/guard-text-redraw/coat-tail.png",
+        "legs": "asset/character/player/icon/layers/whitehair/side/guard-text-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/whitehair/side/guard-text-redraw/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/whitehair/guard-text-redraw/registered/back.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/whitehair/back/guard-text-redraw/weapon-arm.png",
+        "free-arm": "asset/character/player/icon/layers/whitehair/back/guard-text-redraw/free-arm.png",
+        "weapon": "asset/character/player/icon/layers/whitehair/back/guard-text-redraw/weapon.png",
+        "dragon-tail": "asset/character/player/icon/layers/whitehair/back/guard-text-redraw/dragon-tail.png",
+        "hair-tail": "asset/character/player/icon/layers/whitehair/back/guard-text-redraw/hair-tail.png",
+        "head": "asset/character/player/icon/layers/whitehair/back/guard-text-redraw/head.png",
+        "coat-tail": "asset/character/player/icon/layers/whitehair/back/guard-text-redraw/coat-tail.png",
+        "legs": "asset/character/player/icon/layers/whitehair/back/guard-text-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/whitehair/back/guard-text-redraw/body.png"
+      }
+    }
+  }
+}

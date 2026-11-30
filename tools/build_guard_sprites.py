@@ -44,8 +44,8 @@ ATTACK_CELS = {
 GUARDS = {
     "sun-hammer": ("18-sun-hammer", "해무리 망치병", "#e9b970",
                    ("hammer-tempo", "sun-wheel"), "망치 휘두르기"),
-    "chainbreaker": ("19-chainbreaker", "쇄도 전사", "#8dcbb5",
-                     ("rush-readiness", "chain-surge"), "양손 클로 교차 할퀴기"),
+    "chainbreaker": ("19-chainbreaker", "텍사스", "#e7b762",
+                     ("rush-readiness", "sword-rain"), "쌍검 교차 베기"),
     "ash-reaper": ("20-ash-reaper", "회색 집행자", "#9fb7db",
                    ("reaper-tempo", "ash-judgment"), "낫 베기"),
     "flameblade": ("21-flameblade", "홍염 검사", "#fb8e70",
@@ -262,23 +262,23 @@ def skill_icon(skill, color):
         pen.line((9, 9, 9, 14), fill=light)
         pen.line((7, 11, 11, 11), fill=light)
     elif skill == "rush-readiness":
-        # A braced glove with three separate silver talons.
-        pen.polygon(((6, 20), (10, 14), (17, 13), (20, 17), (13, 25), (9, 25)), fill=color)
-        pen.line(((7, 22), (10, 25), (13, 25)), fill="#467184", width=2)
-        for x, y in ((10, 15), (14, 15), (17, 18)):
-            pen.polygon(((x, y), (x + 2, y - 6), (x + 7, y - 10), (x + 4, y - 4),
-                         (x + 2, y + 1)), fill=light)
+        for x, y in ((6, 22), (13, 24)):
+            pen.line((x, y + 3, x + 3, y - 1), fill=color, width=2)
+            pen.line((x - 1, y - 2, x + 6, y), fill="#e1ae69", width=2)
+            pen.polygon(((x + 1, y - 3), (x + 9, y - 15), (x + 10, y - 17),
+                         (x + 10, y - 12), (x + 4, y - 2)), fill="#e0edf0")
     elif skill == "sun-wheel":
         pen.ellipse((7, 7, 25, 25), fill=color)
         pen.ellipse((10, 10, 22, 22), fill="#4d3844", outline=light)
         pen.line((16, 10, 16, 22), fill=light, width=2)
         pen.line((10, 16, 22, 16), fill=light, width=2)
-    elif skill == "chain-surge":
-        for x in (6, 10, 14):
-            pen.polygon(((x, 7), (x + 5, 12), (x + 12, 24), (x + 5, 18)), fill="#587b91")
-        for x in (5, 10, 15):
-            pen.polygon(((x, 25), (x + 2, 16), (x + 12, 7), (x + 6, 16)), fill=color)
-            pen.line(((x + 2, 20), (x + 5, 15), (x + 10, 10)), fill=light)
+    elif skill == "sword-rain":
+        for x, y, length in ((10, 9, 11), (23, 7, 12), (17, 11, 16)):
+            pen.line((x, y - 3, x, y), fill=light)
+            pen.line(((x - 3, y - 1), (x, y + 1), (x + 3, y - 1)), fill=color, width=2)
+            pen.polygon(((x - 1, y + 2), (x + 2, y + 2), (x, y + length),
+                         (x - 1, y + length - 3)), fill=color)
+            pen.line((x, y + 2, x, y + length - 2), fill=light)
     elif skill == "ash-judgment":
         pen.arc((8, 6, 27, 23), 200, 318, fill=light, width=4)
         pen.line(((18, 9), (19, 16), (11, 26)), fill=color, width=2)

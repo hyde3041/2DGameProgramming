@@ -1,0 +1,126 @@
+{
+  "original_atlas": "asset/character/player/icon/source/swordsman/guard-text-redraw/pose-atlas.png",
+  "sha256": "6cd13769eacb99e53630625e2ed53a6b6351a53805ea986c4e984355ebeb04a6",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "scale": 0.4530386740331492,
+  "alpha_cutoff": 150,
+  "boot_fit": "asset/character/player/icon/source/swordsman/guard-text-redraw/boots.json",
+  "id": "swordsman",
+  "authoring_tool": "tools/build_guard_redraw.py",
+  "pose_order": [
+    "idle",
+    "start",
+    "windup",
+    "impact",
+    "follow-through",
+    "settle",
+    "passing",
+    "return-strike"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5,
+      0
+    ],
+    "sword_dance": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      2,
+      6,
+      6,
+      6,
+      3,
+      4,
+      7,
+      7,
+      5,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/swordsman/guard-text-redraw/registered/front.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/swordsman/front/guard-text-redraw/weapon-arm.png",
+        "weapon": "asset/character/player/icon/layers/swordsman/front/guard-text-redraw/weapon.png",
+        "head": "asset/character/player/icon/layers/swordsman/front/guard-text-redraw/head.png",
+        "cape": "asset/character/player/icon/layers/swordsman/front/guard-text-redraw/cape.png",
+        "free-arm": "asset/character/player/icon/layers/swordsman/front/guard-text-redraw/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/swordsman/front/guard-text-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/swordsman/front/guard-text-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/swordsman/front/guard-text-redraw/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/swordsman/guard-text-redraw/registered/side.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/swordsman/side/guard-text-redraw/weapon-arm.png",
+        "weapon": "asset/character/player/icon/layers/swordsman/side/guard-text-redraw/weapon.png",
+        "hair-tail": "asset/character/player/icon/layers/swordsman/side/guard-text-redraw/hair-tail.png",
+        "head": "asset/character/player/icon/layers/swordsman/side/guard-text-redraw/head.png",
+        "cape": "asset/character/player/icon/layers/swordsman/side/guard-text-redraw/cape.png",
+        "cloth-hem": "asset/character/player/icon/layers/swordsman/side/guard-text-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/swordsman/side/guard-text-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/swordsman/side/guard-text-redraw/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/swordsman/guard-text-redraw/registered/back.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/swordsman/back/guard-text-redraw/weapon-arm.png",
+        "weapon": "asset/character/player/icon/layers/swordsman/back/guard-text-redraw/weapon.png",
+        "hair-tail": "asset/character/player/icon/layers/swordsman/back/guard-text-redraw/hair-tail.png",
+        "head": "asset/character/player/icon/layers/swordsman/back/guard-text-redraw/head.png",
+        "cape": "asset/character/player/icon/layers/swordsman/back/guard-text-redraw/cape.png",
+        "free-arm": "asset/character/player/icon/layers/swordsman/back/guard-text-redraw/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/swordsman/back/guard-text-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/swordsman/back/guard-text-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/swordsman/back/guard-text-redraw/body.png"
+      }
+    }
+  },
+  "side_idle": "foot-planted breathing and a 16-frame scarf ripple"
+}

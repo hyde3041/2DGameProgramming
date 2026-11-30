@@ -1,9 +1,6 @@
 {
   "id": "whitehair",
   "name": "백발 검사",
-  "idle_animation_id": "whitehair-katana",
-  "source_attack_metadata": "metadata/character/attack/whitehair-katana.json",
-  "source_attack_version": 13,
   "cell_size": [
     320,
     320
@@ -14,23 +11,23 @@
   ],
   "fps": 16,
   "frames_per_direction": 16,
-  "side_facing": "left",
+  "layer_rig": "metadata/character/layers/whitehair-guard-silhouette-fit.json",
+  "action_label": "베기",
+  "native_pixel_art": true,
+  "idle_animation_id": "whitehair-guard-silhouette-fit",
+  "side_facing": "right",
+  "hit_frame": 7,
   "direction_aliases": {
     "right": "side"
   },
-  "direction_notes": {
-    "front": "Authored front view, used when facing down.",
-    "side": "Authored left-facing view; mirror only for right-facing rendering.",
-    "back": "Authored rear-facing katana idle and attack; used when facing up."
-  },
   "directional_attack_sheets": {
     "front": {
-      "file": "asset/character/player/main/9-whitehair/katana/front/attack-sheet.png",
+      "file": "asset/character/player/main/9-whitehair/guard-silhouette-fit/front/attack-sheet.png",
       "width": 1280,
       "height": 1280,
       "columns": 4,
       "rows": 4,
-      "loop": true,
+      "loop": false,
       "frame_duration_ms": 62.5,
       "frames": [
         {
@@ -276,12 +273,12 @@
       ]
     },
     "side": {
-      "file": "asset/character/player/main/9-whitehair/katana/side/attack-sheet.png",
+      "file": "asset/character/player/main/9-whitehair/guard-silhouette-fit/side/attack-sheet.png",
       "width": 1280,
       "height": 1280,
       "columns": 4,
       "rows": 4,
-      "loop": true,
+      "loop": false,
       "frame_duration_ms": 62.5,
       "frames": [
         {
@@ -527,12 +524,12 @@
       ]
     },
     "back": {
-      "file": "asset/character/player/main/9-whitehair/katana/back/attack-sheet.png",
+      "file": "asset/character/player/main/9-whitehair/guard-silhouette-fit/back/attack-sheet.png",
       "width": 1280,
       "height": 1280,
       "columns": 4,
       "rows": 4,
-      "loop": true,
+      "loop": false,
       "frame_duration_ms": 62.5,
       "frames": [
         {
@@ -778,10 +775,506 @@
       ]
     }
   },
-  "style_registration": "metadata/character/whitehair-katana-style-v10-registration.json",
-  "attack_registration": "metadata/character/whitehair-katana-denoise-v13-registration.json",
-  "back_registration": "metadata/character/whitehair-katana-denoise-v13-registration.json",
-  "denoise_registration": "metadata/character/whitehair-katana-denoise-v13-registration.json",
-  "previous_rgb_restoration": "metadata/character/whitehair-katana-complete-v12-restoration.json",
-  "denoise_generation": "metadata/character/whitehair-katana-denoise-v13-generation.json"
+  "weapon_socket_frames": {
+    "front": [
+      [
+        [
+          76,
+          119
+        ],
+        [
+          95,
+          139
+        ]
+      ],
+      [
+        [
+          77,
+          119
+        ],
+        [
+          95,
+          139
+        ]
+      ],
+      [
+        [
+          80,
+          118
+        ],
+        [
+          100,
+          134
+        ]
+      ],
+      [
+        [
+          79,
+          118
+        ],
+        [
+          100,
+          134
+        ]
+      ],
+      [
+        [
+          80,
+          118
+        ],
+        [
+          103,
+          130
+        ]
+      ],
+      [
+        [
+          79,
+          118
+        ],
+        [
+          102,
+          130
+        ]
+      ],
+      [
+        [
+          79,
+          117
+        ],
+        [
+          117,
+          120
+        ]
+      ],
+      [
+        [
+          94,
+          109
+        ],
+        [
+          123,
+          110
+        ]
+      ],
+      [
+        [
+          96,
+          109
+        ],
+        [
+          125,
+          110
+        ]
+      ],
+      [
+        [
+          62,
+          85
+        ],
+        [
+          39,
+          53
+        ]
+      ],
+      [
+        [
+          63,
+          85
+        ],
+        [
+          40,
+          53
+        ]
+      ],
+      [
+        [
+          97,
+          110
+        ],
+        [
+          123,
+          119
+        ]
+      ],
+      [
+        [
+          95,
+          110
+        ],
+        [
+          121,
+          119
+        ]
+      ],
+      [
+        [
+          75,
+          119
+        ],
+        [
+          94,
+          139
+        ]
+      ],
+      [
+        [
+          75,
+          119
+        ],
+        [
+          94,
+          139
+        ]
+      ],
+      [
+        [
+          76,
+          119
+        ],
+        [
+          95,
+          139
+        ]
+      ]
+    ],
+    "side": [
+      [
+        [
+          81,
+          121
+        ],
+        [
+          101,
+          140
+        ]
+      ],
+      [
+        [
+          82,
+          121
+        ],
+        [
+          101,
+          140
+        ]
+      ],
+      [
+        [
+          91,
+          118
+        ],
+        [
+          111,
+          125
+        ]
+      ],
+      [
+        [
+          90,
+          118
+        ],
+        [
+          110,
+          125
+        ]
+      ],
+      [
+        [
+          84,
+          117
+        ],
+        [
+          112,
+          122
+        ]
+      ],
+      [
+        [
+          83,
+          117
+        ],
+        [
+          111,
+          122
+        ]
+      ],
+      [
+        [
+          81,
+          116
+        ],
+        [
+          42,
+          120
+        ]
+      ],
+      [
+        [
+          100,
+          108
+        ],
+        [
+          133,
+          108
+        ]
+      ],
+      [
+        [
+          102,
+          108
+        ],
+        [
+          135,
+          108
+        ]
+      ],
+      [
+        [
+          102,
+          86
+        ],
+        [
+          128,
+          52
+        ]
+      ],
+      [
+        [
+          103,
+          86
+        ],
+        [
+          129,
+          52
+        ]
+      ],
+      [
+        [
+          101,
+          112
+        ],
+        [
+          132,
+          122
+        ]
+      ],
+      [
+        [
+          99,
+          112
+        ],
+        [
+          130,
+          122
+        ]
+      ],
+      [
+        [
+          80,
+          121
+        ],
+        [
+          101,
+          139
+        ]
+      ],
+      [
+        [
+          80,
+          121
+        ],
+        [
+          101,
+          139
+        ]
+      ],
+      [
+        [
+          81,
+          121
+        ],
+        [
+          101,
+          140
+        ]
+      ]
+    ],
+    "back": [
+      [
+        [
+          93,
+          116
+        ],
+        [
+          93,
+          116
+        ]
+      ],
+      [
+        [
+          92,
+          116
+        ],
+        [
+          92,
+          116
+        ]
+      ],
+      [
+        [
+          94,
+          119
+        ],
+        [
+          94,
+          119
+        ]
+      ],
+      [
+        [
+          95,
+          119
+        ],
+        [
+          95,
+          119
+        ]
+      ],
+      [
+        [
+          94,
+          118
+        ],
+        [
+          94,
+          118
+        ]
+      ],
+      [
+        [
+          95,
+          118
+        ],
+        [
+          95,
+          118
+        ]
+      ],
+      [
+        [
+          63,
+          119
+        ],
+        [
+          44,
+          123
+        ]
+      ],
+      [
+        [
+          107,
+          108
+        ],
+        [
+          134,
+          109
+        ]
+      ],
+      [
+        [
+          105,
+          108
+        ],
+        [
+          132,
+          109
+        ]
+      ],
+      [
+        [
+          102,
+          85
+        ],
+        [
+          127,
+          53
+        ]
+      ],
+      [
+        [
+          101,
+          85
+        ],
+        [
+          126,
+          53
+        ]
+      ],
+      [
+        [
+          101,
+          114
+        ],
+        [
+          129,
+          122
+        ]
+      ],
+      [
+        [
+          103,
+          114
+        ],
+        [
+          131,
+          122
+        ]
+      ],
+      [
+        [
+          94,
+          116
+        ],
+        [
+          94,
+          116
+        ]
+      ],
+      [
+        [
+          94,
+          116
+        ],
+        [
+          94,
+          116
+        ]
+      ],
+      [
+        [
+          93,
+          116
+        ],
+        [
+          93,
+          116
+        ]
+      ]
+    ]
+  },
+  "release_points": {
+    "front": [
+      246,
+      220
+    ],
+    "side": [
+      266,
+      216
+    ],
+    "back": [
+      268,
+      218
+    ]
+  }
 }

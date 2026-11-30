@@ -1,0 +1,108 @@
+{
+  "original_atlas": "asset/character/player/icon/source/whitehair/guard-redraw/pose-atlas.png",
+  "sha256": "7186098998263891d6acb197ecf730977f01fcbc7e289ad48d2d668f040b1ec1",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "scale": 0.36444444444444446,
+  "alpha_cutoff": 150,
+  "addon_scale": 0.18385650224215247,
+  "addon_atlas": "asset/character/player/icon/source/whitehair/guard-redraw/addon-atlas.png",
+  "addon_sha256": "c19f7de7d51f156f1d10193e25fac86261ea495615221d7c5f5bcc0f5dba1350",
+  "id": "whitehair",
+  "authoring_tool": "tools/build_guard_redraw.py",
+  "pose_order": [
+    "idle",
+    "start",
+    "windup",
+    "impact",
+    "follow-through",
+    "settle",
+    "passing",
+    "return-strike"
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      6,
+      3,
+      3,
+      7,
+      7,
+      4,
+      4,
+      5,
+      5,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/whitehair/guard-redraw/registered/front.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/whitehair/front/guard-redraw/weapon-arm.png",
+        "weapon": "asset/character/player/icon/layers/whitehair/front/guard-redraw/weapon.png",
+        "hair-left": "asset/character/player/icon/layers/whitehair/front/guard-redraw/hair-left.png",
+        "hair-right": "asset/character/player/icon/layers/whitehair/front/guard-redraw/hair-right.png",
+        "head": "asset/character/player/icon/layers/whitehair/front/guard-redraw/head.png",
+        "coat-tail": "asset/character/player/icon/layers/whitehair/front/guard-redraw/coat-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/whitehair/front/guard-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/whitehair/front/guard-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/whitehair/front/guard-redraw/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/whitehair/guard-redraw/registered/side.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/whitehair/side/guard-redraw/weapon-arm.png",
+        "weapon": "asset/character/player/icon/layers/whitehair/side/guard-redraw/weapon.png",
+        "free-arm": "asset/character/player/icon/layers/whitehair/side/guard-redraw/free-arm.png",
+        "hair-tail": "asset/character/player/icon/layers/whitehair/side/guard-redraw/hair-tail.png",
+        "head": "asset/character/player/icon/layers/whitehair/side/guard-redraw/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/whitehair/side/guard-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/whitehair/side/guard-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/whitehair/side/guard-redraw/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/whitehair/guard-redraw/registered/back.png",
+      "visible_idle_parts": {
+        "weapon-arm": "asset/character/player/icon/layers/whitehair/back/guard-redraw/weapon-arm.png",
+        "hair-braid": "asset/character/player/icon/layers/whitehair/back/guard-redraw/hair-braid.png",
+        "hair-tail": "asset/character/player/icon/layers/whitehair/back/guard-redraw/hair-tail.png",
+        "head": "asset/character/player/icon/layers/whitehair/back/guard-redraw/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/whitehair/back/guard-redraw/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/whitehair/back/guard-redraw/legs.png",
+        "body": "asset/character/player/icon/layers/whitehair/back/guard-redraw/body.png"
+      }
+    }
+  }
+}
