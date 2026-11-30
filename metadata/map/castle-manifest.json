@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "map_count": 4,
+  "map_count": 7,
   "maps": [
     {
       "id": "castle-0",
@@ -61,6 +61,51 @@
         64
       ],
       "metadata": "metadata/map/castle-3.json"
+    },
+    {
+      "id": "castle-4",
+      "number": 4,
+      "name": "잿불 제련소",
+      "file": "asset/map/stage/main/castle/castle-4.png",
+      "category": "battle",
+      "tier": 7,
+      "columns": 11,
+      "rows": 7,
+      "cell_size": [
+        64,
+        64
+      ],
+      "metadata": "metadata/map/castle-4.json"
+    },
+    {
+      "id": "castle-5",
+      "number": 5,
+      "name": "봉인의 지하묘",
+      "file": "asset/map/stage/main/castle/castle-5.png",
+      "category": "battle",
+      "tier": 8,
+      "columns": 9,
+      "rows": 8,
+      "cell_size": [
+        60,
+        60
+      ],
+      "metadata": "metadata/map/castle-5.json"
+    },
+    {
+      "id": "castle-6",
+      "number": 6,
+      "name": "월광 첨탑",
+      "file": "asset/map/stage/main/castle/castle-6.png",
+      "category": "battle",
+      "tier": 9,
+      "columns": 10,
+      "rows": 8,
+      "cell_size": [
+        60,
+        60
+      ],
+      "metadata": "metadata/map/castle-6.json"
     }
   ]
 }

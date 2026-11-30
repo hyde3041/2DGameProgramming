@@ -72,21 +72,21 @@ def castle_backdrop():
     draw.rectangle((0, 0, 399, 43), fill="#201923")
     draw.line((0, 43, 399, 43), fill="#633644")
 
-    panel = ((27, 60), (373, 60), (381, 68), (381, 202),
-             (373, 210), (27, 210), (19, 202), (19, 68))
+    panel = ((27, 60), (373, 60), (381, 68), (381, 231),
+             (373, 239), (27, 239), (19, 231), (19, 68))
     draw.polygon(panel, fill=PANEL)
     draw.line((*panel, panel[0]), fill="#866277", width=2)
     draw.line((29, 63, 371, 63), fill="#57435a")
-    draw.line((29, 207, 371, 207), fill="#382c40")
+    draw.line((29, 236, 371, 236), fill="#382c40")
     for x in (28, 372):
-        for y in (69, 201):
+        for y in (69, 230):
             shade = "#c49a75"
             draw.polygon(((x, y - 2), (x + 2, y), (x, y + 2), (x - 2, y)), fill=shade)
     return world.resize((800, 600), Image.Resampling.NEAREST)
 
 
 def room_badge(kind, index, *, start=False):
-    base = {0: "#414052", 3: "#594037", 4: "#5c3549"}.get(kind, "#503744")
+    base = {0: "#414052", 2: "#52483c", 3: "#594037", 4: "#5c3549"}.get(kind, "#503744")
     image = Image.new("RGB", (32, 32), "#2b222e")
     draw = ImageDraw.Draw(image)
     draw.rectangle((1, 1, 30, 30), outline="#a77883")
@@ -109,6 +109,16 @@ def room_badge(kind, index, *, start=False):
             draw.line((11, 20, 20, 20), fill="#ab8799")
         else:
             draw.polygon(((16, 16), (18, 19), (16, 22), (14, 19)), fill="#ec9968")
+    elif kind == 2:
+        bag = ((12, 7), (20, 7), (18, 13), (23, 17), (24, 24),
+               (21, 26), (10, 26), (7, 23), (9, 17), (14, 13))
+        draw.polygon(bag, fill=shadow)
+        draw.polygon(((13, 8), (18, 8), (16, 13), (20, 16), (22, 22),
+                      (20, 24), (11, 24), (9, 22), (11, 17), (15, 13)), fill="#a77265")
+        draw.line((12, 13, 20, 13), fill=gold, width=2)
+        draw.ellipse((14, 16, 21, 23), fill="#655044", outline=gold)
+        draw.line((17, 18, 17, 21), fill="#edd6a4")
+        draw.line((12, 17, 10, 22), fill="#d09a75")
     elif kind == 3:
         draw.rounded_rectangle((5, 10, 26, 24), radius=3, fill="#302129")
         draw.rectangle((7, 14, 24, 22), fill="#a26246")
