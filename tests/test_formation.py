@@ -1,13 +1,11 @@
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import patch
-
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "game/code"))
 
 from character import DEPLOYMENT_COSTS, Player
-from user import BATTLE_REWARD_SCENE, CHAMPION_SHOP_SCENE, FORMATION_SCENE, FORMATION_SIZE, User
+from recruitment import RecruitmentTicket
+from user import BATTLE_REWARD_SCENE, FORMATION_SCENE, FORMATION_SIZE, OPERATION_PREVIEW_SCENE, RELIC_SCENE, User
 
 
 def player(profile, cost):
@@ -30,7 +28,7 @@ class FormationTests(unittest.TestCase):
     def test_editor_validates_scene_slot_and_owned_identity(self):
         self.user.character = self.roster
         first = self.roster[0]
-        for scene in (0, 2, CHAMPION_SHOP_SCENE, BATTLE_REWARD_SCENE):
+        for scene in (0, 2, RELIC_SCENE, BATTLE_REWARD_SCENE):
             self.user.scene = scene
             self.assertFalse(self.user.open_formation())
         self.user.scene = 1
@@ -86,6 +84,21 @@ class FormationTests(unittest.TestCase):
         self.assertEqual(self.user.formation_slots, tuple(self.roster[i] for i in (1, 2, 8, 3, 4, 5, 0, 6)))
         self.assertEqual(self.user.battle_party, tuple(self.roster[:8]))
 
+    def test_operation_formation_returns_to_preview_on_save_or_cancel(self):
+        self.user.scene = OPERATION_PREVIEW_SCENE
+        self.user.character = self.roster
+        self.assertTrue(self.user.open_formation())
+        self.assertTrue(self.user.set_formation_slot(0, self.roster[-1]))
+        self.assertTrue(self.user.close_formation(save=True))
+        self.assertEqual(self.user.scene, OPERATION_PREVIEW_SCENE)
+        self.assertIs(self.user.battle_party[0], self.roster[-1])
+
+        self.assertTrue(self.user.open_formation())
+        self.assertTrue(self.user.set_formation_slot(0, self.roster[0]))
+        self.assertTrue(self.user.close_formation())
+        self.assertEqual(self.user.scene, OPERATION_PREVIEW_SCENE)
+        self.assertIs(self.user.battle_party[0], self.roster[-1])
+
     def test_stale_owned_members_are_ignored_and_small_roster_refills_once(self):
         first, other, replacement = self.roster[:3]
         self.user.character = [first, other, other]
@@ -100,7 +113,7 @@ class FormationTests(unittest.TestCase):
         self.assertTrue(self.user.quick_fill_formation())
         self.assertEqual(self.user.formation_slots, (replacement, other) + (None,) * 6)
 
-    def test_party_controls_deployment_while_shop_uses_entire_roster(self):
+    def test_party_controls_deployment_while_recruiting_can_upgrade_a_reserve(self):
         self.user.character = self.roster
         reserve, selected = self.roster[0], self.roster[-1]
         self.user.open_formation()
@@ -112,15 +125,10 @@ class FormationTests(unittest.TestCase):
         self.assertFalse(self.user.deploy_character(reserve, [1, 1], 0.0))
         self.assertTrue(self.user.deploy_character(selected, [1, 1], 0.0))
         self.assertTrue(self.user.finish_battle(cleared=True))
-        with (
-            patch("user.choices", side_effect=lambda tiers, *, weights: [tiers[0]]),
-            patch("user.choice", side_effect=lambda tier: tier[0]),
-        ):
-            self.assertTrue(self.user.open_champion_shop())
-        self.assertEqual(len(self.user.champion_shop), 5)
-        self.assertIs(self.user.champion_shop[0], reserve)
-        self.assertTrue(self.user.buy_champion(0))
-        self.user.close_champion_shop()
+        ticket = RecruitmentTicket("가드", (reserve,))
+        self.assertIs(ticket.recruit(self.user, 0), reserve)
+        self.assertEqual(reserve.champion_copies, 2)
+        self.user.close_battle_rewards()
         self.user.begin_battle(4, 1.0)
         self.assertEqual(self.user.battle_party, (selected,))
         self.assertFalse(self.user.can_deploy(reserve, 1.0))

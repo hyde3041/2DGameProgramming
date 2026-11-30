@@ -6,7 +6,6 @@ from ui_drawing import draw_centered_text, draw_ui_rect, rect_contains, text_wid
 from user import FORMATION_SIZE
 
 
-ROUTE_FORMATION_RECT = (630, 26, 146, 42)
 BACK_RECT = (24, 22, 42, 36)
 QUICK_FILL_RECT = (518, 22, 146, 36)
 CLEAR_RECT = (676, 22, 100, 36)
@@ -90,7 +89,8 @@ def _skill(icon, x, y, unlocked):
         _block((x + 14, y + 13, 2, 3), (26, 38, 51))
 
 
-def _draw_slot(index, character, portraits, skill_icons, definitions, label_font, small_font, mouse, *, selected):
+def _draw_slot(index, character, portraits, skill_icons, definitions, label_font, small_font, mouse,
+               *, selected, deployment_cost):
     rect = slot_rect(index)
     left, top, width, height = rect
     hovered = rect_contains(rect, *mouse)
@@ -110,11 +110,11 @@ def _draw_slot(index, character, portraits, skill_icons, definitions, label_font
     _picture(portraits[character.profile], left + 42, top + 41, 70)
     _block((left + 7, top + 6, 2, 70), accent)
     _card_shell((left + 10, top + 57, 47, 18), (22, 29, 39), accent)
-    draw_centered_text(small_font, f"배치 {character.cost}", left + 33, top + 66, INK)
+    draw_centered_text(small_font, f"배치 {deployment_cost(character)}", left + 33, top + 66, INK)
     _label(label_font, definition["name"], left + 86, top + 21, INK)
     _label(small_font, class_label, left + 86, top + 45, accent)
-    _label(small_font, f"{character.star_level}성", left + 86, top + 64,
-           BRASS if character.star_level > 1 else MUTED)
+    awakened = character.star_level == 2
+    _label(small_font, "각성" if awakened else "기본", left + 86, top + 64, BRASS if awakened else MUTED)
     icons = skill_icons[character.profile]
     for slot in (1, 2):
         icon = icons[slot - 1] if slot <= len(icons) else None
@@ -139,10 +139,6 @@ def _draw_roster(index, portrait, definition, small_font, mouse, *, assigned):
     first_top = top + (77 if split_name else 85)
     for line, label in enumerate(parts):
         draw_centered_text(small_font, label, left + width // 2, first_top + line * 14, INK)
-
-
-def draw_route_formation_button(user, font, mouse):
-    _button(ROUTE_FORMATION_RECT, f"편성  {len(user.battle_party)}/{FORMATION_SIZE}", font, mouse, primary=True)
 
 
 class FormationScreen:
@@ -231,7 +227,7 @@ class FormationScreen:
         _block((514, 126, 248, 1), EDGE)
         for index, character in enumerate(slots):
             _draw_slot(index, character, portraits, skill_icons, definitions, label_font, small_font, mouse,
-                       selected=index == self.selected_slot)
+                       selected=index == self.selected_slot, deployment_cost=user.deployment_cost)
         for index, character in enumerate(self._roster_page(user)):
             _draw_roster(index, portraits[character.profile], _portrait_details(character, definitions),
                          small_font, mouse, assigned=character in slots)
