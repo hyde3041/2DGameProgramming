@@ -993,17 +993,22 @@
     "castle-overlord": {
       "name": "마왕",
       "folder": "18-castle-overlord",
-      "action": "붉은 대검 베기",
+      "action": "한손 푸른 대검 베기",
       "walk_fps": 11,
       "attack_fps": 12,
       "impact_frame": 9,
       "walk_loop": true,
       "attack_loop": false,
       "connected_pose_atlas": true,
-      "pose_atlas": "asset/pixel/character/monster/icon/source/18-castle-overlord/pose-atlas.png",
-      "walk_sheet": "asset/pixel/character/monster/main/18-castle-overlord/side/walk-sheet-fine.png",
-      "attack_sheet": "asset/pixel/character/monster/main/18-castle-overlord/side/attack-sheet-fine.png",
-      "boss_skill_sheet": "asset/pixel/character/monster/main/18-castle-overlord/side/boss-skill-sheet.png"
+      "pose_atlas": "asset/pixel/character/monster/icon/source/18-castle-overlord/stone-gatekeeper-cast-poses.png",
+      "walk_sheet": "asset/pixel/character/monster/main/18-castle-overlord/side/stone-gatekeeper-walk-sheet.png",
+      "attack_sheet": "asset/pixel/character/monster/main/18-castle-overlord/side/stone-gatekeeper-attack-sheet.png",
+      "castle_cast_sheet": "asset/pixel/character/monster/main/18-castle-overlord/side/stone-gatekeeper-cast-sheet.png",
+      "castle_cast_eye_sheet": "asset/pixel/character/monster/main/18-castle-overlord/side/stone-gatekeeper-cast-eyes-sheet.png",
+      "castle_cracked_walk_sheet": "asset/pixel/character/monster/main/18-castle-overlord/side/stone-gatekeeper-cracked-walk-sheet.png",
+      "castle_cracked_attack_sheet": "asset/pixel/character/monster/main/18-castle-overlord/side/stone-gatekeeper-cracked-attack-sheet.png",
+      "castle_cracked_cast_sheet": "asset/pixel/character/monster/main/18-castle-overlord/side/stone-gatekeeper-cracked-cast-sheet.png",
+      "castle_cracked_cast_eye_sheet": "asset/pixel/character/monster/main/18-castle-overlord/side/stone-gatekeeper-cracked-cast-eyes-sheet.png"
     },
     "cave-bat": {
       "name": "광맥 박쥐",
