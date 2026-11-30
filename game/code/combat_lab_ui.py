@@ -2,14 +2,15 @@
 
 import pico2d
 
+from character import PURE_MEDICS
 from character_skills import character_skill
 from ui_drawing import draw_centered_text, draw_ui_rect, rect_contains, text_width
 
 
 LAB_ENTRY_RECT = (626, 26, 150, 42)
-LAB_ROUTE_RECT = (483, 26, 133, 42)
 LAB_EXIT_RECT = (650, 14, 130, 34)
 LAB_ARENA_RECT = (250, 72, 530, 386)
+LAB_TILE_SIZE = (57, 42)
 
 PAGE_SIZE = 9
 ROSTER_RECT = (20, 72, 216, 512)
@@ -20,6 +21,7 @@ FACING_LABELS = {"down": "정면", "up": "후면", "left": "왼쪽", "right": "�
 FACING_RECTS = {facing: (304 + index * 60, 478, 56, 30)
                 for index, facing in enumerate(FACING_LABELS)}
 STAR_RECTS = {1: (551, 478, 39, 30), 2: (594, 478, 39, 30)}
+STAR_LABELS = {1: "기본", 2: "각성"}
 TARGET_RECTS = {count: (680 + (count - 1) * 29, 478, 25, 30) for count in (1, 2, 3)}
 SPEED_RECTS = {0: (618, 91, 47, 27), .5: (669, 91, 47, 27), 1: (720, 91, 47, 27)}
 SPEED_LABELS = {0: "정지", .5: "0.5배", 1: "1배"}
@@ -55,6 +57,19 @@ def roster_row_rect(index):
     return 32, 111 + index * 46, 192, 42
 
 
+def lab_cell_center(pos):
+    left, top, width, height = LAB_ARENA_RECT
+    tile_width, tile_height = LAB_TILE_SIZE
+    return (left + width / 2 + (pos[0] - 3) * tile_width,
+            top + height - 23 - (pos[1] + .5) * tile_height)
+
+
+def lab_cell_at(x, y):
+    center_x, center_y = lab_cell_center((0, 0))
+    width, height = LAB_TILE_SIZE
+    return int((x - center_x + width / 2) // width), int((center_y - y + height / 2) // height)
+
+
 def _fill(rect, color):
     draw_ui_rect(rect, (*color, 255))
 
@@ -87,9 +102,8 @@ def _button(rect, label, font, mouse, *, accent=TEAL, enabled=True, active=False
                        accent if enabled else MUTED)
 
 
-def draw_lab_entry(font, mouse, *, route=False):
-    rect = LAB_ROUTE_RECT if route else LAB_ENTRY_RECT
-    _button(rect, "전투 실험실  F2", font, mouse, active=True)
+def draw_lab_entry(font, mouse):
+    _button(LAB_ENTRY_RECT, "전투 실험실  F2", font, mouse, active=True)
 
 
 def _character_definition(definitions, profile):
@@ -123,6 +137,8 @@ class CombatLabScreen:
 
     def key(self, lab, key):
         if key == pico2d.SDLK_ESCAPE:
+            if lab.cancel_device():
+                return
             return "exit"
         if key in FACING_KEYS:
             lab.set_direction(FACING_KEYS[key])
@@ -140,6 +156,9 @@ class CombatLabScreen:
     def click(self, lab, x, y):
         if rect_contains(LAB_EXIT_RECT, x, y):
             return "exit"
+        if lab.device_slot is not None and rect_contains(LAB_ARENA_RECT, x, y) and y > 128:
+            lab.cast_skill(lab.device_slot, target_cell=lab_cell_at(x, y))
+            return
         if rect_contains(ROSTER_PREV_RECT, x, y):
             self.scroll(lab, 1)
             return
@@ -196,7 +215,7 @@ class CombatLabScreen:
         draw_ui_rect((262, 82, 506, 46), (20, 32, 44, 237))
         player = lab.player
         _label(label_font, definition["name"], 272, 95, INK)
-        _label(small_font, f"{FACING_LABELS[player.direction]} · {player.star_level}성", 272, 114, TEAL)
+        _label(small_font, f"{FACING_LABELS[player.direction]} · {STAR_LABELS[player.star_level]}", 272, 114, TEAL)
         _meter(small_font, "HP", player.hp, player.maxHp, 438, 91, TEAL)
         _meter(small_font, "MP", round(player.mp), player.maxMp, 438, 113, (134, 186, 247))
         for speed, rect in SPEED_RECTS.items():
@@ -206,27 +225,30 @@ class CombatLabScreen:
         _fill((250, 469, 530, 115), PANEL)
         _outline((250, 469, 530, 115), EDGE)
         _label(small_font, "방향", 265, 493, MUTED)
-        _label(small_font, "표적", 644, 493, MUTED)
+        healing = lab.player.profile in PURE_MEDICS
+        _label(small_font, "아군" if healing else "표적", 644, 493, MUTED)
         for facing, rect in FACING_RECTS.items():
             _button(rect, FACING_LABELS[facing], small_font, mouse, active=lab.player.direction == facing)
         for stars, rect in STAR_RECTS.items():
-            _button(rect, f"{stars}성", small_font, mouse, active=lab.player.star_level == stars, accent=GOLD)
+            _button(rect, STAR_LABELS[stars], small_font, mouse, active=lab.player.star_level == stars, accent=GOLD)
         for count, rect in TARGET_RECTS.items():
             _button(rect, str(count), small_font, mouse, active=lab.target_count == count)
 
-        hint = "Space 기본 공격 · 1/2 스킬 (MP 자동 충전) · 방향키 회전"
+        basic_label = "기본 치유" if healing else ACTION_LABELS["basic"]
+        hint = f"Space {basic_label} · 1/2 스킬 (MP 자동 충전) · 방향키 회전"
         for action, rect in ACTION_RECTS.items():
             slot = {"skill1": 1, "skill2": 2}.get(action)
             enabled = slot is None or lab.player.is_skill_unlocked(slot)
             accent = RED if action == "enemy_attack" else GOLD if action == "basic" else TEAL
-            _button(rect, ACTION_LABELS[action], label_font, mouse, accent=accent, enabled=enabled,
+            label = basic_label if action == "basic" else ACTION_LABELS[action]
+            _button(rect, label, label_font, mouse, accent=accent, enabled=enabled,
                     active=action == "repeat" and lab.auto_attack)
             if slot is not None and rect_contains(rect, *mouse):
                 spec = character_skill(lab.player.profile, slot)
                 if spec is None:
                     hint = f"스킬 {slot} 미설정"
                 elif not enabled:
-                    hint = "2성에서 스킬 2 해금"
+                    hint = "각성 후 스킬 2 해금"
                 else:
                     name = definition["skills"][slot - 1]["name"]
                     hint = f"{name} · {spec.detail}"
