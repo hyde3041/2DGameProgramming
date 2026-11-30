@@ -1,0 +1,131 @@
+{
+  "id": "gladiia",
+  "name": "글래디아",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_specialist_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/gladiia/pose-atlas.png",
+  "original_sha256": "be4cf939cf5d64890011a124ad5b281abe52b06da1ff8004079d9d5a9d20e5dd",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.2586750788643533,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      126,
+      108,
+      96
+    ],
+    [
+      144,
+      161,
+      120
+    ],
+    [
+      138,
+      137,
+      116
+    ],
+    [
+      124,
+      128,
+      113
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/gladiia/registered/front.png",
+      "sha256": "4cffc997e8e18c2e5b1803a090bee9d4606910a118b7b796a6967e7c9978b084",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/gladiia/front/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/gladiia/front/visible/equipment.png",
+        "free-arm": "asset/character/player/icon/layers/gladiia/front/visible/free-arm.png",
+        "hair-tail": "asset/character/player/icon/layers/gladiia/front/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/gladiia/front/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/gladiia/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/gladiia/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/gladiia/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/gladiia/registered/side.png",
+      "sha256": "845de09b9643078c8efbbfbdb49f31575e5e5d05846c9bb85cf3108b13f8c96c",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/gladiia/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/gladiia/side/visible/equipment.png",
+        "hair-tail": "asset/character/player/icon/layers/gladiia/side/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/gladiia/side/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/gladiia/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/gladiia/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/gladiia/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/gladiia/registered/back.png",
+      "sha256": "224cf47c2a9db5c31b7597d5dab910b3db2fb705e1a0ab87e7ed10700323b2ea",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/gladiia/back/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/gladiia/back/visible/equipment.png",
+        "hair-tail": "asset/character/player/icon/layers/gladiia/back/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/gladiia/back/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/gladiia/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/gladiia/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/gladiia/back/visible/body.png"
+      }
+    }
+  }
+}

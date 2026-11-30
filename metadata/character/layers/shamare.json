@@ -1,0 +1,130 @@
+{
+  "id": "shamare",
+  "name": "샤마르",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_specialist_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/shamare/pose-atlas.png",
+  "original_sha256": "39ba0a336ef3a3dede96eb71e1e24dd1612c1c87adcef0b73749ca69e2b20040",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.24624624624624625,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      106,
+      120,
+      96
+    ],
+    [
+      114,
+      120,
+      106
+    ],
+    [
+      137,
+      129,
+      132
+    ],
+    [
+      108,
+      126,
+      96
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/shamare/registered/front.png",
+      "sha256": "6ad7d49c3a70917251448e7c1fdba2dde50f08ab7794944ab704b1509c4de7ab",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/shamare/front/visible/casting-arm.png",
+        "free-arm": "asset/character/player/icon/layers/shamare/front/visible/free-arm.png",
+        "equipment": "asset/character/player/icon/layers/shamare/front/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/shamare/front/visible/head.png",
+        "rear-hair": "asset/character/player/icon/layers/shamare/front/visible/rear-hair.png",
+        "legs": "asset/character/player/icon/layers/shamare/front/visible/legs.png",
+        "cloth-hem": "asset/character/player/icon/layers/shamare/front/visible/cloth-hem.png",
+        "body": "asset/character/player/icon/layers/shamare/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/shamare/registered/side.png",
+      "sha256": "34ab08fd466a3973e6fad865e52d2bd23ca03b77e88815ed4939247a26e1debb",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/shamare/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/shamare/side/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/shamare/side/visible/head.png",
+        "rear-hair": "asset/character/player/icon/layers/shamare/side/visible/rear-hair.png",
+        "legs": "asset/character/player/icon/layers/shamare/side/visible/legs.png",
+        "cloth-hem": "asset/character/player/icon/layers/shamare/side/visible/cloth-hem.png",
+        "body": "asset/character/player/icon/layers/shamare/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/shamare/registered/back.png",
+      "sha256": "6c4b8ebd73a9ab672c2944c1e0630be9065e288d5d724c1d94ea99f12ec8370d",
+      "visible_idle_parts": {
+        "head": "asset/character/player/icon/layers/shamare/back/visible/head.png",
+        "rear-hair": "asset/character/player/icon/layers/shamare/back/visible/rear-hair.png",
+        "casting-arm": "asset/character/player/icon/layers/shamare/back/visible/casting-arm.png",
+        "legs": "asset/character/player/icon/layers/shamare/back/visible/legs.png",
+        "cloth-hem": "asset/character/player/icon/layers/shamare/back/visible/cloth-hem.png",
+        "body": "asset/character/player/icon/layers/shamare/back/visible/body.png"
+      }
+    }
+  }
+}

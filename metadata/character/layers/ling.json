@@ -1,0 +1,133 @@
+{
+  "id": "ling",
+  "name": "링",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_specialist_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/ling/pose-atlas.png",
+  "original_sha256": "54fcc194c4fae1a1764094e16f05655b7387ded368ace6070e4ae824a76d2148",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.24773413897280966,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      118,
+      140,
+      107
+    ],
+    [
+      130,
+      131,
+      120
+    ],
+    [
+      154,
+      152,
+      139
+    ],
+    [
+      125,
+      147,
+      106
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/ling/registered/front.png",
+      "sha256": "da76afb25bf996b6499607fdaa1b2403647bcf8f80aef26c2927e6a529d2a96a",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/ling/front/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/ling/front/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/ling/front/visible/head.png",
+        "free-arm": "asset/character/player/icon/layers/ling/front/visible/free-arm.png",
+        "hair-tail": "asset/character/player/icon/layers/ling/front/visible/hair-tail.png",
+        "free-hair-tail": "asset/character/player/icon/layers/ling/front/visible/free-hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/ling/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/ling/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/ling/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/ling/registered/side.png",
+      "sha256": "72dd2f13e9bcaf620a689623140711466d5d39522f426b338c8ba5cc4b73ba68",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/ling/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/ling/side/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/ling/side/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/ling/side/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/ling/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/ling/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/ling/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/ling/registered/back.png",
+      "sha256": "f4a129a135709199cab94f4d93cd25bce7b2652ca58a13ed7c3291c450f78770",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/ling/back/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/ling/back/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/ling/back/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/ling/back/visible/hair-tail.png",
+        "free-arm": "asset/character/player/icon/layers/ling/back/visible/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/ling/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/ling/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/ling/back/visible/body.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "id": "angelina",
+  "name": "안젤리나",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_specialist_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/angelina/pose-atlas.png",
+  "original_sha256": "dfc26d822bec54a333a704de3ff9a8e24ae813492f63a3a2d2f1078a02413b70",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.24773413897280966,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      132,
+      146,
+      98
+    ],
+    [
+      170,
+      148,
+      112
+    ],
+    [
+      124,
+      141,
+      124
+    ],
+    [
+      133,
+      150,
+      101
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/angelina/registered/front.png",
+      "sha256": "65d8c15d8622aa510404895e2d2ed72eee7789f0504aa7ebbd3ed64f2269b60c",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/angelina/front/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/angelina/front/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/angelina/front/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/angelina/front/visible/hair-tail.png",
+        "free-arm": "asset/character/player/icon/layers/angelina/front/visible/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/angelina/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/angelina/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/angelina/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/angelina/registered/side.png",
+      "sha256": "8448e1121856e8efcbfd2bd36b2b44774d141a19be39ed0b2be6c735f7150ff0",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/angelina/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/angelina/side/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/angelina/side/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/angelina/side/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/angelina/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/angelina/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/angelina/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/angelina/registered/back.png",
+      "sha256": "5748002067d92374996f007a174b8b419475013e89a55018d0ed4d9c53bc65b1",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/angelina/back/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/angelina/back/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/angelina/back/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/angelina/back/visible/hair-tail.png",
+        "free-arm": "asset/character/player/icon/layers/angelina/back/visible/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/angelina/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/angelina/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/angelina/back/visible/body.png"
+      }
+    }
+  }
+}

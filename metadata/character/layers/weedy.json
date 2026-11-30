@@ -1,0 +1,135 @@
+{
+  "id": "weedy",
+  "name": "위디",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_specialist_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/weedy/pose-atlas.png",
+  "original_sha256": "5533acb948527eb5abaefc3302fbaee210d6748a2a1f3bc85d0f0a72f1fe8184",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.25,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      135,
+      132,
+      138
+    ],
+    [
+      144,
+      135,
+      133
+    ],
+    [
+      150,
+      148,
+      142
+    ],
+    [
+      134,
+      134,
+      144
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/weedy/registered/front.png",
+      "sha256": "3403e29fb2f014001154adff80d07f6ef74b26d3290ffbac50cbd01047d07392",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/weedy/front/visible/casting-arm.png",
+        "free-arm": "asset/character/player/icon/layers/weedy/front/visible/free-arm.png",
+        "equipment": "asset/character/player/icon/layers/weedy/front/visible/equipment.png",
+        "left-ponytail": "asset/character/player/icon/layers/weedy/front/visible/left-ponytail.png",
+        "right-ponytail": "asset/character/player/icon/layers/weedy/front/visible/right-ponytail.png",
+        "head": "asset/character/player/icon/layers/weedy/front/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/weedy/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/weedy/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/weedy/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/weedy/registered/side.png",
+      "sha256": "7b956795c22c884b3ac533d3a2dc12e2f62770fd3411f0a6e6b1f6f36299b855",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/weedy/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/weedy/side/visible/equipment.png",
+        "canister": "asset/character/player/icon/layers/weedy/side/visible/canister.png",
+        "hair-tail": "asset/character/player/icon/layers/weedy/side/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/weedy/side/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/weedy/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/weedy/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/weedy/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/weedy/registered/back.png",
+      "sha256": "4b3bda13a6d572888031cd712e2c7045e70eef23ee588f87998200d0fe88d27e",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/weedy/back/visible/equipment.png",
+        "casting-arm": "asset/character/player/icon/layers/weedy/back/visible/casting-arm.png",
+        "free-arm": "asset/character/player/icon/layers/weedy/back/visible/free-arm.png",
+        "left-ponytail": "asset/character/player/icon/layers/weedy/back/visible/left-ponytail.png",
+        "right-ponytail": "asset/character/player/icon/layers/weedy/back/visible/right-ponytail.png",
+        "head": "asset/character/player/icon/layers/weedy/back/visible/head.png",
+        "cloth-hem": "asset/character/player/icon/layers/weedy/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/weedy/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/weedy/back/visible/body.png"
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "ascalon",
+  "name": "아스카론",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_specialist_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/ascalon/pose-atlas.png",
+  "original_sha256": "d42bb737592cf61e3d0493dd1aebf0f52f3477f1bbe57db38f56d051aab583f7",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.25308641975308643,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      118,
+      127,
+      106
+    ],
+    [
+      117,
+      149,
+      115
+    ],
+    [
+      184,
+      164,
+      149
+    ],
+    [
+      120,
+      124,
+      116
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/ascalon/registered/front.png",
+      "sha256": "58f76407b8e98ce9e23be814f874575f7562ab659c91a5ac2e9c998b3cb6a4ff",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/ascalon/front/visible/casting-arm.png",
+        "free-arm": "asset/character/player/icon/layers/ascalon/front/visible/free-arm.png",
+        "equipment": "asset/character/player/icon/layers/ascalon/front/visible/equipment.png",
+        "offhand-blade": "asset/character/player/icon/layers/ascalon/front/visible/offhand-blade.png",
+        "head": "asset/character/player/icon/layers/ascalon/front/visible/head.png",
+        "rear-hair": "asset/character/player/icon/layers/ascalon/front/visible/rear-hair.png",
+        "cloth-hem": "asset/character/player/icon/layers/ascalon/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/ascalon/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/ascalon/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/ascalon/registered/side.png",
+      "sha256": "52e8009b959fc5eff96d254f39b2fe64f8f0d17d0ccab9f1c4bf1949f35401fe",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/ascalon/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/ascalon/side/visible/equipment.png",
+        "offhand-blade": "asset/character/player/icon/layers/ascalon/side/visible/offhand-blade.png",
+        "head": "asset/character/player/icon/layers/ascalon/side/visible/head.png",
+        "rear-hair": "asset/character/player/icon/layers/ascalon/side/visible/rear-hair.png",
+        "cloth-hem": "asset/character/player/icon/layers/ascalon/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/ascalon/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/ascalon/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/ascalon/registered/back.png",
+      "sha256": "af0de4dceb224ba82f7acdfee2643a980d46142685696a43895cdefa6c9ffef7",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/ascalon/back/visible/casting-arm.png",
+        "free-arm": "asset/character/player/icon/layers/ascalon/back/visible/free-arm.png",
+        "equipment": "asset/character/player/icon/layers/ascalon/back/visible/equipment.png",
+        "offhand-blade": "asset/character/player/icon/layers/ascalon/back/visible/offhand-blade.png",
+        "head": "asset/character/player/icon/layers/ascalon/back/visible/head.png",
+        "rear-hair": "asset/character/player/icon/layers/ascalon/back/visible/rear-hair.png",
+        "cloth-hem": "asset/character/player/icon/layers/ascalon/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/ascalon/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/ascalon/back/visible/body.png"
+      }
+    }
+  }
+}

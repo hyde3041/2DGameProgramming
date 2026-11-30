@@ -1,0 +1,132 @@
+{
+  "id": "dorothy",
+  "name": "도로시",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_specialist_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/dorothy/pose-atlas.png",
+  "original_sha256": "0b6dad703fcb725377eba74e5d95181731ce92afe5c7e18bf5064de44233ef2c",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.24260355029585798,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      109,
+      126,
+      94
+    ],
+    [
+      119,
+      117,
+      104
+    ],
+    [
+      136,
+      120,
+      116
+    ],
+    [
+      104,
+      126,
+      100
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/dorothy/registered/front.png",
+      "sha256": "1fdc57227ecd560e6d4dba45e85707426635203b7e52b6d872dd94ebd2b2474c",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/dorothy/front/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/dorothy/front/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/dorothy/front/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/dorothy/front/visible/hair-tail.png",
+        "free-arm": "asset/character/player/icon/layers/dorothy/front/visible/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/dorothy/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/dorothy/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/dorothy/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/dorothy/registered/side.png",
+      "sha256": "cc465e25dc947df22c7bbf4148832e4183b269fb3082045b244693c45dd53329",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/dorothy/side/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/dorothy/side/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/dorothy/side/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/dorothy/side/visible/hair-tail.png",
+        "cloth-hem": "asset/character/player/icon/layers/dorothy/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/dorothy/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/dorothy/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/dorothy/registered/back.png",
+      "sha256": "c5cbac51b0275f783c0db5e26b79c247fbfab850cb23c834fed925e050c74d5e",
+      "visible_idle_parts": {
+        "casting-arm": "asset/character/player/icon/layers/dorothy/back/visible/casting-arm.png",
+        "equipment": "asset/character/player/icon/layers/dorothy/back/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/dorothy/back/visible/head.png",
+        "hair-tail": "asset/character/player/icon/layers/dorothy/back/visible/hair-tail.png",
+        "free-arm": "asset/character/player/icon/layers/dorothy/back/visible/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/dorothy/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/dorothy/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/dorothy/back/visible/body.png"
+      }
+    }
+  }
+}
