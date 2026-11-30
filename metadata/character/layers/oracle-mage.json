@@ -1,0 +1,130 @@
+{
+  "id": "oracle-mage",
+  "name": "별점술사",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_caster_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/oracle-mage/pose-atlas.png",
+  "original_sha256": "25143aa61e04d7e2656557e7b1b1af26b7581580856de834ccac515066f42896",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.26198083067092653,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      128,
+      117,
+      100
+    ],
+    [
+      126,
+      118,
+      100
+    ],
+    [
+      164,
+      116,
+      132
+    ],
+    [
+      124,
+      116,
+      106
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/oracle-mage/registered/front.png",
+      "sha256": "6e87236ac50a554a4a0e60fbad680fa5fea10912b94b5b00e93d738080dd16e6",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/oracle-mage/front/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/oracle-mage/front/visible/head.png",
+        "casting-arm": "asset/character/player/icon/layers/oracle-mage/front/visible/casting-arm.png",
+        "free-arm": "asset/character/player/icon/layers/oracle-mage/front/visible/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/oracle-mage/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/oracle-mage/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/oracle-mage/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/oracle-mage/registered/side.png",
+      "sha256": "038435e211bb38bb2be2fcd530a70af7a2e11037864a851bfe6cdb9be7293630",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/oracle-mage/side/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/oracle-mage/side/visible/head.png",
+        "casting-arm": "asset/character/player/icon/layers/oracle-mage/side/visible/casting-arm.png",
+        "free-arm": "asset/character/player/icon/layers/oracle-mage/side/visible/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/oracle-mage/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/oracle-mage/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/oracle-mage/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/oracle-mage/registered/back.png",
+      "sha256": "42534e4a2262ee44759163f3551042ce76e81fe3c72f7f9133f5d02c271f77ff",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/oracle-mage/back/visible/equipment.png",
+        "head": "asset/character/player/icon/layers/oracle-mage/back/visible/head.png",
+        "casting-arm": "asset/character/player/icon/layers/oracle-mage/back/visible/casting-arm.png",
+        "free-arm": "asset/character/player/icon/layers/oracle-mage/back/visible/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/oracle-mage/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/oracle-mage/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/oracle-mage/back/visible/body.png"
+      }
+    }
+  }
+}

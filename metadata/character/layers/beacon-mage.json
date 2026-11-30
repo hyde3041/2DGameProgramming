@@ -1,0 +1,135 @@
+{
+  "id": "beacon-mage",
+  "name": "극광술사",
+  "method": "whole_pixel_poses",
+  "authoring_tool": "tools/build_caster_sprites.py",
+  "original_atlas": "asset/character/player/icon/source/beacon-mage/pose-atlas.png",
+  "original_sha256": "9d7007ef037a9ac166d6a71e30f051d01d3fb4266bdecd178d95542e2669360b",
+  "native_cell": [
+    160,
+    160
+  ],
+  "native_pivot": [
+    80,
+    144
+  ],
+  "authoring_scale": 0.25153374233128833,
+  "alpha_cutoff": 180,
+  "source_views": [
+    "front",
+    "side",
+    "back"
+  ],
+  "pose_order": [
+    "idle",
+    "prepare",
+    "cast",
+    "recover"
+  ],
+  "source_sole_centers": [
+    [
+      107,
+      120,
+      121
+    ],
+    [
+      106,
+      122,
+      117
+    ],
+    [
+      128,
+      114,
+      134
+    ],
+    [
+      106,
+      122,
+      111
+    ]
+  ],
+  "frame_order": {
+    "idle": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "attack": [
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      0,
+      0
+    ]
+  },
+  "views": {
+    "front": {
+      "source": "asset/character/player/icon/source/beacon-mage/registered/front.png",
+      "sha256": "2c9dc9a1b3b7c7c68224daf1c6bc7d3df0aac66b60defd2ebfef975eae3870e0",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/beacon-mage/front/visible/equipment.png",
+        "hair-tail": "asset/character/player/icon/layers/beacon-mage/front/visible/hair-tail.png",
+        "free-hair-tail": "asset/character/player/icon/layers/beacon-mage/front/visible/free-hair-tail.png",
+        "head": "asset/character/player/icon/layers/beacon-mage/front/visible/head.png",
+        "casting-arm": "asset/character/player/icon/layers/beacon-mage/front/visible/casting-arm.png",
+        "free-arm": "asset/character/player/icon/layers/beacon-mage/front/visible/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/beacon-mage/front/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/beacon-mage/front/visible/legs.png",
+        "body": "asset/character/player/icon/layers/beacon-mage/front/visible/body.png"
+      }
+    },
+    "side": {
+      "source": "asset/character/player/icon/source/beacon-mage/registered/side.png",
+      "sha256": "b96b0c823a0ce9a25bd5aed18c7832f985c66e2f6f6eaadf6c18ff44afcddde0",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/beacon-mage/side/visible/equipment.png",
+        "hair-tail": "asset/character/player/icon/layers/beacon-mage/side/visible/hair-tail.png",
+        "head": "asset/character/player/icon/layers/beacon-mage/side/visible/head.png",
+        "casting-arm": "asset/character/player/icon/layers/beacon-mage/side/visible/casting-arm.png",
+        "free-arm": "asset/character/player/icon/layers/beacon-mage/side/visible/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/beacon-mage/side/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/beacon-mage/side/visible/legs.png",
+        "body": "asset/character/player/icon/layers/beacon-mage/side/visible/body.png"
+      }
+    },
+    "back": {
+      "source": "asset/character/player/icon/source/beacon-mage/registered/back.png",
+      "sha256": "a328587f47ade16bb987c8066462ad348644e658059770a1180730e01a5693b7",
+      "visible_idle_parts": {
+        "equipment": "asset/character/player/icon/layers/beacon-mage/back/visible/equipment.png",
+        "hair-tail": "asset/character/player/icon/layers/beacon-mage/back/visible/hair-tail.png",
+        "free-hair-tail": "asset/character/player/icon/layers/beacon-mage/back/visible/free-hair-tail.png",
+        "head": "asset/character/player/icon/layers/beacon-mage/back/visible/head.png",
+        "casting-arm": "asset/character/player/icon/layers/beacon-mage/back/visible/casting-arm.png",
+        "free-arm": "asset/character/player/icon/layers/beacon-mage/back/visible/free-arm.png",
+        "cloth-hem": "asset/character/player/icon/layers/beacon-mage/back/visible/cloth-hem.png",
+        "legs": "asset/character/player/icon/layers/beacon-mage/back/visible/legs.png",
+        "body": "asset/character/player/icon/layers/beacon-mage/back/visible/body.png"
+      }
+    }
+  }
+}
