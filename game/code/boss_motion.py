@@ -11,6 +11,7 @@ class BossPose(NamedTuple):
     opacity: float = 1.0
     facing: str | None = None
     sheet: str = "boss_skill"
+    glow: float = 0.0
 
 
 def _charge_pose(path, fallback_facing, progress, frame, opacity=1.0):
@@ -52,6 +53,43 @@ def antler_echo_pose(event, now):
     return _antler_charge_pose(event, now, 1, opacity=opacity)
 
 
+def _castle_pose(event, now):
+    age = now - event.impact_at
+    facing = getattr(event, "facing", None)
+    if event.kind == "castle-shield-break":
+        return BossPose(6 if age < .35 else 7, sheet="castle_cast") if age < .54 else None
+    if event.kind == "castle-shield-renew":
+        return BossPose(7 if age < .20 else 2 if age < .58 else 5,
+                        sheet="castle_cast", glow=.58)
+    if event.kind == "castle-seal-break":
+        if age >= .85:
+            return None
+        return BossPose(6 if age < .60 else 7, facing=facing,
+                        sheet="castle_cast", glow=max(0.0, .32 - age))
+
+    if age < 0:
+        progress = (now - event.started_at) / (event.impact_at - event.started_at)
+        if event.kind == "castle-poison":
+            frame = 0 if progress < .16 else 1
+        else:
+            frame = 1 if progress < .18 else 2
+        return BossPose(frame, facing=facing, sheet="castle_cast", glow=.34 + .61 * progress)
+
+    if event.kind == "castle-fireball":
+        # Both volleys sample the same swing, each at its own launch time.
+        releases = {ball.starts_at for ball in event.fireballs}
+        if any(0 < start - now <= .18 for start in releases):
+            return BossPose(2, facing=facing, sheet="castle_cast", glow=.95)
+        age = now - max((start for start in releases if start <= now), default=event.impact_at)
+    if age >= .61:
+        return None
+    if event.kind == "castle-poison":
+        frame = 1 if age < .14 else 4 if age < .31 else 5
+    else:
+        frame = 3 if age < .16 else 4 if age < .36 else 5
+    return BossPose(frame, facing=facing, sheet="castle_cast", glow=max(.20, 1 - age * 1.38))
+
+
 def boss_pose(event, now, *, detached=False):
     """Return a frame from the six-key sprite atlas, or resume locomotion."""
     age = now - event.impact_at
@@ -76,10 +114,16 @@ def boss_pose(event, now, *, detached=False):
         if remaining < .24:
             return BossPose(5, flight=1 - remaining / .24)
         return BossPose(4) if age < .38 or event.monster.state != "attack" else None
-    if event.kind == "castle-shield-break" and age < .54:
-        return BossPose(3 if age < .22 else 4)
-    if event.kind == "castle-shield-renew":
-        return BossPose(1 if age < .18 else 2 if age < .54 else 5)
+    if event.kind in ("castle-poison", "castle-fireball", "castle-seal", "castle-seal-break",
+                      "castle-shield-break", "castle-shield-renew"):
+        return _castle_pose(event, now)
+    if event.kind == "centipede-sweep":
+        if age < 0:
+            charge = (now - event.started_at) / (event.impact_at - event.started_at)
+            frame = 0 if charge < .20 else 3 if charge < .70 else 5
+        else:
+            frame = 8 if age < .17 else 11 if age < .36 else 14
+        return BossPose(frame, sheet="attack")
     if event.kind == "centipede-guard" and age < .18:
         x, y = event.monster.pos
         side = -1 if event.target[0] < event.origin[0] else 1

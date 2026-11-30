@@ -9,7 +9,7 @@ FOREST_SPLIT_BOSS = "forest-split-boss"
 FOREST_BOSS_FAST = "forest-boss-fast"
 FOREST_BOSS_HEAVY = "forest-boss-heavy"
 CASTLE_OVERLORD = "castle-overlord"
-CASTLE_VULNERABILITY_SECONDS = 4.0
+CASTLE_VULNERABILITY_SECONDS = 4.6
 CASTLE_VULNERABILITY_MULTIPLIER = 1.5
 
 
@@ -89,8 +89,8 @@ class BossPhases:
             origin = tuple(parent.pos)
             branches = []
             for index, (profile, hp, speed, attack_speed, damage) in enumerate((
-                    (FOREST_BOSS_FAST, 44, 1.18, 1.30, 2),
-                    (FOREST_BOSS_HEAVY, 78, .68, .85, 4))):
+                    (FOREST_BOSS_FAST, 44, 1.08, 1.30, 5),
+                    (FOREST_BOSS_HEAVY, 78, .64, .85, 9))):
                 child = Monster(profile=profile, hp=hp, moveSpeed=speed, attackSpeed=attack_speed,
                                 damage=damage, direction=parent.direction, lethal_attacks=parent.lethal_attacks,
                                 attack_hit_phase=(7 if index == 0 else 8) / 16)

@@ -8,10 +8,40 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "game/code"))
 
 import map as dungeon
 from boss_phases import CASTLE_OVERLORD, FOREST_BOSS_FAST, FOREST_BOSS_HEAVY, FOREST_SPLIT_BOSS, BossPhases
+from main import BOSS_ESCAPE_PROFILES, BOSS_HALF_HEALTH_PROFILES
 from monster import Monster, split_defeated_monsters
+from player_combat import PlayerCombat
 
 
 class BossPhaseTests(unittest.TestCase):
+    def test_half_health_immunity_blocks_follow_up_hits_then_expires_once(self):
+        for profile in BOSS_HALF_HEALTH_PROFILES:
+            with self.subTest(profile=profile):
+                combat = PlayerCombat(half_health_profiles=BOSS_HALF_HEALTH_PROFILES)
+                boss = Monster(profile=profile, hp=175, attackSpeed=1, damage=5)
+                boss.assign_route((0, 0), (2, 0), [(0, 0), (1, 0), (2, 0)], now=0)
+                boss.pos = [0.5, 0]
+
+                combat._hit(boss, 400, "1-swordsman", "right", 4)
+                self.assertEqual((boss.hp, boss.half_health_started_at), (88, 4))
+                combat._hit(boss, 400, "1-swordsman", "right", 4, kind="skill")
+                self.assertFalse(boss.pull_toward((1, 0), 4.5, distance=.5))
+                self.assertEqual((boss.hp, len(combat.effects)), (88, 1))
+
+                expires_at = boss.half_health_invulnerable_until
+                self.assertFalse(boss.is_half_health_invulnerable(expires_at))
+                combat._hit(boss, 400, "1-swordsman", "right", expires_at)
+                self.assertEqual((boss.hp, boss.half_health_started_at), (0, 4))
+
+    def test_boss_fragments_and_regular_monsters_keep_normal_hp(self):
+        combat = PlayerCombat(boss_profiles=BOSS_ESCAPE_PROFILES, half_health_profiles=BOSS_HALF_HEALTH_PROFILES)
+        for profile in (FOREST_BOSS_FAST, FOREST_BOSS_HEAVY, "goblin"):
+            with self.subTest(profile=profile):
+                monster = Monster(profile=profile, hp=100, attackSpeed=1, damage=5)
+                combat._hit(monster, 400, "1-swordsman", "right", 4)
+                self.assertEqual(monster.hp, 0)
+                self.assertIsNone(monster.half_health_started_at)
+
     def test_forest_boss_splits_once_onto_two_walkable_paths_from_the_altar(self):
         with (patch.object(dungeon, "load_image", return_value=object()),
               patch.object(dungeon, "battle_cells", {}), patch.object(dungeon, "battle_grid", {}),
@@ -56,7 +86,7 @@ class BossPhaseTests(unittest.TestCase):
         boss.hit_armor = 0
         phases.after_damage(boss, boss.hp, 1, 4)
         self.assertEqual(phases.before_damage(boss, 100, 4.2), 150)
-        self.assertEqual(phases.before_damage(boss, 100, 8), 100)
+        self.assertEqual(phases.before_damage(boss, 100, 8.6), 100)
 
         boss.hp = 0
         phases.after_damage(boss, 268, 0, 4.5)

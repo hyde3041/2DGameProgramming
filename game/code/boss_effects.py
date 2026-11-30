@@ -1,10 +1,10 @@
 """Paint boss tells and contact effects on the projected battle canvas."""
 
-from math import atan2, cos, floor, hypot, pi, sin, tau
+from math import atan2, ceil, cos, floor, hypot, pi, sin, tau
 
 import pico2d
 
-from attack_effects import _shape_drawer, _stroke
+from attack_effects import _ring, _shape_drawer, _stroke
 from boss_motion import boss_pose
 from skill_range_render import _center, _edge_strip, _edges, _paint
 
@@ -29,9 +29,15 @@ _FROST = (134, 214, 240)
 _GHOST = (148, 163, 235)
 _SPORE_GOLD = (235, 197, 94)
 _SPORE_LIME = (175, 209, 93)
+_VENOM = (86, 46, 123)
+_VENOM_EDGE = (200, 165, 246)
+_VENOM_SPARK = (201, 223, 133)
+_BLUE_FIRE = (49, 93, 232)
+_BLUE_CORE = (75, 199, 254)
+_ICE_WHITE = (224, 249, 255)
 
 # Widths below are measured at the 800 × 600 battle canvas.
-_TELL_COLORS = {"drill": _HEAT, "bat": _LILAC, "lamp": _AMBER}
+_TELL_COLORS = {"drill": _HEAT, "bat": _LILAC, "lamp": _AMBER, "centipede-sweep": _PURPLE}
 _FOREST_TELL_COLORS = {
     "forest-root-lash": _MOSS,
     "warden-slam": _OCHRE,
@@ -39,17 +45,28 @@ _FOREST_TELL_COLORS = {
     "antler-charge": _FROST,
     "spore-cloud": _SPORE_GOLD,
 }
+_CASTLE_TELLS = {
+    "castle-poison": (_VENOM, _VENOM_EDGE),
+    "castle-fireball": (_BLUE_FIRE, _BLUE_CORE),
+    "castle-seal": (_EMBER, _GOLD),
+}
 # Weapon-light centers measured in the native 160-pixel skill cels.
 _WEAPON_SOCKETS = {
     "drill": ((34, 29), (30, 31), (29, 28), (39, 30), (33, 26), (32, 27)),
     "lamp": ((51, 60), (31, 41), (50, 83), (57, 55), (51, 20), (51, 58)),
 }
+_CASTLE_WEAPON_SOCKETS = ((29, 2), (52, 2), (47, 133), (77, 58),
+                          (65, 14), (32, 2), (42, 2), (62, 97))
 _FLAME = ((-8, 0), (-9, 6), (-5, 12), (-3, 8), (2, 22), (4, 19),
           (4, 11), (8, 15), (9, 7), (7, 2), (4, 0))
 _SHARD = ((-5, -1), (-2, 6), (4, 8), (6, 2), (3, -5), (-2, -6))
 _PUFF = ((-7, -3), (-9, 1), (-6, 6), (-1, 7), (2, 5),
          (6, 6), (9, 1), (8, -3), (3, -5), (0, -4), (-3, -5))
 _PETAL = ((-5, -4), (-6, 1), (-2, 6), (3, 5), (7, 2), (2, -3))
+_CASTLE_FLAME = ((-24, 0), (-14, 3), (-18, 7), (-7, 6), (-11, 11),
+                 (2, 10), (12, 4), (15, 0), (12, -5), (4, -9), (-10, -7))
+_CASTLE_SLAB = ((-10, -18), (-12, 6), (-6, 21), (4, 23), (12, 14),
+                (13, -13), (5, -22))
 
 
 def _unit_interval(value):
@@ -64,6 +81,26 @@ def _pixel(draw, x, y, size, color, opacity):
     draw(((x, y + size), (x + size, y), (x, y - size), (x - size, y)), color, opacity)
 
 
+def draw_boss_immunity_ribbon(renderer, x, y, radius, age, *, behind):
+    """Draw each half of a gold orbit on its own side of the boss sprite."""
+    draw = _shape_drawer(renderer, x, y, 1, angle=.14)
+    height = radius * .31
+    width = max(3, radius * .11)
+    start = 0 if behind else pi
+    head = (age * tau / .86 + 1.65 * pi) % tau
+    _ring(draw, radius, height, width * .45, _AMBER, 96 if behind else 161,
+          start=start, sweep=pi, segments=16)
+    for arc, thickness, color, alpha in ((3.1, width, _AMBER, 221),
+                                         (2.2, width * .75, _GOLD, 244),
+                                         (.74, width * .4, _FLASH, 255)):
+        for end in (head, head + tau):
+            first = max(start, end - arc)
+            sweep = min(start + pi, end) - first
+            if sweep > 0:
+                _ring(draw, radius, height, thickness, color, int(alpha * .72) if behind else alpha,
+                      start=first, sweep=sweep, segments=ceil(sweep * 6))
+
+
 def _footprint(event, tile_polygon):
     polygons = {}
     for cell in event.cells:
@@ -73,7 +110,7 @@ def _footprint(event, tile_polygon):
     return polygons
 
 
-def _draw_ground(renderer, polygons, warning, color, progress, *, lingering=False):
+def _draw_ground(renderer, polygons, warning, color, progress, *, lingering=False, warning_border=_GOLD):
     if not polygons:
         return
     if warning:
@@ -81,7 +118,7 @@ def _draw_ground(renderer, polygons, warning, color, progress, *, lingering=Fals
         strength = .38 + .62 * progress
         fill_alpha = round(22 + 58 * pulse * strength)
         border_alpha = round(158 + 87 * pulse * strength)
-        border_color = _FLASH if progress > .80 and pulse > .82 else _GOLD
+        border_color = _FLASH if progress > .80 and pulse > .82 else warning_border
     elif lingering:
         fade = max(.63, min(1.0, (1 - progress) * 16))
         fill_alpha = round((56 + 11 * cos(progress * tau * 4)) * fade)
@@ -109,7 +146,17 @@ def _surface_center(polygon, canvas_bottom):
     return x, canvas_bottom - y, width
 
 
+def _castle_socket(event, frame, monster_position):
+    x, y, scale = monster_position(event.monster)
+    dx, dy = _CASTLE_WEAPON_SOCKETS[frame]
+    sign = -1 if event.facing == "left" else 1
+    return x + sign * dx * scale, y + dy * scale, scale
+
+
 def _socket(event, now, monster_position):
+    if event.kind in _CASTLE_TELLS:
+        pose = boss_pose(event, now)
+        return _castle_socket(event, pose.frame if pose is not None else 0, monster_position)
     x, y, scale = monster_position(event.monster)
     offsets = _WEAPON_SOCKETS.get(event.kind)
     if offsets is None:
@@ -242,6 +289,35 @@ def _lantern_fire(renderer, x, y, width, progress):
                2 - progress, _GOLD, round(opacity * .84))
 
 
+def _centipede_sweep_charge(renderer, source, charge):
+    x, y, scale = source
+    draw = _shape_drawer(renderer, x, y - 8 * scale, scale)
+    opening = 11 + (1 - charge) * 13
+    opacity = round(95 + 148 * charge)
+    for side in (-1, 1):
+        claw = ((side * opening, -4), (side * (opening + 7), 4),
+                (side * (opening + 5), 15), (side * (opening - 2), 21),
+                (side * (opening - 5), 17), (side * (opening - 2), 10), (side * (opening - 1), 1))
+        draw(claw, _PURPLE, opacity)
+        _stroke(draw, claw[:4], 1.8, _LILAC, opacity)
+        _pixel(draw, side * (opening + 5), 15, 1.7 + charge, _FLASH, opacity)
+
+
+def _centipede_sweep_impact(renderer, origin, x, y, width, progress):
+    angle = atan2(y - origin[1], x - origin[0])
+    draw = _shape_drawer(renderer, x, y + 2, min(1.16, width / 47), angle)
+    reach = 9 * progress
+    blade = ((-10 + reach, -13), (-3 + reach, -9), (3 + reach, 0),
+             (-1 + reach, 8), (-9 + reach, 13), (-5 + reach, 6),
+             (-4 + reach, 0), (-6 + reach, -7))
+    opacity = round(254 * (1 - progress) ** 1.5)
+    draw(blade, _PURPLE, opacity)
+    _stroke(draw, blade[:5], 2.6, _LILAC, opacity)
+    _stroke(draw, blade[1:4], 1.1, _FLASH, opacity)
+    for side in (-1, 1):
+        _pixel(draw, 3 + reach, side * (9 + reach / 2), 2 - progress, _LILAC, opacity)
+
+
 def _draw_attack(renderer, event, now, position_on_map, monster_position, polygons, canvas_bottom):
     charge = _unit_interval((now - event.started_at) / max(.001, event.impact_at - event.started_at))
     target = (_surface_center(polygons[event.target], canvas_bottom)[:2] if event.target in polygons
@@ -255,6 +331,8 @@ def _draw_attack(renderer, event, now, position_on_map, monster_position, polygo
             _bat_dive(renderer, (x, y + 43 * scale), target, _unit_interval((charge - .64) / .36), scale)
         elif event.kind == "lamp":
             _lantern_beam(renderer, source, target, charge)
+        elif event.kind == "centipede-sweep":
+            _centipede_sweep_charge(renderer, source, charge)
         return
     age = now - event.impact_at
     if event.kind == "drill":
@@ -270,6 +348,8 @@ def _draw_attack(renderer, event, now, position_on_map, monster_position, polygo
             _bat_debris(renderer, x, y, width, progress)
         elif event.kind == "lamp":
             _lantern_fire(renderer, x, y, width, progress)
+        elif event.kind == "centipede-sweep":
+            _centipede_sweep_impact(renderer, target, x, y, width, progress)
 
 
 def _draw_split(renderer, event, position_on_map, progress):
@@ -536,12 +616,202 @@ def _draw_forest_attack(renderer, event, now, tile_polygon, position_on_map, mon
                              center=cell == event.target)
 
 
+def _castle_sword_light(renderer, source, target, progress, color, edge):
+    x, y, scale = source
+    angle = atan2(target[1] - y, target[0] - x)
+    draw = _shape_drawer(renderer, x, y, scale, angle)
+    intensity = .35 + .65 * progress
+    for side in (-1, 1):
+        length = 5 + 12 * progress
+        ribbon = ((-length, side * 9), (-6, side * 4), (0, side * 2),
+                  (length, side * (4 + 3 * side)))
+        _stroke(draw, ribbon, 3, color, round(214 * intensity))
+        _stroke(draw, ribbon[1:], 1.25, edge, round(242 * intensity))
+        _pixel(draw, -4 + length * .77, side * 5, 2, edge, round(218 * intensity))
+    _pixel(draw, 0, 0, 2.2 + 2.2 * progress, _ICE_WHITE, round(247 * intensity))
+
+
+def _castle_poison(renderer, polygons, canvas_bottom, now, impact_at, progress, warning):
+    for cell, polygon in polygons.items():
+        x, y, width = _surface_center(polygon, canvas_bottom)
+        scale = min(1.2, width / 47)
+        if warning:
+            draw = _shape_drawer(renderer, x, y + 1, scale)
+            for dx in (-9, 0, 9):
+                _pixel(draw, dx, 3 + progress * 3, 1.8, _VENOM_SPARK, round(140 + 110 * progress))
+            continue
+        fade = min(1.0, (1 - progress) * 10)
+        age = now - impact_at
+        # Each plume starts inside a damaged tile, not along the line from the sword.
+        for index in range(3):
+            rise = (age * .8 + index * .29 + (cell[0] + cell[1]) * .18) % 1
+            dx = (index - 1) * (7 + 4 * rise) + 2 * sin(age * 3 + index)
+            lum = round((219 - 138 * rise) * fade)
+            draw = _shape_drawer(renderer, x + dx * scale, y + (5 + 16 * rise) * scale,
+                                 scale * (.62 + rise * .65))
+            draw(_PUFF, _INK, lum)
+            draw(((-7, 0), (-3, 5), (2, 3), (5, 5), (8, 1), (4, -3), (-3, -4)), _VENOM, lum)
+            _stroke(draw, ((-6, 2), (-3, 4), (1, 3)), 1.12, _VENOM_EDGE, round(lum * .74))
+            _pixel(draw, 2, 4 + 4 * rise, 1.2, _VENOM_SPARK, lum)
+
+
+def _castle_fireballs(renderer, event, now, source, polygons, canvas_bottom, position_on_map):
+    for fireball in event.fireballs:
+        point = fireball.position(now)
+        if point is not None:
+            x, y, scale = position_on_map(point)
+            launch = position_on_map(fireball.path[0])
+            step = position_on_map(fireball.path[1])
+            separation = hypot(step[0] - launch[0], step[1] - launch[1])
+            launch_weight = 1 - _unit_interval(hypot(x - launch[0], y - launch[1]) / max(1, separation))
+            # Let the flame leave the blade, then settle onto its collision lane on the first step.
+            x += (source[0] - launch[0]) * launch_weight
+            y += (source[1] - launch[1]) * launch_weight + 16 * scale * (1 - launch_weight)
+            ahead = fireball.position(now + .03)
+            start, end = (position_on_map(point), position_on_map(ahead)) if ahead is not None else (
+                launch, position_on_map(fireball.path[-1]))
+            angle = atan2(end[1] - start[1], end[0] - start[0])
+            pulse = .92 + .08 * cos(tau * (now - fireball.starts_at) * 11)
+            draw = _shape_drawer(renderer, x, y, scale * pulse, angle)
+            draw(_CASTLE_FLAME, _INK, 225)
+            draw(((-23, 0), (-12, 1), (-14, 6), (-4, 5), (3, 9), (12, 3), (13, -2),
+                  (5, -6), (-6, -5)), _BLUE_FIRE, 245)
+            draw(((-16, 0), (-2, 5), (6, 5), (12, 1), (7, -4), (-1, -4)), _BLUE_CORE, 255)
+            draw(((-6, 0), (3, 3), (9, 1), (5, -2), (-1, -2)), _ICE_WHITE, 252)
+            for index in range(3):
+                trail = (now * 13 + index / 3) % 1
+                _pixel(draw, -16 - 14 * trail, (-1) ** index * (2 + trail * 5),
+                       1.8 - trail, _BLUE_CORE, round(217 * (1 - trail)))
+        if fireball.hit_at is None or fireball.hit_cell not in polygons:
+            continue
+        age = now - fireball.hit_at
+        if not 0 <= age < .28:
+            continue
+        x, y, width = _surface_center(polygons[fireball.hit_cell], canvas_bottom)
+        scale = min(1.24, width / 47)
+        strength = 1 - age / .28
+        for side in (-1, 0, 1):
+            draw = _shape_drawer(renderer, x + side * 7 * scale, y + 3 * scale,
+                                 scale * (1.0 + .23 * strength), -.16 * side)
+            draw(_FLAME, _BLUE_FIRE, round(230 * strength))
+            draw(((-4, 0), (-3, 7), (1, 16), (3, 7), (5, 3), (3, 0)),
+                 _ICE_WHITE, round(252 * strength))
+
+
+def _castle_flame_tracks(renderer, event, polygons, canvas_bottom, position_on_map, progress):
+    # One row of arrows per launch lane, even where adjacent tile outlines join.
+    for fireball in event.fireballs:
+        if fireball.starts_at != event.impact_at:
+            continue
+        for start, cell in zip(fireball.path, fireball.path[1:]):
+            if cell not in polygons:
+                continue
+            x, y, width = _surface_center(polygons[cell], canvas_bottom)
+            sx, sy, _ = position_on_map(start)
+            angle = atan2(y - sy, x - sx)
+            draw = _shape_drawer(renderer, x, y + 1, min(1.05, width / 52), angle)
+            for dx in (-5, 3):
+                _stroke(draw, ((dx - 3, -3), (dx + 2, 0), (dx - 3, 3)),
+                        1.7, _ICE_WHITE, round(99 + 110 * progress))
+
+
+def _castle_seal(renderer, event, source, progress, warning, now):
+    x, y, scale = source
+    if warning:
+        # Pips correspond to actual remaining strikes; holes stay visible after each hit.
+        count = event.hits_left
+        draw = _shape_drawer(renderer, x, y + 118 * scale, scale)
+        for index in range(6):
+            dx = (index - 2.5) * 7.5
+            _pixel(draw, dx, 0, 3.45, _INK, 246)
+            _pixel(draw, dx, 0, 2.26, _GOLD if index < count else _STONE, 255 if index < count else 122)
+    for index, side in enumerate((-1, 1)):
+        distance = 24 + 36 * progress if not warning else 23 + 3 * sin(progress * tau + index)
+        rise = (10 * sin(progress * pi)) if not warning else 6 + index * 8
+        opacity = round(234 * (1 - progress) ** .92) if not warning else 238
+        draw = _shape_drawer(renderer, x + side * distance * scale, y + (49 + rise) * scale,
+                             scale * (.95 - .22 * progress if not warning else .95),
+                             side * (-.19 - progress * .81) if not warning else side * -.20)
+        draw(_CASTLE_SLAB, _INK, opacity)
+        draw(((-7, -15), (-9, 7), (-5, 18), (4, 19), (9, 12), (7, -13), (2, -17)),
+             _STONE, opacity)
+        _stroke(draw, ((-8, 6), (-4, 16), (4, 17), (8, 11)), 2, _FLASH, opacity)
+        if not warning or event.hits_left <= 5 - index:
+            fracture = ((3, 16), (-2, 8), (3, 2), (-4, -4), (-2, -14))
+            _stroke(draw, fracture, 3.3, _INK, opacity)
+            _stroke(draw, fracture[1:-1], 1.16, _GOLD, opacity)
+        if not warning:
+            _pixel(draw, -4 + progress * 3, 11 + progress * 12, 2, _GOLD, opacity)
+            _pixel(draw, 5 - progress * 3, -5 - progress * 8, 1.7, _FLASH, opacity)
+    if warning and event.hits_left <= 2:
+        draw = _shape_drawer(renderer, x, y + 66 * scale, scale)
+        _pixel(draw, 0, 0, 2 + 2 * sin(now * 14) ** 2, _FLASH, 211)
+
+
+def _castle_slam(renderer, polygons, canvas_bottom, source, progress):
+    """Show the crystal blade's impact inside the same tiles as the warning."""
+    strength = (1 - progress) ** 1.45
+    for polygon in polygons.values():
+        x, y, width = _surface_center(polygon, canvas_bottom)
+        angle = atan2(y - source[1], x - source[0])
+        draw = _shape_drawer(renderer, x, y, min(1.1, width / 57), angle)
+        wave = ((-20, -3), (-13, 6), (0, 10), (12, 7), (20, 0),
+                (9, 2), (-1, 2), (-10, -1))
+        draw(wave, _BLUE_FIRE, round(234 * strength))
+        _stroke(draw, wave[1:5], 3.0, _BLUE_CORE, round(251 * strength))
+        _stroke(draw, wave[2:5], 1.15, _ICE_WHITE, round(250 * strength))
+        for side in (-1, 1):
+            drift = 4 + 9 * progress
+            draw(((side * drift, -6), (side * (drift + 5), 0),
+                  (side * (drift + 2), 2)), _STONE, round(243 * strength))
+            _pixel(draw, side * (5 + 12 * progress), -9 + 4 * progress,
+                   1.7, _GOLD, round(215 * strength))
+
+
+def _draw_castle_attack(renderer, event, now, tile_polygon, position_on_map, monster_position,
+                        canvas_bottom, behind_units):
+    color, edge = _CASTLE_TELLS[event.kind]
+    polygons = _footprint(event, tile_polygon)
+    age = now - event.impact_at
+    warning = age < 0
+    poison = event.kind == "castle-poison"
+    fireball = event.kind == "castle-fireball"
+    phase_duration = event.impact_at - event.started_at if warning else (
+        event.ends_at - event.impact_at if poison else .38)
+    progress = _unit_interval((now - (event.started_at if warning else event.impact_at)) / max(.001, phase_duration))
+    if behind_units:
+        if not fireball or warning or any(now < ball.starts_at for ball in event.fireballs):
+            _draw_ground(renderer, polygons, warning or fireball, color, progress,
+                         lingering=poison and not warning, warning_border=edge)
+        return
+
+    target = position_on_map(event.target)
+    source = _socket(event, now, monster_position)
+    if warning:
+        _castle_sword_light(renderer, source, target, progress, color, edge)
+    if poison:
+        _castle_poison(renderer, polygons, canvas_bottom, now, event.impact_at, progress, warning)
+    elif fireball:
+        if warning:
+            _castle_flame_tracks(renderer, event, polygons, canvas_bottom, position_on_map, progress)
+        release_tip = _castle_socket(event, 3, monster_position)
+        _castle_fireballs(renderer, event, now, release_tip, polygons, canvas_bottom, position_on_map)
+    elif warning:
+        _castle_seal(renderer, event, monster_position(event.monster), progress, True, now)
+    elif age < .42:
+        _castle_slam(renderer, polygons, canvas_bottom, source, _unit_interval(age / .42))
+
+
 def draw_boss_effects(renderer, events, now, *, tile_polygon, position_on_map, monster_position,
                       behind_units=False):
     """Use one set of frozen logical damage cells for the warning and the impact."""
     canvas_bottom = pico2d.get_canvas_height() - 1
     for event in events:
         if not event.started_at <= now < event.ends_at:
+            continue
+        if event.kind in _CASTLE_TELLS:
+            _draw_castle_attack(renderer, event, now, tile_polygon, position_on_map, monster_position,
+                                canvas_bottom, behind_units)
             continue
         if event.kind in _FOREST_TELL_COLORS:
             _draw_forest_attack(renderer, event, now, tile_polygon, position_on_map, monster_position,
@@ -561,6 +831,10 @@ def draw_boss_effects(renderer, events, now, *, tile_polygon, position_on_map, m
         if behind_units:
             if event.kind == "forest-split":
                 _draw_split(renderer, event, position_on_map, progress)
+        elif event.kind == "castle-seal-break":
+            burst = _unit_interval((now - event.impact_at) / .72)
+            if burst < 1:
+                _castle_seal(renderer, event, monster_position(event.monster), burst, False, now)
         elif event.kind in ("castle-shield-break", "castle-shield-renew"):
             _draw_castle_ward(renderer, event, now, monster_position, progress)
         elif event.kind == "centipede-guard":

@@ -13,19 +13,20 @@ FOREST_CARAPACE_BOSS = "forest-carapace-boss"
 FOREST_WARDEN_FIST = "forest-warden-fist"
 
 _OPENING = {
-    FOREST_SPLIT_BOSS: 1.9,
-    FOREST_WARDEN_BOSS: 1.9,
-    FOREST_ANTLER_BOSS: 1.75,
-    FOREST_CARAPACE_BOSS: 1.9,
-    FOREST_WARDEN_FIST: .45,
+    FOREST_SPLIT_BOSS: 2.6,
+    FOREST_WARDEN_BOSS: 2.6,
+    FOREST_ANTLER_BOSS: 2.6,
+    FOREST_CARAPACE_BOSS: 2.6,
+    FOREST_WARDEN_FIST: 1.25,
 }
 _COOLDOWNS = {
-    FOREST_SPLIT_BOSS: 6.8,
-    FOREST_WARDEN_BOSS: 6.4,
-    FOREST_ANTLER_BOSS: 7.0,
-    FOREST_CARAPACE_BOSS: 3.0,
-    FOREST_WARDEN_FIST: 3.9,
+    FOREST_SPLIT_BOSS: 7.2,
+    FOREST_WARDEN_BOSS: 7.0,
+    FOREST_ANTLER_BOSS: 7.4,
+    FOREST_CARAPACE_BOSS: 4.0,
+    FOREST_WARDEN_FIST: 4.7,
 }
+_PHASE_RECOVERY = 1.0
 _DAMAGE = {
     "forest-root-lash": 1.4,
     "warden-slam": 1.55,
@@ -63,7 +64,7 @@ class _ForestState:
     event: ForestBossEvent | None = None
     impact_resolved: bool = False
     phase_started: bool = False
-    phase_hold_until: float = 0.0
+    phase_ready_at: float = 0.0
     fist: Monster | None = None
     fist_break_emitted: bool = False
 
@@ -91,15 +92,21 @@ def _new_event(kind, monster, cells, target, now, windup, recovery, **kwargs):
                            now, now + windup, now + windup + recovery, **kwargs)
 
 
-def _root_lash(monster, occupied, damage_tiles, now):
+def _root_lash(monster, occupied, damage_tiles, now, *, phase):
     target = _aim(monster, occupied, 2.3)
+    x, y = _tile(monster.pos)
+    if target is None and phase:
+        dx, dy = _FACING.get(monster.direction, (1, 0))
+        ahead = (x + dx, y + dy)
+        target = min(damage_tiles, key=lambda cell: (dist(cell, ahead), cell), default=None)
     if target is None:
         return None
-    x, y = _tile(monster.pos)
     dx, dy = _facing_to(monster, target)
     cells = (target, (x + dx, y + dy), (x + 2 * dx, y + 2 * dy))
+    if phase:
+        cells += ((x + dx - dy, y + dy + dx), (x + dx + dy, y + dy - dx))
     footprint = tuple(dict.fromkeys(cell for cell in cells if cell in damage_tiles))
-    return _new_event("forest-root-lash", monster, footprint, target, now, 1.12, .58)
+    return _new_event("forest-root-lash", monster, footprint, target, now, 1.45, .58)
 
 
 def _warden_slam(state, occupied, damage_tiles, now):
@@ -114,7 +121,7 @@ def _warden_slam(state, occupied, damage_tiles, now):
     cells = (target,) if crippled else (target, (x - dy, y + dx), (x + dy, y - dx))
     kind = "warden-fist-smash" if monster.profile == FOREST_WARDEN_FIST else "warden-slam"
     return _new_event(kind, monster, (cell for cell in cells if cell in damage_tiles),
-                      target, now, .85 if kind == "warden-fist-smash" else 1.15, .66)
+                      target, now, 1.25 if kind == "warden-fist-smash" else 1.6, .66)
 
 
 def _warden_detach(state, occupied, ground_tiles, now):
@@ -123,9 +130,11 @@ def _warden_detach(state, occupied, ground_tiles, now):
     route = {tuple(point) for point in monster.route}
     nearby = [cell for cell in ground_tiles if cell != origin and dist(origin, cell) <= 2.25]
     if not nearby:
+        nearby = ground_tiles
+    if not nearby:
         return None
     target = min(nearby, key=lambda cell: (cell in occupied, cell in route, dist(origin, cell), cell))
-    return _new_event("warden-detach", monster, (), target, now, .88, .66)
+    return _new_event("warden-detach", monster, (), target, now, 1.15, .66)
 
 
 def _antler_charge(state, blockers, ground_tiles, damage_tiles, branch_paths, now, *, echo):
@@ -158,6 +167,10 @@ def _antler_charge(state, blockers, ground_tiles, damage_tiles, branch_paths, no
         if step_back in ground_tiles and dist(origin, step_back) <= 1.6 and route_index - 1 not in monster.teleports:
             primary.append(step_back)
             landing_index = back_index
+    if len(primary) == 1 and echo:
+        # The echo can still travel when the main body is beside an exit or jump.
+        primary.append(origin)
+        landing_index = route_index - 1
     if len(primary) == 1:
         return None
 
@@ -175,16 +188,18 @@ def _antler_charge(state, blockers, ground_tiles, damage_tiles, branch_paths, no
     cells = tuple(dict.fromkeys(_tile(point) for path in paths for point in path if _tile(point) in damage_tiles))
     if not cells:
         return None
-    return _new_event("antler-charge", monster, cells, primary[-1], now, 1.35, .55,
+    return _new_event("antler-charge", monster, cells, primary[-1], now, 1.75, .55,
                       paths=paths, landing_index=landing_index)
 
 
-def _spore_cloud(monster, occupied, damage_tiles, now):
+def _spore_cloud(monster, occupied, damage_tiles, now, *, phase):
     anchor = _aim(monster, occupied, 3.5)
+    origin = _tile(monster.pos)
+    if anchor is None and phase:
+        anchor = origin
     if anchor is None:
         return None
     ax, ay = anchor
-    origin = _tile(monster.pos)
     options = []
     for x, y in sorted(damage_tiles):
         if dist((x + .5, y + .5), origin) > 3.2:
@@ -194,6 +209,10 @@ def _spore_cloud(monster, occupied, damage_tiles, now):
         if len(cells) < 2:
             continue
         options.append(((x + .5, y + .5), cells))
+    if not options and phase:
+        nearest = min(damage_tiles, key=lambda cell: (dist(cell, origin), cell), default=None)
+        if nearest is not None:
+            options.append((nearest, (nearest,)))
     if not options:
         return None
     first_center, first = min(options, key=lambda option: (
@@ -204,11 +223,14 @@ def _spore_cloud(monster, occupied, damage_tiles, now):
     if not separated:
         separated = [(center, group) for center, group in options if set(first).isdisjoint(group)]
     if not separated:
-        return None
+        if not phase:
+            return None
+        return _new_event("spore-cloud", monster, first, first_center, now, 1.9, _SPORE_SECONDS,
+                          affected_groups=(first,), paths=((tuple(monster.pos), first_center),))
     second_center, second = min(separated, key=lambda option: (
         not bool(occupied.intersection(option[1])), dist(origin, option[0]), -dist(first_center, option[0]), option[0],
     ))
-    return _new_event("spore-cloud", monster, first + second, first_center, now, 1.65, _SPORE_SECONDS,
+    return _new_event("spore-cloud", monster, first + second, first_center, now, 1.9, _SPORE_SECONDS,
                       affected_groups=(first, second), paths=((tuple(monster.pos), first_center),
                                                                (tuple(monster.pos), second_center)))
 
@@ -225,21 +247,6 @@ class ForestBossPatterns:
         self._states.clear()
         self._clouds.clear()
         self._breaks.clear()
-
-    def after_damage(self, monster, previous_hp, now):
-        """Allow a brief chance to show each half-health transition under burst damage."""
-        if monster.profile not in (FOREST_WARDEN_BOSS, FOREST_ANTLER_BOSS) or monster.reachedGoal:
-            return
-        threshold = (monster.maxHp + 1) // 2
-        state = self._states.get(id(monster))
-        if previous_hp > threshold >= monster.hp and not (state and state.phase_started):
-            if state is None:
-                state = self._states[id(monster)] = _ForestState(monster, now + _OPENING[monster.profile])
-            state.phase_hold_until = now + 2.75
-            if monster.hp <= 0:
-                monster.hp = threshold
-        elif state is not None and now < state.phase_hold_until and previous_hp > 0 and monster.hp <= 0:
-            monster.hp = 1
 
     def is_detached(self, monster):
         state = self._states.get(id(monster))
@@ -280,6 +287,10 @@ class ForestBossPatterns:
             if key not in self._states:
                 self._states[key] = _ForestState(monster, now + _OPENING[monster.profile])
             state = self._states[key]
+            forced_phase = not state.phase_started and monster.half_health_started_at is not None
+            if forced_phase:
+                # Drop a regular windup. Spore patches that already landed remain active.
+                state.event = None
             event = state.event
             if event is not None and not state.impact_resolved and now >= event.impact_at:
                 fist = self._impact(state, event, allies, now)
@@ -288,13 +299,14 @@ class ForestBossPatterns:
                 state.impact_resolved = True
             if event is not None and now >= event.ends_at:
                 state.event = None
-                cooldown = 1.15 if event.kind == "warden-detach" else _COOLDOWNS[monster.profile]
+                cooldown = 2.25 if event.kind == "warden-detach" else _COOLDOWNS[monster.profile]
                 state.next_cast_at = event.ends_at + cooldown
-            if state.event is not None or monster.is_stunned(now):
+                state.phase_ready_at = event.ends_at + _PHASE_RECOVERY
+            if not forced_phase and (state.event is not None or monster.is_stunned(now)):
                 continue
-            phase = (not state.phase_started and monster.hp <= (monster.maxHp + 1) // 2
-                     and monster.profile in (FOREST_WARDEN_BOSS, FOREST_ANTLER_BOSS))
-            if not phase and now < state.next_cast_at:
+            phase = forced_phase or (not state.phase_started and monster.hp <= (monster.maxHp + 1) // 2
+                                     and monster.profile in (FOREST_WARDEN_BOSS, FOREST_ANTLER_BOSS))
+            if not forced_phase and now < (state.phase_ready_at if phase else state.next_cast_at):
                 continue
             event = self._plan(state, occupied, blockers, damage_tiles, ground_tiles, branch_paths, now, phase=phase)
             if event is None:
@@ -303,7 +315,8 @@ class ForestBossPatterns:
             state.impact_resolved = False
             if phase:
                 state.phase_started = True
-                state.phase_hold_until = event.impact_at
+            if forced_phase:
+                monster.half_health_invulnerable_until = max(monster.half_health_invulnerable_until, event.impact_at)
             if event.target[0] != event.origin[0]:
                 monster.direction = "right" if event.target[0] > event.origin[0] else "left"
             resume_at = event.impact_at + .65 if event.kind == "spore-cloud" else event.ends_at
@@ -323,13 +336,13 @@ class ForestBossPatterns:
     def _plan(state, occupied, blockers, damage_tiles, ground_tiles, branch_paths, now, *, phase):
         monster = state.monster
         if monster.profile == FOREST_SPLIT_BOSS:
-            return _root_lash(monster, occupied, damage_tiles, now)
+            return _root_lash(monster, occupied, damage_tiles, now, phase=phase)
         if monster.profile == FOREST_ANTLER_BOSS:
             if occupied or phase:
                 return _antler_charge(state, blockers, ground_tiles, damage_tiles, branch_paths, now, echo=phase)
             return None
         if monster.profile == FOREST_CARAPACE_BOSS:
-            return _spore_cloud(monster, occupied, damage_tiles, now)
+            return _spore_cloud(monster, occupied, damage_tiles, now, phase=phase)
         if phase:
             return _warden_detach(state, occupied, ground_tiles, now)
         return _warden_slam(state, occupied, damage_tiles, now)

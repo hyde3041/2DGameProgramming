@@ -1,5 +1,6 @@
 import sys
 import unittest
+from math import ceil
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "game/code"))
@@ -33,8 +34,10 @@ class CaveBossPatternTests(unittest.TestCase):
 
     def begin(self, unit, allies):
         self.update(unit, allies, 0)
-        self.update(unit, allies, 2.5)
-        event = self.patterns.active(unit, 2.5)
+        self.update(unit, allies, 2.99)
+        self.assertIsNone(self.patterns.active(unit, 2.99))
+        self.update(unit, allies, 3)
+        event = self.patterns.active(unit, 3)
         self.assertIsNotNone(event)
         return event
 
@@ -51,7 +54,7 @@ class CaveBossPatternTests(unittest.TestCase):
         self.update(unit, [front, second, outside], event.impact_at)
         self.assertEqual([ally.hp for ally in (front, second, outside)], [85, 85, 100])
         self.assertEqual(self.patterns.damage_multiplier(unit, outside.pos, event.impact_at), 1.45)
-        self.assertEqual(event.ends_at - event.impact_at, 4)
+        self.assertAlmostEqual(event.ends_at - event.impact_at, 4)
         self.assertEqual(self.patterns.damage_multiplier(unit, outside.pos, event.ends_at), 1)
 
     def test_bat_lands_on_the_warned_route_tile_and_releases_block_at_takeoff(self):
@@ -80,6 +83,17 @@ class CaveBossPatternTests(unittest.TestCase):
         self.update(unit, [marked, avoid, adjacent, new_occupant], event.ends_at + 1)
         self.assertEqual((marked.hp, avoid.hp, adjacent.hp, new_occupant.hp), (6, 100, 86, 1))
 
+    def test_lethal_cast_removes_a_wounded_unit_but_withdrawal_avoids_the_hit(self):
+        unit = boss("cave-lamplighter-boss")
+        unit.lethal_attacks = True
+        marked, adjacent = fighter(1, 0, hp=6), fighter(2, 0, hp=6)
+        event = self.begin(unit, [marked, adjacent])
+        self.assertGreaterEqual(event.impact_at - event.started_at, 2)
+        marked.deployed = False
+        self.update(unit, [marked, adjacent], event.impact_at)
+        self.assertEqual((marked.hp, adjacent.hp), (6, 0))
+        self.assertFalse(adjacent.deployed)
+
     def test_defeat_before_impact_cancels_warning_and_damage(self):
         unit = boss("cave-lamplighter-boss")
         ally = fighter(1, 0)
@@ -98,6 +112,53 @@ class CaveBossPatternTests(unittest.TestCase):
         unit.direction = "left"
         self.assertEqual(self.patterns.damage_multiplier(unit, (-2, 0), 0), .55)
         self.assertEqual(self.patterns.damage_multiplier(unit, (2, 0), 0), 1)
+
+    def test_half_health_starts_each_pattern_once_with_its_own_footprint(self):
+        for profile, kind, expected in (
+            ("cave-drill-boss", "drill", (3, 1)),
+            ("cave-stalactite-bat-boss", "bat", (2, 0)),
+            ("cave-centipede-boss", "centipede-sweep", (1, 1)),
+            ("cave-lamplighter-boss", "lamp", (2, 0)),
+        ):
+            with self.subTest(profile=profile):
+                self.patterns.clear()
+                unit = boss(profile, airborne=kind == "bat")
+                self.update(unit, [], 0)
+                unit.hp = 50
+                unit.half_health_started_at = 1.0
+                unit.half_health_invulnerable_until = 2.2
+                self.update(unit, [], 1.0)
+                event = self.patterns.active(unit, 1.0)
+                self.assertEqual(event.kind, kind)
+                self.assertIn(expected, event.cells)
+                self.assertEqual(unit.half_health_invulnerable_until, event.impact_at)
+                victim = fighter(*expected)
+                self.update(unit, [victim], event.impact_at)
+                self.assertLess(victim.hp, 100)
+                self.update(unit, [], event.ends_at)
+                self.update(unit, [], event.ends_at + .05)
+                self.assertIsNone(self.patterns.active(unit, event.ends_at + .05))
+
+    def test_half_health_restarts_grounded_bat_dive_and_hits_only_once(self):
+        unit, blocker = boss("cave-stalactite-bat-boss", airborne=True), fighter(1, 0)
+        previous = self.begin(unit, [blocker])
+        self.update(unit, [blocker], previous.impact_at)
+        unit.blockedBy = blocker
+        self.assertFalse(unit.airborne)
+
+        now = previous.impact_at + .1
+        unit.hp = 50
+        unit.half_health_started_at = now
+        unit.half_health_invulnerable_until = now + 1.2
+        self.assertIsNone(self.patterns.active(unit, now))
+        self.update(unit, [blocker], now)
+        event = self.patterns.active(unit, now)
+        self.assertIsNot(event, previous)
+        self.assertTrue(unit.airborne)
+        self.assertIsNone(unit.blockedBy)
+        self.update(unit, [blocker], event.impact_at)
+        self.update(unit, [blocker], event.impact_at)
+        self.assertEqual(blocker.hp, 72)
 
     def test_guard_flash_is_a_short_visual_event_separate_from_attacks(self):
         unit = boss("cave-centipede-boss")
@@ -120,7 +181,7 @@ class CaveBossPatternTests(unittest.TestCase):
                 self.patterns.clear()
                 unit, ally = boss("cave-drill-boss"), fighter(x, 0)
                 blockers = [ally] if x == 1 else []
-                for tick in range(51):
+                for tick in range(61):
                     now = tick / 20
                     self.update(unit, [ally], now)
                     update_monsters([unit], [ally], now, blockers=blockers)
@@ -129,7 +190,7 @@ class CaveBossPatternTests(unittest.TestCase):
                 self.assertEqual(tuple(unit.pos), event.origin)
                 self.assertIs(unit.blockedBy, ally if blockers else None)
 
-                for tick in range(51, 75):
+                for tick in range(61, ceil(event.impact_at * 20)):
                     now = tick / 20
                     self.update(unit, [ally], now)
                     update_monsters([unit], [ally], now, blockers=blockers)
@@ -144,26 +205,27 @@ class CaveBossPatternTests(unittest.TestCase):
 
     def test_real_time_bat_can_be_blocked_when_grounded_and_resumes_same_route(self):
         unit, blocker = boss("cave-stalactite-bat-boss", airborne=True), fighter(1, 0)
-        for tick in range(51):
+        for tick in range(61):
             now = tick / 20
             self.update(unit, [blocker], now)
             update_monsters([unit], [blocker], now, blockers=[blocker])
         event = self.patterns.active(unit, now)
-        self.assertEqual(event.target, (1, 0))
         self.assertEqual(tuple(unit.pos), event.origin)
-        for tick in range(51, 175):
+        blocker.pos[:] = event.target
+        takeoff_tick = ceil(event.ends_at * 20)
+        for tick in range(61, takeoff_tick):
             now = tick / 20
             self.update(unit, [blocker], now)
             update_monsters([unit], [blocker], now, blockers=[blocker])
         self.assertFalse(unit.airborne)
         self.assertIs(unit.blockedBy, blocker)
-        self.assertEqual((tuple(unit.pos), unit.routeIndex), ((1, 0), 2))
+        self.assertEqual((tuple(unit.pos), unit.routeIndex), (event.target, event.landing_index + 1))
 
-        for tick in range(175, 185):
+        for tick in range(takeoff_tick, takeoff_tick + 10):
             now = tick / 20
             self.update(unit, [blocker], now)
             update_monsters([unit], [blocker], now, blockers=[blocker])
         self.assertTrue(unit.airborne)
         self.assertIsNone(unit.blockedBy)
-        self.assertGreater(unit.pos[0], 1)
-        self.assertEqual(unit.routeIndex, 2)
+        self.assertGreater(unit.pos[0], event.target[0])
+        self.assertEqual(unit.routeIndex, event.landing_index + 1)

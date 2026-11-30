@@ -15,6 +15,7 @@ from forest_boss_patterns import (
     ForestBossPatterns,
 )
 from monster import Monster, update_monsters
+from player_combat import PlayerCombat
 
 
 class ForestBossPatternTests(unittest.TestCase):
@@ -45,11 +46,11 @@ class ForestBossPatternTests(unittest.TestCase):
     def test_root_lash_keeps_basic_attacks_and_exactly_one_special_hit(self):
         root = self.boss(FOREST_SPLIT_BOSS)
         front, outside = self.fighter(1, 0), self.fighter(1, 2)
-        for step in range(20):
+        for step in range(27):
             now = step / 10
             self.update([root], [front, outside], now)
             update_monsters([root], [front, outside], now)
-        event = self.find("forest-root-lash", 1.9)
+        event = self.find("forest-root-lash", 2.6)
         self.assertEqual(event.cells, ((1, 0), (2, 0)))
         self.assertLess(front.hp, 100)
         previous = front.hp
@@ -64,13 +65,12 @@ class ForestBossPatternTests(unittest.TestCase):
     def test_half_hp_war_gear_detaches_only_once_and_break_weakens_slam(self):
         warden = self.boss(FOREST_WARDEN_BOSS)
         fighter = self.fighter(1, 0)
+        combat = PlayerCombat(forest_patterns=self.patterns, half_health_profiles=(warden.profile,))
         self.update([warden], [fighter], 0)
-        warden.hp = 0
-        self.patterns.after_damage(warden, 100, .1)
+        combat._hit(warden, 100, fighter.profile, fighter.direction, .1)
         self.assertEqual(warden.hp, 50)
-        warden.hp = 0
-        self.patterns.after_damage(warden, 50, .1)
-        self.assertEqual(warden.hp, 1)
+        combat._hit(warden, 100, fighter.profile, fighter.direction, .1)
+        self.assertEqual(warden.hp, 50)
         self.update([warden], [fighter], .1)
         detach = self.find("warden-detach", .1)
         self.assertEqual(detach.cells, ())
@@ -87,6 +87,38 @@ class ForestBossPatternTests(unittest.TestCase):
         self.update([warden], [fighter], next_cast)
         slam = self.find("warden-slam", next_cast)
         self.assertEqual(slam.cells, ((1, 0),))
+
+    def test_half_hp_pattern_interrupts_a_regular_windup_for_every_forest_boss(self):
+        for profile, regular, phase in (
+            (FOREST_SPLIT_BOSS, "forest-root-lash", "forest-root-lash"),
+            (FOREST_WARDEN_BOSS, "warden-slam", "warden-detach"),
+            (FOREST_ANTLER_BOSS, "antler-charge", "antler-charge"),
+            (FOREST_CARAPACE_BOSS, "spore-cloud", "spore-cloud"),
+        ):
+            with self.subTest(profile=profile):
+                self.patterns.clear()
+                boss = self.boss(profile)
+                fighter = self.fighter(1, 0)
+                combat = PlayerCombat(forest_patterns=self.patterns, half_health_profiles=(profile,))
+                self.update([boss], [fighter], 0)
+                self.update([boss], [fighter], 2.6)
+                usual = self.find(regular, 2.6)
+                self.assertTrue(boss.is_stunned(2.7))
+
+                combat._hit(boss, 100, fighter.profile, fighter.direction, 2.7)
+                self.update([boss], [], 2.7)
+                event = self.find(phase, 2.7)
+                self.assertEqual(event.started_at, 2.7)
+                self.assertNotIn(usual, self.patterns.visuals(2.7))
+                before_impact = min(usual.impact_at, event.impact_at - .01)
+                self.assertFalse(self.update([boss], [fighter], before_impact))
+                self.assertEqual(fighter.hp, 100)
+                combat._hit(boss, 100, fighter.profile, fighter.direction, event.impact_at - .01)
+                self.assertEqual(boss.hp, 50)
+
+                self.update([boss], [fighter], event.impact_at)
+                combat._hit(boss, 100, fighter.profile, fighter.direction, boss.half_health_invulnerable_until)
+                self.assertEqual(boss.hp, 0)
 
     def test_defeated_warden_cleans_up_detached_fist(self):
         warden = self.boss(FOREST_WARDEN_BOSS)
@@ -121,8 +153,8 @@ class ForestBossPatternTests(unittest.TestCase):
         guard = self.fighter(1, 0)
         guard.canStop = 1
         self.update([stag], [guard], 0)
-        self.update([stag], [guard], 1.75)
-        usual = self.find("antler-charge", 1.75)
+        self.update([stag], [guard], 2.6)
+        usual = self.find("antler-charge", 2.6)
         self.assertEqual(usual.target, (1, 0))
         self.update([stag], [guard], usual.impact_at)
         self.assertEqual(stag.routeIndex, 2)
@@ -130,7 +162,9 @@ class ForestBossPatternTests(unittest.TestCase):
         self.assertIs(stag.blockedBy, guard)
         stag.hp = 50
         self.update([stag], [guard], usual.ends_at)
-        phase = self.find("antler-charge", usual.ends_at)
+        self.assertEqual(tuple(self.patterns.visuals(usual.ends_at)), ())
+        self.update([stag], [guard], usual.ends_at + 1)
+        phase = self.find("antler-charge", usual.ends_at + 1)
         self.assertEqual(phase.target, (1, 0))
         self.assertEqual(len(phase.paths), 2)
 
@@ -138,8 +172,8 @@ class ForestBossPatternTests(unittest.TestCase):
         shell = self.boss(FOREST_CARAPACE_BOSS)
         inside = self.fighter(1, 0)
         self.update([shell], [inside], 0)
-        self.update([shell], [inside], 1.9)
-        event = self.find("spore-cloud", 1.9)
+        self.update([shell], [inside], 2.6)
+        event = self.find("spore-cloud", 2.6)
         first, second = event.affected_groups
         self.assertTrue(set(first).isdisjoint(second))
         self.assertEqual(set(event.cells), set(first) | set(second))
@@ -166,8 +200,8 @@ class ForestBossPatternTests(unittest.TestCase):
         shell = self.boss(FOREST_CARAPACE_BOSS)
         inside = self.fighter(1, 0)
         self.update([shell], [inside], 0)
-        self.update([shell], [inside], 1.9)
-        event = self.find("spore-cloud", 1.9)
+        self.update([shell], [inside], 2.6)
+        event = self.find("spore-cloud", 2.6)
         outside = self.fighter(*min(self.tiles.difference(event.cells)))
         for fighter in (inside, outside):
             fighter.sync_animation_time(event.impact_at)
